@@ -33,7 +33,17 @@ function daily() {
     save();
   };
   const last = find(localStorage.getItem("mq-lib-last"));
+  const verse =
+    find(localStorage.getItem("mq-quran-last")) ||
+    (last?.[5] != null
+      ? last
+      : state.history.map(find).find((row) => row?.[5] != null));
+  if (verse && verse[5] != null && !localStorage.getItem("mq-quran-last"))
+    localStorage.setItem("mq-quran-last", verse[0]);
   el("today").replaceChildren(
+    ...(verse?.[5] != null
+      ? [button("متابعة القرآن · " + verse[1], () => open(verse))]
+      : []),
     button(
       "ورد " +
         d.toLocaleDateString("ar", { weekday: "long" }) +
@@ -47,7 +57,9 @@ function daily() {
     "قرأت اليوم " + (state.days[day()] || []).length + " من ",
     goal,
     " نصوص ",
-    ...(last ? [button("متابعة · " + last[1], () => open(last))] : []),
+    ...(last && last !== verse
+      ? [button("متابعة · " + last[1], () => open(last))]
+      : []),
   );
 }
 const history = "السجل",
@@ -121,6 +133,13 @@ function list() {
 function open(x) {
   current = x;
   const [id, title, , body, source] = x;
+  if (x[5] != null) {
+    localStorage.setItem("mq-quran-last", id);
+    const [surah, aya] = id.split(":");
+    el("surah").value = surah;
+    el("surah").onchange();
+    el("ayah").value = aya;
+  }
   localStorage.setItem("mq-lib-last", id);
   state.history = [id, ...state.history.filter((i) => i !== id)].slice(0, 100);
   save();

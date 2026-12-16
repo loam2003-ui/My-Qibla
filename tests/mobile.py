@@ -1,4 +1,4 @@
-"""Run against localhost port 4173 with Python Playwright and Chromium."""
+"""Run against localhost port 4174 with Python Playwright and Chromium."""
 from playwright.sync_api import sync_playwright
 import shutil
 import json
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     t.on('console',lambda m:print(m.text[:140],m.location["url"].split("?")[0]) if m.type=='error' else None)
     t.route('https://api.aladhan.com/**',lambda r:r.fulfill(json={'code':200,'data':{'timings':{'Fajr':'05:21','Maghrib':'18:20'}}}))
     t.add_init_script("""if(!localStorage.seed){localStorage.seed='1'; localStorage['mq-lib-fav']='["four"]';localStorage['myqibla-position']='{"lat":51.5,"lon":-0.1}'}""")
-    t.goto('http://127.0.0.1:4173/')
+    t.goto('http://127.0.0.1:4174/')
     click=t.click
     def tap(name):
         t.get_by_role('button',name=name,exact=True).first.click()
