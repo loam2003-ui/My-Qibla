@@ -9,6 +9,8 @@ const state = get("reader", {
 });
 let fav = get("lib-fav", []);
 if (!Array.isArray(fav)) fav = [];
+import { loadBook } from "./quran.js";
+let verses = [];
 let items = readings,
   filter = "الكل",
   current,
@@ -19,7 +21,7 @@ const toggle = (arr, id) =>
   arr.includes(id) ? arr.filter((i) => i !== id) : [id, ...arr];
 function daily() {
   const d = new Date(),
-    entry = readings[d.getDay() + 3];
+    entry = items[d.getDay() + 3] || items[0];
   const goal = document.createElement("input");
   Object.assign(goal, { type: "number", min: 1, max: 999, value: state.goal });
   goal.setAttribute("aria-label", "هدف القراءة اليومي");
@@ -87,7 +89,7 @@ function list() {
         (filter === marks && state.marks.includes(id)) ||
         (filter === favorites && fav.includes(id)) ||
         (filter === "صباح ومساء" && cat === "أذكار")) &&
-      normalize(title + " " + body).includes(q),
+      (!q || normalize(title + " " + body).includes(q)),
   );
   el("results").replaceChildren(
     ...rows
@@ -189,10 +191,23 @@ function controls() {
       },
       today.includes(id),
     ),
+    ...[-1, 1].flatMap((n) => {
+      const x = verses[current[5] + n];
+      return x ? [button(n === 1 ? "التالية" : "السابقة", () => open(x))] : [];
+    }),
   );
 }
 el("search").oninput = () => {
   limit = 40;
   list();
 };
+try {
+  verses = await loadBook(readings, open);
+  items = [...readings, ...verses];
+} catch (e) {
+  console.error(e);
+  items = readings.slice(0, 3);
+  el("selectors").textContent =
+    "تعذّر التحقق من المصحف. أعد التحميل عند الاتصال.";
+}
 list();
