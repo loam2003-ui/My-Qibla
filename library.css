@@ -72,3 +72,36 @@
 #library [hidden] {
   display: none !important;
 }
+#paper {
+  white-space: pre-wrap;
+}
+#parts > div,
+#owed > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#parts input {
+  width: 100px;
+  flex: 1;
+}
+@media print {
+  body:has(#paper:not([hidden])) *:not(:has(#paper)):not(#paper) {
+    display: none !important;
+  }
+  body:has(#paper:not([hidden])),
+  body:has(#paper:not([hidden])) *:has(#paper),
+  #paper:not([hidden]) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    height: auto !important;
+  }
+}

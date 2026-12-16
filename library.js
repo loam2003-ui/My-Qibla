@@ -211,3 +211,18 @@ try {
     "تعذّر التحقق من المصحف. أعد التحميل عند الاتصال.";
 }
 list();
+import "./tools.js";
+function section(id, title, action) {
+  const b = button(title, () => {
+    for (const tab of el("sections").children)
+      tab.setAttribute("aria-pressed", tab === b);
+    for (const name of ["browse", "reader", "extras", "sound"])
+      if (el(name)) el(name).hidden = true;
+    action();
+  });
+  b.id = id;
+  el("sections").append(b);
+  return b;
+}
+section("readTab", "القراءة", list).click();
+section("toolsTab", "الأدوات", () => (el("extras").hidden = false));
