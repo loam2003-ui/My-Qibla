@@ -395,3 +395,16 @@ body:has(#worshipView.active .mushaf) {
     display: none;
   }
 }
+
+/* The hosting badge is injected after the HTML response. Keep controls clear
+   while it is present, including in the full-screen reader. */
+html:has(#nl-badge-frame) {
+  --host-space: 68px;
+  --inset: calc(105px + env(safe-area-inset-bottom) + var(--host-space));
+}
+html:has(#nl-badge-frame) .nav {
+  bottom: var(--host-space);
+}
+html:has(#nl-badge-frame) #library #reader.mushaf {
+  bottom: var(--host-space);
+}

@@ -25,8 +25,10 @@ with sync_playwright() as p:
     cards=page.locator('#cards button')
     cards.first.wait_for()
     assert cards.count()==12 and not page.is_visible('#results')
+    page.evaluate("""()=>{const badge=document.createElement("iframe");badge.id="nl-badge-frame";badge.style="position:fixed;bottom:0;right:0;width:194px;height:64px;border:0;z-index:100";document.body.append(badge)}""")
     for width in [320,375,430]:
         page.set_viewport_size({"width":width,"height":700})
+        assert page.locator(".nav").evaluate("n=>n.getBoundingClientRect().bottom<=innerHeight-64")
         assert cards.first.bounding_box()['y']==cards.nth(1).bounding_box()['y']
         assert page.evaluate("document.documentElement.scrollWidth")<=width
         page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
@@ -52,6 +54,7 @@ with sync_playwright() as p:
     click('#navWorship')
     click('#resume button')
     page.wait_for_selector('#stream [aria-current]')
+    assert page.locator("#steps").evaluate("n=>n.getBoundingClientRect().bottom<=innerHeight-64")
     page.evaluate("""()=>{const s=document.querySelector('#stream');s.scrollTop+=s.children[7].getBoundingClientRect().top-s.getBoundingClientRect().top}""")
     page.wait_for_function("localStorage['mq-quran-last']==='2:1'")
     page.get_by_role('button',name='علامة',exact=True).tap()
