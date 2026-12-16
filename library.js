@@ -235,6 +235,14 @@ try {
   el("selectors").textContent =
     "تعذّر التحقق من المصحف. أعد التحميل عند الاتصال.";
 }
+try {
+  const selections = await fetch("./data/selections.json").then((r) =>
+    r.json(),
+  );
+  items.splice(items.length - verses.length, 0, ...selections);
+} catch {
+  el("credits").append(" تعذّر تحميل المختارات. أعد المحاولة عند الاتصال.");
+}
 import "./tools.js";
 function section(id, title, action) {
   const b = button(title, () => {
