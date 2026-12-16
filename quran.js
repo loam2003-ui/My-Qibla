@@ -35,6 +35,7 @@ export async function loadBook(readings, open) {
         body,
         "الجزء " + part + " · " + attribution,
         verses.length,
+        part,
       ];
       lookup.set(id, row);
       verses.push(row);

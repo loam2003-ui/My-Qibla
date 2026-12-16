@@ -58,6 +58,13 @@ with sync_playwright() as p:
     assert '2:1' in page.evaluate("JSON.parse(localStorage['mq-reader']).marks")
     page.get_by_role('button',name='رجوع',exact=True).tap()
     assert 'البقرة' in page.inner_text('#resume')
+    click('#resume button')
+    click('#jumpVerse')
+    assert page.input_value('#surah')=='2' and page.input_value('#ayah')=='1'
+    page.select_option('#juz','78:1')
+    click('#goJuz')
+    assert '78:1' in page.inner_text('#heading')
+    assert page.locator('#stream [aria-current] span').text_content()==page.text_content('#passage')
     assert not errors,errors
     print(engine,'PASS calendar guidance, continuous chapter transition, bookmark and resume')
     browser.close()

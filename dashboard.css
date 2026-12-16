@@ -367,3 +367,31 @@ body:has(#worshipView.active .mushaf) {
   background: var(--pine);
   color: white;
 }
+#library #jumpVerse {
+  width: auto;
+  align-self: center;
+  font-size: 14px;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  border: 0;
+  padding: 0;
+  min-height: 36px;
+  margin: 0;
+}
+#scopeNote {
+  color: #885d15;
+  font-weight: 600;
+}
+.dark #scopeNote {
+  color: #e9cb89;
+}
+@media (max-height: 480px) {
+  #library #jumpVerse {
+    min-height: 30px;
+  }
+  .mushaf #heading {
+    display: none;
+  }
+}

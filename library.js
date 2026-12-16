@@ -115,6 +115,8 @@ function list() {
   el("browse").hidden = false;
   el("dashboard").hidden = true;
   el("selectors").hidden = filter !== "القرآن الكريم";
+  for (const tab of el("sections").children)
+    tab.setAttribute("aria-pressed", tab.id === "searchTab");
   el("collectionTitle").textContent =
     filter === "الكل" ? "البحث في المكتبة" : filter;
   const quick = ["الكل", favorites, marks, history];
@@ -207,6 +209,23 @@ function open(x) {
   const isVerse = x[5] != null;
   el("reader").classList.toggle("mushaf", isVerse);
   el("stream").hidden = !isVerse;
+  el("jumpVerse").hidden = !isVerse;
+  el("jumpVerse").onclick = () => {
+    closeReader();
+    browse("القرآن الكريم");
+    el("surah").focus({ preventScroll: true });
+  };
+  el("scopeNote").hidden = isVerse;
+  if (!isVerse) {
+    const [id, title, group] = x;
+    el("scopeNote").textContent = title.startsWith("مقطع")
+      ? "مقتطف من النص · لا يشمل النص كاملًا"
+      : id.startsWith("sahifa-")
+        ? "نص الدعاء من مختارات الصحيفة السجادية"
+        : /^(weekday|visit)-/.test(id)
+          ? "نص من مختارات مفاتيح الجنان"
+          : group;
+  }
   update(x);
   if (isVerse) session = flow(verses, x[5], update);
   else {
@@ -225,6 +244,7 @@ function update(x) {
       el("surah").onchange();
     }
     el("ayah").value = aya;
+    el("juz").selectedIndex = x[6] - 1;
   }
   localStorage.setItem("mq-lib-last", id);
   state.history = [id, ...state.history.filter((i) => i !== id)].slice(0, 100);
@@ -375,6 +395,8 @@ function refreshDaily() {
 document.addEventListener("visibilitychange", refreshDaily);
 el("navWorship").addEventListener("click", refreshDaily);
 function home() {
+  for (const tab of el("sections").children)
+    tab.setAttribute("aria-pressed", tab.id === "readTab");
   el("dashboard").hidden = false;
   el("browse").hidden = true;
   daily();

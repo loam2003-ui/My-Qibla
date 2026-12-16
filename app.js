@@ -33,6 +33,8 @@ $('maghribAdjustment').value=String(maghribAdjustment);$('maghribAdjustment').ad
 const uiText={ar:{brand:'نور القبلة',settings:'الإعدادات',worship:'العبادات',worshipNote:'سيتم إضافة المزيد من أدوات العبادات لاحقاً.',nav:['التقويم','العبادات','القبلة','المواقيت'],loc:'اضغط لتحديد الموقع',note:'أوقات جعفرية تقديرية · السيد السيستاني'},en:{brand:'My Qibla',settings:'Settings',worship:'Worship',worshipNote:'Additional worship tools are planned.',nav:['Calendar','Worship','Qibla','Times'],loc:'Tap to find location',note:'Estimated Jaʿfari times · Sistani'},fr:{brand:'Ma Qibla',settings:'Paramètres',worship:'Prières',worshipNote:'Autres outils à venir.',nav:['Calendrier','Prières','Qibla','Horaires'],loc:'Localiser',note:'Horaires jaʿfarites estimés · Sistani'}};
 function refreshUi(){
 $('lat').placeholder=lang==='ar'?'خط العرض':'Latitude';$('lon').placeholder=lang==='ar'?'خط الطول':'Longitude';
+if(!displayedPrayers.length)$('nextTitle').textContent={ar:'الوقت المتبقي للصلاة التالية',en:'Time until next prayer',fr:'Temps avant la prochaine prière'}[lang]
+$('cameraVideo').setAttribute('aria-label',{ar:'الكاميرا الخلفية',en:'Rear camera',fr:'Caméra arrière'}[lang])
 const words={ar:['أمس','اليوم','غدًا','تحديث الموقع','الإعدادات','أحكام رؤية الهلال'],en:['Yesterday','Today','Tomorrow','Update location','Settings','Moon-sighting rules'],fr:['Hier','Aujourd’hui','Demain','Actualiser la position','Réglages','Observation du croissant']}[lang];
 ['yesterdayTab','todayTab','tomorrowTab','settingsLocate'].forEach((id,i)=>$(id).textContent=words[i]);
 $('settingsButton').setAttribute('aria-label',words[4]);$('moonNotice').nextElementSibling.textContent=words[5];
