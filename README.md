@@ -18,14 +18,15 @@ The Quran is distributed verbatim from [Tanzil Project](https://tanzil.net), Uth
 
 See [SOURCES.md](SOURCES.md) for the CC BY-SA 4.0 Arabic selections, exact revisions, changes, independent comparison method and limitations.
 
-In مكتبة العبادات choose القراءة and تصفّح المصحف or enter a reference such as ٢:٢٥٥. Opening a verse saves it immediately. متابعة القرآن returns to that verse even if a different book was read later. Opening a verse does not count it as completed.
+In مكتبة العبادات choose القرآن الكريم and تصفّح المصحف, or open البحث and enter a reference such as ٢:٢٥٥. Opening a verse saves it immediately. متابعة القرآن returns to that verse even if a different book was read later. Opening a verse does not count it as completed.
 
 For a portable copy choose الأدوات → النسخ الاحتياطي والاستعادة. Use a long unique passphrase (minimum 10 characters), save the .noor download to Files and keep your password separately. There is no recovery service. Use the same panel to choose the file, enter its password, then confirm replacement. Make a fresh backup first and close other tabs. Restore replaces the supported records, reloads the app and discards unsaved drafts. It does not combine two histories. Location and audio files are excluded. On-device storage remains unencrypted. A test preview has separate storage from production.
 
-Run the four scripts sequentially with the server above running.
+Run the following scripts sequentially with the server above running.
 
 ```sh
 python3 tests/mobile.py && python3 tests/readings.py && python3 tests/reopen.py && python3 tests/backup.py
+python3 tests/dashboard.py && python3 tests/upgrade.py
 ```
 
 ## Isolated iPhone QA
@@ -41,3 +42,12 @@ git archive HEAD -- '*.js' '*.html' '*.webmanifest' '*.png' '*.css' data | tar -
 ```
 
 Use only the draft deploy URL. Do not add --prod. Treat a Netlify draft link as accessible to anyone with the URL unless project access controls are enabled.
+
+
+## Dashboard and reader
+
+The home grid links to books, selected prayers, monthly acts and private tools. The green card opens the last Quran verse. Scroll to move the active verse or tap a verse to position it at the top. Bookmark, favorite, completion and sharing act on the active verse. Use تصفّح السور والأجزاء to change location and البحث → العلامات for saved verses. Files imported from your device remain local.
+
+The licensed selections and new audio credits are in SOURCES.md. The calendar distinguishes sourced acts from thematic readings. The app cannot determine the actual start of the Hijri month.
+
+The upgrade test needs commit d9c46cd in local Git history. With Playwright WebKit installed run `python3 tests/dashboard.py webkit` for a second engine. Physical Safari testing is still needed.
