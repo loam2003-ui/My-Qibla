@@ -1,3 +1,13 @@
+import { icon } from "./icons.js";
+import { flow } from "./flow.js";
+let session,
+  fromHome = false;
+const groups = {
+  "مفاتيح الجنان": (x) => /^(weekday|visit)-/.test(x),
+  الزيارات: (x) => x.startsWith("visit-") || x === "ashura-selection",
+  "الأدعية اليومية": (x) =>
+    !x.includes(":") && !/^(visit-|sahifa-|ashura-)/.test(x),
+};
 import { readings } from "./data/readings.js";
 import { button, el, get, put, normalize, day } from "./ui.js";
 const state = get("reader", {
@@ -46,10 +56,23 @@ function daily() {
   progress.value = (state.days[day()] || []).length;
   progress.setAttribute("aria-label", "تقدّم القراءة");
   goal.addEventListener("change", () => (progress.max = state.goal));
+  const resume = el("resume");
+  resume.replaceChildren();
+  const start = verse?.[5] != null ? verse : verses[0];
+  if (start) {
+    const card = button("", () => open(start));
+    const [s, n] = start[0].split(":");
+    const name = start[1].split(" · ")[0];
+    const label = document.createElement("span"),
+      title = document.createElement("strong");
+    label.textContent =
+      verse?.[5] != null ? "متابعة القرآن" : "ابدأ قراءة القرآن";
+    title.textContent =
+      "سورة " + name + " · الآية " + Number(n).toLocaleString("ar");
+    card.append(icon("book"), label, title);
+    resume.append(card);
+  }
   el("today").replaceChildren(
-    ...(verse?.[5] != null
-      ? [button("متابعة القرآن · " + verse[1], () => open(verse))]
-      : []),
     button(
       weekday
         ? entry[1]
@@ -82,13 +105,18 @@ function matches(id, title, body, q) {
 }
 let returnY = 0;
 function back() {
-  list();
+  closeReader();
+  if (fromHome) home();
+  else list();
   window.scrollTo(0, returnY);
 }
 function list() {
   el("reader").hidden = true;
   el("browse").hidden = false;
-  daily();
+  el("dashboard").hidden = true;
+  el("selectors").hidden = filter !== "القرآن الكريم";
+  el("collectionTitle").textContent =
+    filter === "الكل" ? "البحث في المكتبة" : filter;
   const quick = ["الكل", favorites, marks, history];
   const categories = [...new Set(items.map((x) => x[2])), "صباح ومساء"];
   const choose = (f) =>
@@ -110,18 +138,23 @@ function list() {
     ? "المجموعة · " + filter
     : "تصفّح المجموعات";
   const q = normalize(el("search").value);
-  const rows = (
-    filter === history ? state.history.map(find).filter(Boolean) : items
-  ).filter(
-    ([id, title, cat, body]) =>
-      (filter === "الكل" ||
-        filter === history ||
-        filter === cat ||
-        (filter === marks && state.marks.includes(id)) ||
-        (filter === favorites && fav.includes(id)) ||
-        (filter === "صباح ومساء" && cat === "أذكار")) &&
-      (/^\d+:\d+$/.test(q) ? id === q : matches(id, title, body, q)),
-  );
+  const rows =
+    !q && (filter === "الكل" || filter === "القرآن الكريم")
+      ? []
+      : (filter === history
+          ? state.history.map(find).filter(Boolean)
+          : items
+        ).filter(
+          ([id, title, cat, body]) =>
+            (filter === "الكل" ||
+              filter === history ||
+              filter === cat ||
+              groups[filter]?.(id) ||
+              (filter === marks && state.marks.includes(id)) ||
+              (filter === favorites && fav.includes(id)) ||
+              (filter === "صباح ومساء" && cat === "أذكار")) &&
+            (/^\d+:\d+$/.test(q) ? id === q : matches(id, title, body, q)),
+        );
   el("resultsCount").textContent =
     filter + " · " + rows.length.toLocaleString("ar") + " نتيجة";
   el("results").replaceChildren(
@@ -136,7 +169,20 @@ function list() {
         ),
       ),
   );
-  if (!rows.length) el("results").textContent = "لا توجد نتائج";
+  if (!q && (filter === "الكل" || filter === "القرآن الكريم")) {
+    el("resultsCount").textContent = "";
+    if (filter === "القرآن الكريم") {
+      el("results").replaceChildren(
+        ...verses
+          .filter((x) => x[0].endsWith(":1"))
+          .map((x) =>
+            button(x[0].split(":")[0] + " · " + x[1].split(" · ")[0], () =>
+              open(x),
+            ),
+          ),
+      );
+    } else el("results").textContent = "اكتب كلمة أو اختر مجموعة";
+  } else if (!rows.length) el("results").textContent = "لا توجد نتائج";
   if (rows.length > limit)
     el("results").append(
       button("عرض المزيد", () => {
@@ -145,15 +191,39 @@ function list() {
       }),
     );
 }
+function closeReader() {
+  session?.dispose();
+  session = null;
+  el("reader").classList.remove("mushaf");
+  el("reader").hidden = true;
+}
 function open(x) {
-  if (!el("browse").hidden) returnY = window.scrollY;
+  if (el("reader").hidden) {
+    returnY = window.scrollY;
+    fromHome = !el("dashboard").hidden;
+  }
+  closeReader();
+  el("dashboard").hidden = true;
+  const isVerse = x[5] != null;
+  el("reader").classList.toggle("mushaf", isVerse);
+  el("stream").hidden = !isVerse;
+  update(x);
+  if (isVerse) session = flow(verses, x[5], update);
+  else {
+    el("heading").focus({ preventScroll: true });
+    el("reader").scrollIntoView();
+  }
+}
+function update(x) {
   current = x;
   const [id, title, , body, source] = x;
   if (x[5] != null) {
     localStorage.setItem("mq-quran-last", id);
     const [surah, aya] = id.split(":");
-    el("surah").value = surah;
-    el("surah").onchange();
+    if (el("surah").value !== surah) {
+      el("surah").value = surah;
+      el("surah").onchange();
+    }
     el("ayah").value = aya;
   }
   localStorage.setItem("mq-lib-last", id);
@@ -179,8 +249,6 @@ function open(x) {
     }),
   );
   controls();
-  el("heading").focus({ preventScroll: true });
-  el("reader").scrollIntoView();
 }
 function controls() {
   const [id, title, , body, source] = current;
@@ -189,8 +257,10 @@ function controls() {
     state.size = Math.max(18, Math.min(48, state.size + n));
     save();
     controls();
+    session?.align();
   };
   el("reader").classList.toggle("dark", !!state.dark);
+  el("stream").style.fontSize = state.size + "px";
   el("passage").style.fontSize = state.size + "px";
   el("controls").replaceChildren(
     button("رجوع", back),
@@ -278,7 +348,16 @@ function section(id, title, action) {
   const b = button(title, () => {
     for (const tab of el("sections").children)
       tab.setAttribute("aria-pressed", tab === b);
-    for (const name of ["browse", "reader", "extras", "sound"])
+    closeReader();
+    window.scrollTo(0, 0);
+    for (const name of [
+      "occasion",
+      "dashboard",
+      "browse",
+      "reader",
+      "extras",
+      "sound",
+    ])
       if (el(name)) el(name).hidden = true;
     action();
   });
@@ -295,8 +374,150 @@ function refreshDaily() {
 }
 document.addEventListener("visibilitychange", refreshDaily);
 el("navWorship").addEventListener("click", refreshDaily);
-section("readTab", "القراءة", list).click();
-section("toolsTab", "الأدوات", () => (el("extras").hidden = false));
+function home() {
+  el("dashboard").hidden = false;
+  el("browse").hidden = true;
+  daily();
+}
+function browse(category) {
+  el("search").value = "";
+  filter = category;
+  limit = 40;
+  list();
+  el("selectors").querySelector("details")?.setAttribute("open", "");
+  window.scrollTo(0, 0);
+}
+section("readTab", "الرئيسية", home).click();
+section("searchTab", "البحث", () => browse("الكل"));
+const panels = [...el("extras").querySelectorAll("details")];
+section("toolsTab", "الأدوات", () => {
+  el("extras").hidden = false;
+  panels.forEach((p) => (p.hidden = false));
+});
+export function tool(i) {
+  el("toolsTab").click();
+  panels.forEach((p, n) => {
+    p.hidden = i !== n;
+    p.open = i === n;
+  });
+}
+
 import { audioLibrary } from "./audio.js";
 audioLibrary(section);
 import "./backup.js";
+const cards = [
+  ["book", "القرآن الكريم", "كامل · ١١٤ سورة", () => browse("القرآن الكريم")],
+  ["key", "مفاتيح الجنان", "مختارات من فصلين", () => browse("مفاتيح الجنان")],
+  [
+    "pages",
+    "الصحيفة السجادية",
+    "مختارات · ٢٠ من ٥٤",
+    () => browse("الصحيفة السجادية · مختارات"),
+  ],
+  ["dome", "الزيارات", "مختارات ومقاطع", () => browse("الزيارات")],
+  [
+    "sun",
+    "الأدعية اليومية",
+    "أدعية وأذكار ومقاطع",
+    () => browse("الأدعية اليومية"),
+  ],
+  ["calendar", "أعمال الشهور", "دليل مختصر", () => tool(0)],
+  ["sound", "مكتبة الصوت", "تلاوات وملفاتك", () => el("audioTab").click()],
+  ["check", "سجلّ القضاء", "الصلاة والصيام", () => tool(4)],
+  ["ring", "ختمة القرآن", "شخصية وجماعية", () => tool(3)],
+  ["compass", "الاستخارة", "إرشادات السيّد السيستاني", () => tool(2)],
+  ["scroll", "الوصية", "مسوّدة للطباعة", () => tool(5)],
+  ["night", "صلاة الليل", "دليل مختصر", () => tool(1)],
+];
+for (const [glyph, title, note, action] of cards) {
+  const b = button("", action),
+    strong = document.createElement("strong"),
+    small = document.createElement("small");
+  strong.textContent = title;
+  small.textContent = note;
+  b.append(icon(glyph), strong, small);
+  el("cards").append(b);
+}
+el("navWorship").addEventListener("click", () => el("readTab").click());
+for (const [id, title] of [
+  ["files", "اختيار ملفات صوتية"],
+  ["backupFile", "اختيار ملف النسخة"],
+]) {
+  const input = el(id),
+    label = document.createElement("label"),
+    value = document.createElement("span");
+  label.className = "fileLabel";
+  label.append(title, value);
+  input.parentElement.after(label);
+  label.append(input);
+  input.addEventListener(
+    "change",
+    () =>
+      (value.textContent = input.files.length
+        ? " · " + Array.from(input.files, (f) => f.name).join("، ")
+        : ""),
+  );
+}
+const occasions = {
+  "3-17": [
+    "يُستحبّ صيام يوم مولد النبيّ لمن يصحّ منه صوم التطوّع.",
+    "sahifa-2",
+  ],
+  "7-27": ["يُستحبّ صيام يوم المبعث لمن يصحّ منه صوم التطوّع.", "sahifa-2"],
+  "11-25": ["يُستحبّ صيام يوم دحو الأرض لمن يصحّ منه صوم التطوّع."],
+  "2-20": [
+    "من خدمة زوّار الأربعين المساهمة في تنظيف الطريق وإزالة الأذى وتيسير مرور الزائرين.",
+    "visit-59",
+  ],
+  "1-10": [null, "ashura-selection"],
+  "9-21": [null, "visit-31"],
+  "7-13": [null, "visit-31"],
+  "8-15": [null, "visit-91"],
+  "6-3": [null, "visit-38"],
+};
+const occasionPanel = document.createElement("section");
+occasionPanel.id = "occasion";
+el("extras").before(occasionPanel);
+el("calendarView").addEventListener("click", (event) => {
+  const key = event.target.closest("[data-occasion]")?.dataset.occasion;
+  if (!key) return;
+  const [act, id] = occasions[key] || [];
+  const text = find(id),
+    heading = document.createElement("h3"),
+    link = document.createElement("a");
+  heading.textContent = v9Occasions.find((x) => x[0] === key)[1];
+  showView("worshipView");
+  el("toolsTab").click();
+  el("extras").hidden = true;
+  occasionPanel.hidden = false;
+  const body = document.createElement("p");
+  body.textContent = act || "لم نتحقّق بعد من عمل خاص بهذه المناسبة.";
+  link.href =
+    "https://www.sistani.org/arabic/" +
+    (key === "2-20" ? "archive/25492/" : "book/23720/4709/");
+  link.textContent = "المصدر · مكتب السيّد السيستاني";
+  occasionPanel.replaceChildren(heading, body, ...(act ? [link] : []));
+  if (text)
+    occasionPanel.append(
+      document.createElement("p"),
+      "قراءة ذات صلة، لا تُنسب إلى هذا اليوم بخصوصه.",
+      button(text[1], () => {
+        occasionPanel.hidden = true;
+        fromHome = true;
+        open(text);
+      }),
+    );
+  const note = document.createElement("p");
+  note.textContent =
+    "التاريخ تقديري. تحقّق من ثبوت الهلال وشروط العبادة قبل العمل.";
+  occasionPanel.append(
+    note,
+    button("دليل الشهر", () => {
+      tool(0);
+      el("monthGuide").value = key.split("-")[0];
+      el("monthGuide").onchange();
+    }),
+    button("العودة للتقويم", () => showView("calendarView")),
+  );
+});
+occasionPanel.hidden = true;

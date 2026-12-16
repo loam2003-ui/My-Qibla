@@ -17,14 +17,16 @@ with TemporaryDirectory() as profile, sync_playwright() as p:
 
     context, page = launch(False)
     page.evaluate("navigator.serviceWorker.ready.then(()=>true)")
-    page.click("#selectors summary")
+    page.click("#cards button")
     page.select_option("#surah","2")
     page.select_option("#ayah","254")
     page.click("#goVerse")
     page.get_by_role("button",name="التالية",exact=True).click()
     verse = page.text_content("#passage")
     assert "2:255" in page.text_content("#heading")
+    page.get_by_role("button",name="رجوع",exact=True).click()
     page.click("#readTab")
+    page.locator("#cards button").nth(1).click()
     page.locator("#results button").first.click()
     context.close()
     for offline in [True,False]:

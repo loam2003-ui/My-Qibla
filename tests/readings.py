@@ -6,7 +6,7 @@ import json
 file=Path('data/selections.json')
 assert sha256(file.read_bytes()).hexdigest() in Path('SOURCES.md').read_text()
 rows=json.loads(file.read_text())
-assert len(rows)==len(set(x[0] for x in rows))==36
+assert len(rows)==len(set(x[0] for x in rows))==39
 assert all('CC BY-SA 4.0' in x[4] and 'oldid=' in x[4] for x in rows)
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=which('chromium'))
@@ -19,6 +19,7 @@ with sync_playwright() as p:
     t.click('#navWorship')
     t.wait_for_selector('#readTab')
     assert "مفاتيح الجنان" in t.inner_text("#today")
+    t.click('#searchTab')
     t.fill('#search','٢:٢٥٥')
     assert t.locator('#results button').count()==1
     assert 'البقرة' in t.inner_text('#results')

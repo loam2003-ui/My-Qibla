@@ -6,7 +6,7 @@ export function audioLibrary(section) {
   panel.innerHTML = `<h3>مكتبة الصوت</h3>تلاوة مرتلة · Aaqib Azeez · Wikimedia Commons · CC0
  <p id="playing" role="status"></p><audio id="player" controls preload="none"></audio>
  <div id="transport"></div><p id="usage"></p>
- <select id="playlist" aria-label="قائمة التشغيل"><option>الكل</option><option>المفضّلة</option><option>قرآن</option><option>دعاء</option><option>زيارة</option></select>
+ <div id="genres"></div><select hidden id="playlist" aria-label="قائمة التشغيل"><option>الكل</option><option>المفضّلة</option><option>قرآن</option><option>دعاء</option><option>زيارة</option></select>
  <div id="tracks"></div>
  <label>إضافة ملفاتك المسموح بها لهذا الجهاز فقط
  <select id="genre" aria-label="نوع التسجيل"><option>دعاء</option><option>زيارة</option><option>قرآن</option></select>
@@ -23,7 +23,11 @@ export function audioLibrary(section) {
     since = null;
   const catalog = [
     ["1", "الفاتحة"],
+    ["107", "الماعون"],
+    ["108", "الكوثر"],
+    ["110", "النصر"],
     ["112", "الإخلاص"],
+    ["113", "الفلق"],
     ["114", "الناس"],
   ].map(([id, name]) => ({
     id,
@@ -40,7 +44,7 @@ export function audioLibrary(section) {
       (tracks.reduce((n, t) => n + (t.blob?.size || 0), 0) / 1048576).toFixed(
         2,
       ) +
-      " MB";
+      " م.ب";
   };
   function stop() {
     player.pause();
@@ -95,6 +99,19 @@ export function audioLibrary(section) {
   window.addEventListener("pagehide", tick);
   setInterval(tick, 5000);
   function draw() {
+    el("genres").replaceChildren(
+      ...Array.from(menu.options, (o, i) =>
+        button(
+          o.textContent,
+          () => {
+            menu.selectedIndex = i;
+            draw();
+          },
+          menu.selectedIndex === i,
+        ),
+      ),
+    );
+
     queue = tracks.filter(
       (t) =>
         menu.selectedIndex === 0 ||
@@ -150,7 +167,9 @@ export function audioLibrary(section) {
     }
     if (!queue.length)
       el("tracks").textContent =
-        "لا توجد تسجيلات هنا. يمكنك إضافة ملفاتك أدناه.";
+        menu.selectedIndex >= 3
+          ? "لا تتوفر تسجيلات مرخّصة لهذه الفئة حاليًا. يمكنك إضافة ملفاتك الخاصة."
+          : "لا توجد تسجيلات هنا.";
     report();
   }
   async function storeTrack(cache, t, blob) {

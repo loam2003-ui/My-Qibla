@@ -2,11 +2,11 @@
 
 Only data/selections.json is covered by this notice. Adapted from Arabic Wikisource contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), distributed under the same license. [Site license metadata](https://ar.wikisource.org/w/api.php?action=query&meta=siteinfo&siprop=rightsinfo&format=json). Each row carries attribution for sharing. Editorial labels, selection, wiki markup removal and whitespace formatting. No independent edition or theological certification implied.
 
-- [Al-Sahifa al-Sajjadiyya](https://ar.wikisource.org/w/index.php?oldid=591900), [contributors](https://ar.wikisource.org/w/index.php?curid=2828&action=history). 17 of 54 numbered bodies. Remaining items withheld because of differences or unavailable comparison text.
+- [Al-Sahifa al-Sajjadiyya](https://ar.wikisource.org/w/index.php?oldid=591900), [contributors](https://ar.wikisource.org/w/index.php?curid=2828&action=history). 20 of 54 numbered bodies. Remaining items withheld because of differences or unavailable comparison text.
 - [Ziyarat Ashura](https://ar.wikisource.org/w/index.php?oldid=254488), [contributors](https://ar.wikisource.org/w/index.php?curid=61331&action=history). Excerpt compared with [WikiShia](https://ar.wikishia.net/w/index.php?oldid=394215).
 - [Dua Kumayl](https://ar.wikisource.org/w/index.php?oldid=244127), [contributors](https://ar.wikisource.org/w/index.php?curid=140918&action=history). Excerpt compared with [WikiShia](https://ar.wikishia.net/w/index.php?oldid=351984).
 
-Comparison texts used only to check the transcriptions. Each included body matched a contiguous sequence in its comparison document after NFKD, folding alif wasla, Persian kaf/ya and alif maqsura and removing everything except Arabic letters. This does not check vowels, spacing, punctuation or chains of transmission. Preserve source marks when displaying. Comparison URLs by Sahifa number:
+Comparison texts used only to check the transcriptions. Except for the three spelling variants below, each included body matched a contiguous sequence in its comparison document after NFKD, folding alif wasla, Persian kaf/ya and alif maqsura and removing everything except Arabic letters. This does not check vowels, spacing, punctuation or chains of transmission. Preserve source marks when displaying. Comparison URLs by Sahifa number:
 
 - 2 https://www.duas.org/mobile/sahifasajjadia-dua2-blessings-upon-prophet.html
 - 9 https://www.duas.org/mobile/sahifasajjadia-dua9-yearning-forgiveness.html
@@ -43,4 +43,24 @@ Same normalized comparison as above, excluding the separate opening basmala in w
 - https://www.duas.org/data_v2/friday-rites-taqeeb.json
 - https://www.duas.org/data_v2/saturday-rites-taqeeb.json
 
-Selections SHA-256 5bcdf09956647724ccd871665ddf55fe7f6c09f6de66ed4581b69b5b754ea97f
+### Additional Sahifa checks
+
+These three prayers were manually compared at the sole divergent word in each normalized text. The cited Arabic Wikisource revision is unchanged. All surrounding normalized letters matched. The comparison witnesses use different hamza seats.
+
+- 11 رءوس / رؤوس https://www.duas.org/mobile/sahifasajjadia-dua11-good-outcomes.html
+- 28 مسئول / مسؤول https://www.duas.org/mobile/sahifasajjadia-dua28-fleeing-for-protection.html
+- 29 مئونة / مؤونة https://www.duas.org/mobile/sahifasajjadia-dua29-when-provision-stinted.html
+
+Selections SHA-256 e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026
+
+## Additional sound recordings
+
+Unmodified Murattal MP3 recordings by Aaqib Azeez, Wikimedia Commons contributor Atcovi. The Commons imageinfo extmetadata for each file identifies CC0. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The chapter number maps to data/{chapter}.mp3. FFmpeg decoding checked, independent recitation review pending. No permission assumed for unverified supplication or ziyara audio.
+- https://upload.wikimedia.org/wikipedia/commons/3/32/Chapter_107%2C_Al-Ma%27un_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+- https://upload.wikimedia.org/wikipedia/commons/5/56/Chapter_110%2C_An-Nasr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+- https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+- https://upload.wikimedia.org/wikipedia/commons/b/b4/Chapter_113%2C_Al-Falaq_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+
+## Calendar
+
+Short original Arabic summaries. Fasting on the Prophet’s birthday, the Biʿtha and the 25th of Dhu al-Qaʿda follows [Sistani, Minhaj al-Salihin, 1064](https://www.sistani.org/arabic/book/23720/4709/). Service and clearing hazards on the Arbaeen route follows [Sistani office, answers 1–4](https://www.sistani.org/arabic/archive/25492/). Other linked readings are thematic suggestions unless explicitly identified. No special practice is inferred from the date alone. All dates are local estimates subject to [moon sighting](https://www.sistani.org/arabic/qa/0483/).

@@ -1,0 +1,369 @@
+:root {
+  --pine: #10483b;
+  --brass: #976c22;
+  --inset: calc(105px + env(safe-area-inset-bottom));
+}
+html {
+  scroll-padding-block: calc(12px + env(safe-area-inset-top)) var(--inset);
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  padding-bottom: var(--inset);
+  padding-inline: max(
+    14px,
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+}
+.nav {
+  padding: 6px max(6px, env(safe-area-inset-left), env(safe-area-inset-right))
+    calc(6px + env(safe-area-inset-bottom));
+}
+.nav button {
+  min-height: 56px;
+  line-height: 1.3;
+}
+.nav button span {
+  padding: 3px 10px;
+  display: grid;
+  place-items: center;
+}
+.glyph {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#settingsButton {
+  width: 46px;
+  height: 46px;
+}
+#worshipView > .panel {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+#library > h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  color: var(--pine);
+}
+#library #sections {
+  gap: 0;
+  padding: 4px;
+  background: #ede8db;
+  border-radius: 16px;
+  border: 0;
+}
+#library #sections button {
+  background: transparent;
+  border: 0;
+  font-size: 15px;
+  margin: 0;
+}
+#library #sections button[aria-pressed="true"] {
+  color: white;
+  background: var(--pine);
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#library #cards button,
+#library #resume button {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  line-height: 1.45;
+}
+#library #cards button {
+  border-radius: 18px;
+  padding: 14px;
+  background: #fffefa;
+  border: 1px solid #e4ddcd;
+  box-shadow: 0 3px 8px #43331106;
+}
+#cards .glyph {
+  color: var(--brass);
+  margin-bottom: 10px;
+  width: 27px;
+  height: 27px;
+}
+#cards strong {
+  font-size: 17px;
+  color: #0c4035;
+}
+#cards small {
+  font-size: 13px;
+  color: #58685e;
+  margin-top: 4px;
+}
+#library #cards button:active {
+  background: #f2e3c1;
+}
+#library #resume button {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(120deg, #092e2b, #145747);
+  color: white;
+  border: none;
+  border-radius: 21px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+#resume button::before,
+#resume button::after {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border: 1px solid #dcc08666;
+  left: 2px;
+  top: 0;
+  transform: rotate(22.5deg);
+  z-index: -1;
+}
+#resume button::after {
+  transform: rotate(67.5deg);
+}
+#resume .glyph {
+  position: absolute;
+  left: 28px;
+  top: calc(50% - 19px);
+  height: 38px;
+  width: 38px;
+  color: #f1d294;
+}
+#resume span {
+  font-size: 14px;
+  color: #f7db9e;
+}
+#resume strong {
+  font-size: 20px;
+  max-width: 75%;
+  margin-top: 5px;
+}
+#today {
+  border: 1px solid #e3d6b5;
+}
+#library #results button {
+  margin-inline: 0;
+}
+#library #extras details {
+  background: #fffefa;
+  border: 1px solid #e8dfca;
+}
+#rChoices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: visible;
+}
+#rChoices button {
+  grid-column: span 2;
+  white-space: normal;
+  padding: 9px 2px;
+  min-height: 46px;
+}
+#rChoices button:nth-child(n + 4) {
+  grid-column: span 3;
+}
+#v9Events button {
+  width: 100%;
+  text-align: right;
+  min-height: 48px;
+}
+#v9Calendar button {
+  padding: 2px;
+  min-width: 0;
+  background: #f4e5bf;
+  color: #12453a;
+  font-weight: bold;
+}
+#v9Calendar button.today {
+  box-shadow: inset 0 0 0 2px var(--pine);
+}
+#library #reader.mushaf {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-radius: 0;
+  align-items: center;
+  padding: calc(6px + env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right), env(safe-area-inset-left))
+    calc(6px + env(safe-area-inset-bottom));
+  background: #fcf8ef;
+}
+html:has(#worshipView.active .mushaf),
+body:has(#worshipView.active .mushaf) {
+  overflow: hidden;
+}
+#library #reader.mushaf.dark {
+  background: #102923;
+  color: #fff6dd;
+}
+.mushaf > * {
+  max-width: 640px;
+  width: 100%;
+}
+.mushaf #heading {
+  font-size: 18px;
+  margin: 4px 0;
+  text-align: center;
+}
+.mushaf #passage {
+  display: none;
+}
+.mushaf #reference {
+  font-size: 12px;
+  margin: 2px 0;
+  text-align: center;
+}
+.mushaf #controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#library .mushaf #controls button,
+#library .mushaf #steps button {
+  font-size: 14px;
+  min-height: 44px;
+  line-height: 1.2;
+  padding: 6px;
+  margin: 2px;
+}
+#stream {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scroll-padding: 0;
+}
+#stream::after {
+  content: "";
+  display: block;
+  height: calc(100% - 58px);
+}
+#library #stream button {
+  display: block;
+  text-align: right;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  font-family: "Geeza Pro", "Noto Naskh Arabic", serif;
+  line-height: 2.1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #a992653d;
+  border-radius: 0;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+}
+#stream small {
+  display: block;
+  font: 600 14px/1.8 system-ui;
+  color: #926119;
+}
+.dark #stream small {
+  color: #f6cc7d;
+}
+#library #stream button[aria-current] {
+  background: #bc95481a;
+  box-shadow: inset -3px 0 #bb9143;
+}
+#library .dark button[aria-pressed="true"] {
+  background: #dfc389;
+  color: #0e362f;
+}
+#tracks > div,
+#genres {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+#tracks button:first-child {
+  flex: 1;
+  text-align: right;
+}
+#library #genres button {
+  flex: auto;
+  font-size: 14px;
+  padding: 6px 3px;
+  margin: 0;
+}
+#sound {
+  background: #fffefa;
+  padding: 12px;
+  border-radius: 18px;
+}
+#library .fileLabel {
+  display: block;
+  width: 100%;
+  border: 1px solid #b49761;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+  background: white;
+  color: var(--pine);
+}
+#library input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+}
+.fileLabel:focus-within {
+  outline: 3px solid var(--brass);
+}
+@media (max-width: 365px) {
+  #library #cards button {
+    padding: 11px;
+  }
+  #cards strong {
+    font-size: 15px;
+  }
+  #cards small {
+    font-size: 12px;
+  }
+  #resume strong {
+    font-size: 17px;
+  }
+}
+@media (max-height: 480px) {
+  .mushaf #reference {
+    display: none;
+  }
+  .mushaf #heading {
+    font-size: 15px;
+  }
+}
+#occasion {
+  background: #fffdfa;
+  border: 1px solid #dfd4bb;
+  border-radius: 18px;
+  padding: 16px;
+}
+#occasion button {
+  display: block;
+  width: 100%;
+}
+#occasion button:first-of-type {
+  background: var(--pine);
+  color: white;
+}
