@@ -1,0 +1,55 @@
+"""Encrypted backup round trip, invalid password, tampering and cancellation."""
+from playwright.sync_api import sync_playwright
+from shutil import which
+import json
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=which('chromium'))
+    t=browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True)
+    t.set_default_timeout(8000)
+    t.goto('http://127.0.0.1:4174/')
+    t.click('#navWorship')
+    t.click('#toolsTab')
+    t.locator('summary',has_text='النسخ الاحتياطي').click()
+    t.evaluate("navigator.serviceWorker.ready.then(()=>true)")
+    t.context.set_offline(True)
+    seed={'mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
+          'mq-quran-last':'2:255','mq-lib-last':'four','mq-lib-fav':'["four"]',
+          'mq-debts':json.dumps({'الآيات':17}), 'myqibla-vibration':'off',
+          'myqibla-dhikr-counts':'{"free":14}', 'myqibla-hijri-offset':'1',
+          'mq-parts-group':'{"3":{"name":"guest","done":true}}',
+          'mq-time':json.dumps('17:30')}
+    t.evaluate('seed=>Object.assign(localStorage,seed)',seed)
+    t.evaluate("localStorage.unrelated='keep';localStorage['myqibla-position']='{}'")
+    password='a test password'
+    t.fill('#secret',password)
+    with t.expect_download() as download:
+        t.click('#exportData')
+    blob=download.value.path().read_bytes()
+    assert b'guest' not in blob
+    t.evaluate('keys=>keys.forEach(k=>localStorage.removeItem(k))',list(seed)+['myqibla-position'])
+    def restore(content,secret):
+        t.set_input_files('#backupFile',dict(name='test.noor',mimeType='application/octet-stream',buffer=content))
+        t.fill('#secret',secret)
+        t.click('#restoreData')
+        t.wait_for_function("!document.getElementById('restoreData').disabled")
+    for data,secret in [(blob,password+'x'),(blob[:-1]+bytes([blob[-1]^1]),password)]:
+        restore(data,secret)
+        assert 'تعذّر' in t.inner_text('#backupStatus')
+        assert t.evaluate("localStorage.getItem('mq-reader')") is None
+    t.once('dialog',lambda d:d.dismiss())
+    restore(blob,password)
+    assert 'أُلغيت' in t.inner_text('#backupStatus')
+    t.once('dialog',lambda d:d.accept())
+    t.fill('#secret',password)
+    with t.expect_navigation():
+        t.click('#restoreData')
+    t.click('#navWorship')
+    t.wait_for_selector('#readTab')
+    actual=t.evaluate('Object.assign({},localStorage)')
+    assert all(actual.get(k)==v for k,v in seed.items())
+    assert actual['unrelated']=='keep' and 'myqibla-position' not in actual
+    t.get_by_role("button",name="متابعة القرآن").click()
+    assert '2:255' in t.inner_text('#heading')
+    print('PASS offline encrypted round trip, tamper/password rejection, cancel and exclusions')
+    browser.close()

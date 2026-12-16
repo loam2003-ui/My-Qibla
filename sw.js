@@ -1,5 +1,5 @@
 const prefix = "my-qibla-noor-",
-  version = prefix + "14.3";
+  version = prefix + "14.4";
 const assets = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const assets = [
   "./library.js",
   "./library.css",
   "./ui.js",
+  "./backup.js",
   "./audio.js",
   "./tools.js",
   "./quran.js",

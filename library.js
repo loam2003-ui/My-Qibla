@@ -260,3 +260,4 @@ section("readTab", "القراءة", list).click();
 section("toolsTab", "الأدوات", () => (el("extras").hidden = false));
 import { audioLibrary } from "./audio.js";
 audioLibrary(section);
+import "./backup.js";
