@@ -1,12 +1,7 @@
-# StreamView PWA prototype
+# نور القبلة · Noor Al Qibla
 
-A standalone installable iPhone web app. It does not remove ads served by YouTube. Google account login, subscriptions, and playlists are NOT implemented in this prototype.
+Arabic-first static PWA. Serve the project root with `python3 -m http.server 4173 --bind 127.0.0.1` and visit http://localhost:4173. Use HTTPS on iPhone. No build or runtime package dependencies.
 
-## Run locally
-`python3 -m http.server 8080` then visit http://localhost:8080. On iPhone, host these files on HTTPS (e.g. GitHub Pages or Netlify), open the HTTPS URL in Safari, then Share > Add to Home Screen.
+Allow the first online load to finish. Close all tabs and reopen for service worker upgrades. Bump the cache version for every asset change. Live prayer times send coordinates to AlAdhan (method 0) and require connectivity. Verify local timings and moon sighting with your authority. Personal records stay in browser storage, accessible to this origin and device users. Clearing site data removes them.
 
-## YouTube search
-Without an API key, searching opens the YouTube results page. For in-app search, create a YouTube Data API v3 browser key, restrict it to the deployment domain, and enter it in Settings. The player uses YouTube's embedded player and may show YouTube advertising.
-
-## Testing
-Static syntax checks can be performed with `node --check app.js` and `node --check sw.js`. Real device testing and Google sign-in remain pending. This is not an App Store build.
+See DEVELOPMENT_STATUS.md for coverage and sources.

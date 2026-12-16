@@ -1,0 +1,74 @@
+#library {
+  line-height: 1.65;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#library :is(button, input, select, textarea),
+#calendarTools {
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 16px;
+  margin-block: 3px;
+}
+#library :is(input, textarea, audio),
+#results button {
+  width: 100%;
+  box-sizing: border-box;
+}
+#library :is(button, select) {
+  margin-inline-end: 4px;
+}
+#library button[aria-pressed="true"],
+#sections button[aria-pressed="true"] {
+  background: #114c41;
+  color: white;
+}
+#sections {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dccdab;
+  margin-bottom: 12px;
+}
+#today,
+#reader,
+#extras details {
+  padding: 12px;
+  background: #f8f5eb;
+  border-radius: 18px;
+  margin-block: 10px;
+}
+#results button {
+  text-align: right;
+  padding: 13px;
+  background: #fff;
+  border-inline-start: 4px solid #bc9548;
+}
+#reader.dark {
+  background: #102523;
+  color: #fff6dc;
+}
+#passage {
+  line-height: 2.3;
+  white-space: pre-wrap;
+  font-family: "Geeza Pro", "Noto Naskh Arabic", serif;
+}
+#library summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 10px 0;
+}
+#credits {
+  font-size: 14px;
+  margin-block: 16px;
+}
+#library a {
+  color: #146456;
+}
+#library input[type="number"] {
+  width: 5em;
+}
+#library :focus-visible {
+  outline: 3px solid #b97410;
+}
+#library [hidden] {
+  display: none !important;
+}

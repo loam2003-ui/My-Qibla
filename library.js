@@ -1,0 +1,198 @@
+import { readings } from "./data/readings.js";
+import { button, el, get, put, normalize, day } from "./ui.js";
+const state = get("reader", {
+  marks: [],
+  history: [],
+  goal: 3,
+  size: 26,
+  days: {},
+});
+let fav = get("lib-fav", []);
+if (!Array.isArray(fav)) fav = [];
+let items = readings,
+  filter = "الكل",
+  current,
+  limit = 40;
+const save = () => put("reader", state);
+const find = (id) => items.find((x) => x[0] === id);
+const toggle = (arr, id) =>
+  arr.includes(id) ? arr.filter((i) => i !== id) : [id, ...arr];
+function daily() {
+  const d = new Date(),
+    entry = readings[d.getDay() + 3];
+  const goal = document.createElement("input");
+  Object.assign(goal, { type: "number", min: 1, max: 999, value: state.goal });
+  goal.setAttribute("aria-label", "هدف القراءة اليومي");
+  goal.onchange = () => {
+    goal.value = state.goal = Math.max(
+      1,
+      Math.min(999, Math.floor(+goal.value) || 1),
+    );
+    save();
+  };
+  const last = find(localStorage.getItem("mq-lib-last"));
+  el("today").replaceChildren(
+    button(
+      "ورد " +
+        d.toLocaleDateString("ar", { weekday: "long" }) +
+        " · " +
+        entry[1],
+      () => open(entry),
+    ),
+    document.createElement("br"),
+    "اختيار للقراءة، لا دعاء مخصوص باليوم",
+    document.createElement("br"),
+    "قرأت اليوم " + (state.days[day()] || []).length + " من ",
+    goal,
+    " نصوص ",
+    ...(last ? [button("متابعة · " + last[1], () => open(last))] : []),
+  );
+}
+const history = "السجل",
+  marks = "العلامات",
+  favorites = "المفضلة";
+function list() {
+  el("reader").hidden = true;
+  el("browse").hidden = false;
+  daily();
+  const filters = [
+    "الكل",
+    ...new Set(items.map((x) => x[2])),
+    "صباح ومساء",
+    favorites,
+    marks,
+    history,
+  ];
+  el("filters").replaceChildren(
+    ...filters.map((f) =>
+      button(
+        f,
+        () => {
+          filter = f;
+          limit = 40;
+          list();
+        },
+        filter === f,
+      ),
+    ),
+  );
+  const q = normalize(el("search").value);
+  const rows = (
+    filter === history ? state.history.map(find).filter(Boolean) : items
+  ).filter(
+    ([id, title, cat, body]) =>
+      (filter === "الكل" ||
+        filter === history ||
+        filter === cat ||
+        (filter === marks && state.marks.includes(id)) ||
+        (filter === favorites && fav.includes(id)) ||
+        (filter === "صباح ومساء" && cat === "أذكار")) &&
+      normalize(title + " " + body).includes(q),
+  );
+  el("results").replaceChildren(
+    ...rows
+      .slice(0, limit)
+      .map((x) =>
+        button(
+          x[1] +
+            (fav.includes(x[0]) ? " ♥" : "") +
+            (state.marks.includes(x[0]) ? " ⚑" : ""),
+          () => open(x),
+        ),
+      ),
+  );
+  if (!rows.length) el("results").textContent = "لا توجد نتائج";
+  if (rows.length > limit)
+    el("results").append(
+      button("عرض المزيد", () => {
+        limit += 40;
+        list();
+      }),
+    );
+}
+function open(x) {
+  current = x;
+  const [id, title, , body, source] = x;
+  localStorage.setItem("mq-lib-last", id);
+  state.history = [id, ...state.history.filter((i) => i !== id)].slice(0, 100);
+  save();
+  el("browse").hidden = true;
+  el("reader").hidden = false;
+  el("heading").textContent = title;
+  el("passage").textContent = body;
+  el("reference").textContent = source;
+  controls();
+  el("heading").focus();
+  el("reader").scrollIntoView();
+}
+function controls() {
+  const [id, title, , body, source] = current;
+  const today = (state.days[day()] ??= []);
+  const size = (n) => {
+    state.size = Math.max(18, Math.min(48, state.size + n));
+    save();
+    controls();
+  };
+  el("reader").classList.toggle("dark", !!state.dark);
+  el("passage").style.fontSize = state.size + "px";
+  el("controls").replaceChildren(
+    button("رجوع", list),
+    button(
+      "♥ المفضلة",
+      () => {
+        fav = toggle(fav, id);
+        put("lib-fav", fav);
+        controls();
+      },
+      fav.includes(id),
+    ),
+    button(
+      "علامة",
+      () => {
+        state.marks = toggle(state.marks, id);
+        save();
+        controls();
+      },
+      state.marks.includes(id),
+    ),
+    button("أ−", () => size(-2)),
+    button("أ+", () => size(2)),
+    button(
+      "ليلي",
+      () => {
+        state.dark = !state.dark;
+        save();
+        controls();
+      },
+      !!state.dark,
+    ),
+    button("مشاركة", async () => {
+      const text = [title, body, source].join("\n");
+      try {
+        if (navigator.share) await navigator.share({ text });
+        else {
+          await navigator.clipboard.writeText(text);
+          alert("تم النسخ");
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") prompt("انسخ النص", text);
+      }
+    }),
+  );
+  el("steps").replaceChildren(
+    button(
+      "أتممت القراءة",
+      () => {
+        state.days[day()] = toggle(state.days[day()] || [], id);
+        save();
+        controls();
+      },
+      today.includes(id),
+    ),
+  );
+}
+el("search").oninput = () => {
+  limit = 40;
+  list();
+};
+list();
