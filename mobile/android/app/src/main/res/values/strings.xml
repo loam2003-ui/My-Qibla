@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">نور القبلة – Noor Al Qibla</string>
+    <string name="title_activity_main">نور القبلة – Noor Al Qibla</string>
+    <string name="package_name">com.loam2003.nooralqibla</string>
+    <string name="custom_url_scheme">com.loam2003.nooralqibla</string>
+</resources>

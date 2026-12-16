@@ -1,0 +1,11 @@
+{
+  "appId": "com.loam2003.nooralqibla",
+  "appName": "نور القبلة – Noor Al Qibla",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "server": { "androidScheme": "https" }
+}
