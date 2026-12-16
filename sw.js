@@ -1,5 +1,5 @@
 const prefix = "my-qibla-noor-",
-  version = prefix + "15.1";
+  version = prefix + "15.2";
 const assets = [
   "./",
   "./index.html",
@@ -40,7 +40,7 @@ self.addEventListener("activate", (event) =>
       for (const k of await caches.keys())
         if (
           (k.startsWith(prefix) && k !== version) ||
-          k === "my-qibla-v11-worship"
+          k === "my-qibla-v11-worship" || k === "my-qibla-v10-counter"
         )
           await caches.delete(k);
       await self.clients.claim();

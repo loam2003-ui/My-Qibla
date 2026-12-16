@@ -2,6 +2,9 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
+import sys
+base=sys.argv[1] if len(sys.argv)>1 else "d9c46cd"
+old_cache="my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-14.6"
 from shutil import which
 from tempfile import TemporaryDirectory
 from subprocess import check_output
@@ -9,12 +12,12 @@ from playwright.sync_api import sync_playwright
 
 with TemporaryDirectory() as tmp, sync_playwright() as p:
     root=Path(tmp)
-    for name in check_output(['git','ls-tree','-r','--name-only','d9c46cd'],text=True).splitlines():
+    for name in check_output(['git','ls-tree','-r','--name-only',base],text=True).splitlines():
         if name.endswith(('.mp3','.py','.md')):
             continue
         path=root/name
         path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_bytes(check_output(['git','show','d9c46cd:'+name]))
+        path.write_bytes(check_output(['git','show',base+':'+name]))
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,directory=str(root),**kwargs)
@@ -29,7 +32,10 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     t.goto(url)
     t.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     t.evaluate("""async()=>{localStorage['mq-quran-last']='2:255';await caches.open('noor-recordings-v1');await caches.open('unrelated')}""")
-    for item in [*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),*Path('data').glob('*.json')]:
+    assert t.evaluate('k=>caches.has(k)',old_cache)
+    (root/'data').mkdir(exist_ok=True)
+    for item in [*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),Path('manifest.webmanifest'),*Path('data').glob('*')]:
+        if item.suffix=='.mp3': continue
         (root/item).write_bytes(item.read_bytes())
     t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
     t.wait_for_function("async()=>!!(await navigator.serviceWorker.ready).waiting")
@@ -38,13 +44,13 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     t.goto(url)
     t.click("#navWorship")
     t.wait_for_selector('#cards button')
-    t.wait_for_function("async()=>!(await caches.keys()).includes('my-qibla-noor-14.6')")
+    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
     assert t.evaluate("async()=>await caches.has('unrelated')&&await caches.has('noor-recordings-v1')")
     context.set_offline(True)
     t.reload()
     t.click('#navWorship')
     t.click('#resume button')
     assert '2:255' in t.inner_text('#heading')
-    print('PASS upgrade from d9c46cd, preserved caches, offline resume')
+    print('PASS upgrade from',base,' preserved caches, offline resume')
     browser.close()
     server.shutdown()
