@@ -13,3 +13,31 @@ With the server above running, install Python Playwright and Chromium in your de
 ## Content
 
 The Quran is distributed verbatim from [Tanzil Project](https://tanzil.net), Uthmani 1.1, © 2007–2026, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) subject to the [full notice and no-change terms](data/quran.txt). Consult [updates](https://tanzil.net/updates/). See [development status](DEVELOPMENT_STATUS.md) for metadata credits, audio licensing, guide references and outstanding verification. No official affiliation is implied.
+
+## Library and backups
+
+See [SOURCES.md](SOURCES.md) for the CC BY-SA 4.0 Arabic selections, exact revisions, changes, independent comparison method and limitations.
+
+In مكتبة العبادات choose القراءة and تصفّح المصحف or enter a reference such as ٢:٢٥٥. Opening a verse saves it immediately. متابعة القرآن returns to that verse even if a different book was read later. Opening a verse does not count it as completed.
+
+For a portable copy choose الأدوات → النسخ الاحتياطي والاستعادة. Use a long unique passphrase (minimum 10 characters), save the .noor download to Files and keep your password separately. There is no recovery service. Use the same panel to choose the file, enter its password, then confirm replacement. Make a fresh backup first and close other tabs. Restore replaces the supported records, reloads the app and discards unsaved drafts. It does not combine two histories. Location and audio files are excluded. On-device storage remains unencrypted. A test preview has separate storage from production.
+
+Run the four scripts sequentially with the server above running.
+
+```sh
+python3 tests/mobile.py && python3 tests/readings.py && python3 tests/reopen.py && python3 tests/backup.py
+```
+
+## Isolated iPhone QA
+
+Open the authenticated Cloud preview in Safari as the environment owner while the server is running. Use test data. Load once online, open the library and choose 2:255. Open a weekday reading, quit, switch to airplane mode and reopen the same saved app. Verify متابعة القرآن, saved marks, reading size and audio. Reconnect before testing export to Files and restore. If the authentication gateway prevents standalone launch, repeat on an isolated branch origin.
+
+An optional persistent draft URL can be created locally with Netlify CLI after Netlify authorization. Use a separate empty test project and a clean scratch directory. Do not link the production project. Authorize the CLI in your own browser with `npx netlify-cli login`, then copy the test project ID from its Project configuration → General. From a checkout of this development branch, run the following with a new temporary directory and replace TEST_PROJECT_ID with that test project's ID.
+
+```sh
+preview_dir=$(mktemp -d)
+git archive HEAD -- '*.js' '*.html' '*.webmanifest' '*.png' '*.css' data | tar -xf - -C "$preview_dir"
+(cd "$preview_dir" && npx netlify-cli deploy --no-build --dir . --site TEST_PROJECT_ID)
+```
+
+Use only the draft deploy URL. Do not add --prod. Treat a Netlify draft link as accessible to anyone with the URL unless project access controls are enabled.

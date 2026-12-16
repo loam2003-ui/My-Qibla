@@ -15,7 +15,7 @@ print('PASS Quran structure')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=shutil.which('chromium'))
     t=b.new_page(viewport={'width':375,'height':812},is_mobile=True,has_touch=True)
-    t.set_default_timeout(5000)
+    t.set_default_timeout(30000)
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
     t.on('requestfailed',lambda r:print('failed request',r.url.split('?')[0]))

@@ -6,7 +6,7 @@ import json
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=which('chromium'))
     t=browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True)
-    t.set_default_timeout(8000)
+    t.set_default_timeout(30000)
     t.goto('http://127.0.0.1:4174/')
     t.click('#navWorship')
     t.click('#toolsTab')

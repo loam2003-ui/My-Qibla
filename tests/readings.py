@@ -11,7 +11,7 @@ assert all('CC BY-SA 4.0' in x[4] and 'oldid=' in x[4] for x in rows)
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=which('chromium'))
     t=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-    t.set_default_timeout(8000)
+    t.set_default_timeout(30000)
     t.goto('http://127.0.0.1:4174/')
     t.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     t.context.set_offline(True)

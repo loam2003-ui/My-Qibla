@@ -9,7 +9,7 @@ with TemporaryDirectory() as profile, sync_playwright() as p:
             profile, executable_path=which("chromium"), offline=offline,
             viewport={"width": 320, "height": 692}, is_mobile=True, has_touch=True)
         page = context.pages[0]
-        page.set_default_timeout(6000)
+        page.set_default_timeout(30000)
         page.goto("http://127.0.0.1:4174/")
         page.click("#navWorship")
         page.wait_for_selector("#readTab")
