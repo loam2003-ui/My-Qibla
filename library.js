@@ -53,6 +53,12 @@ function daily() {
 const history = "السجل",
   marks = "العلامات",
   favorites = "المفضلة";
+const searchable = new Map();
+function matches(id, title, body, q) {
+  if (!q) return true;
+  if (!searchable.has(id)) searchable.set(id, normalize(title + " " + body));
+  return searchable.get(id).includes(q);
+}
 function list() {
   el("reader").hidden = true;
   el("browse").hidden = false;
@@ -89,7 +95,7 @@ function list() {
         (filter === marks && state.marks.includes(id)) ||
         (filter === favorites && fav.includes(id)) ||
         (filter === "صباح ومساء" && cat === "أذكار")) &&
-      (!q || normalize(title + " " + body).includes(q)),
+      matches(id, title, body, q),
   );
   el("results").replaceChildren(
     ...rows
@@ -124,7 +130,7 @@ function open(x) {
   el("passage").textContent = body;
   el("reference").textContent = source;
   controls();
-  el("heading").focus();
+  el("heading").focus({ preventScroll: true });
   el("reader").scrollIntoView();
 }
 function controls() {
@@ -210,7 +216,6 @@ try {
   el("selectors").textContent =
     "تعذّر التحقق من المصحف. أعد التحميل عند الاتصال.";
 }
-list();
 import "./tools.js";
 function section(id, title, action) {
   const b = button(title, () => {

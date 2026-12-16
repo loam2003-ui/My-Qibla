@@ -13,3 +13,10 @@ V14 local player, category and favorites playlists, elapsed listening estimate, 
 - https://upload.wikimedia.org/wikipedia/commons/5/5f/Chapter_1%2C_Al-Fatiha_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
 - https://upload.wikimedia.org/wikipedia/commons/2/20/Chapter_112%2C_Al-Ikhlas_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
 - https://upload.wikimedia.org/wikipedia/commons/a/a4/Chapter_114%2C_Al-Nas_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+
+## Resume here
+
+- d6266ef V11, c843959 V12, ca63158 V13, c51dcb4 V14. Use git log for subsequent fixes. Push only HEAD:refs/heads/v11-worship-library. No deployment.
+- Final regression pass via python3 tests/mobile.py (README). Validated ordered 6,236 verses and 30 distinct juz starts, runtime hash, RTL Chromium 375px, search, inherited favorites, verse navigation, history, bookmarks, reader, group and debt controls, print isolation, offline reload, audio and deletion. Existing compass math, mock AlAdhan times, calendar navigation, prayer counter and persisted Tasbih passed. Missing offline favicon resolved. All JS syntax checks passed.
+- Next obtain edition-specific rights and source comparisons for the missing books, weekday and post-prayer texts and recordings. Have a qualified reviewer check the summaries, short dhikr, inherited calendar occasions and prayer-time assumptions. No independent scholarly certification.
+- Test on iPhone Safari and installed PWA, hardware compass/camera/location, VoiceOver, live prayer API, actual PDF sharing, quota pressure and upgrades from an installed prior version. No server, push notifications or multi-device synchronization. Storage is browser-local, unencrypted, subject to eviction. Live times need network. Aim to add export/restore and improve long-library browsing. Preserve legacy keys and bump sw.js cache version after edits.

@@ -87,11 +87,14 @@
   flex: 1;
 }
 @media print {
-  body:has(#paper:not([hidden])) *:not(:has(#paper)):not(#paper) {
+  body:not(.printWill) #extras {
     display: none !important;
   }
-  body:has(#paper:not([hidden])),
-  body:has(#paper:not([hidden])) *:has(#paper),
+  body.printWill *:not(:has(#paper)):not(#paper) {
+    display: none !important;
+  }
+  body.printWill,
+  body.printWill *:has(#paper),
   #paper:not([hidden]) {
     display: block !important;
     position: static !important;

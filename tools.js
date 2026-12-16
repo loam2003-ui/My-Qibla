@@ -26,7 +26,7 @@ root.innerHTML = `
 <select id="kind" aria-label="نوع الختمة"><option value="solo">شخصية</option><option value="group">جماعية</option></select>
 <p id="progress"></p><div id="parts"></div><button id="resetParts">بدء ختمة جديدة</button></details>
 <details><summary>سجلّ القضاء</summary>أدخل المتبقي عليك حسب تكليفك، وأنقصه بعد الأداء. هذا السجل لا يحدّد ما يجب عليك.<div id="owed"></div></details>
-<details><summary>مسوّدة وصية</summary>للتنظيم فقط. ليست فتوى أو وثيقة قانونية نافذة. راجع أهل الاختصاص في الحقوق والثلث والميراث والقانون المحلي. لا تكتب كلمات المرور. تبقى الحقول في الذاكرة فقط حتى إعادة التحميل. النسخ المطبوعة خارج التطبيق.
+<details><summary>مسوّدة وصية</summary><p>للتنظيم فقط. ليست فتوى أو وثيقة قانونية نافذة. راجع أهل الاختصاص في الحقوق والثلث والميراث والقانون المحلي. لا تكتب كلمات المرور. تبقى الحقول في الذاكرة فقط حتى إعادة التحميل. النسخ المطبوعة خارج التطبيق.</p>
 <a href="https://www.sistani.org/arabic/book/13/688/">أحكام الوصية</a>
 <div id="draft"></div><button id="preview">معاينة</button><button id="clearDraft">مسح</button><div id="paper" hidden></div><button hidden id="print">طباعة أو حفظ PDF</button></details>
 <details><summary>تذكير القراءة</summary>يظهر داخل التطبيق أثناء فتحه فقط. <input id="when" aria-label="وقت التذكير" type="time"><button id="cancelTime">إلغاء</button></details>`;
@@ -150,6 +150,8 @@ const fields = [
 const inputs = fields.map((name) => {
   const label = document.createElement("label"),
     box = document.createElement("textarea");
+  box.autocomplete = "off";
+  box.spellcheck = false;
   box.oninput = hide;
   label.append(name, box);
   el("draft").append(label);
@@ -161,7 +163,13 @@ el("preview").onclick = () => {
     inputs.map((x, i) => fields[i] + "\n" + x.value).join("\n\n");
   el("paper").hidden = el("print").hidden = false;
 };
-el("print").onclick = () => window.print();
+el("print").onclick = () => {
+  document.body.classList.add("printWill");
+  window.print();
+};
+window.addEventListener("afterprint", () =>
+  document.body.classList.remove("printWill"),
+);
 el("clearDraft").onclick = () => {
   if (confirm("مسح المسودة؟")) {
     inputs.forEach((x) => (x.value = ""));
