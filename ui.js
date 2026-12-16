@@ -26,7 +26,9 @@ export function put(key, value) {
 export const normalize = (s) =>
   s
     .normalize("NFKD")
+    .replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) & 15))
     .replace(/[\p{M}ـۖ-ۭ]/gu, "")
     .replace(/ٱ/g, "ا")
-    .replace(/ى/g, "ي")
+    .replace(/ک/g, "ك")
+    .replace(/[ىی]/g, "ي")
     .trim();

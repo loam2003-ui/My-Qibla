@@ -21,7 +21,8 @@ const toggle = (arr, id) =>
   arr.includes(id) ? arr.filter((i) => i !== id) : [id, ...arr];
 function daily() {
   const d = new Date(),
-    entry = items[d.getDay() + 3] || items[0];
+    weekday = find("weekday-" + d.getDay()),
+    entry = weekday || items[d.getDay() + 3] || items[0];
   const goal = document.createElement("input");
   Object.assign(goal, { type: "number", min: 1, max: 999, value: state.goal });
   goal.setAttribute("aria-label", "هدف القراءة اليومي");
@@ -40,23 +41,31 @@ function daily() {
       : state.history.map(find).find((row) => row?.[5] != null));
   if (verse && verse[5] != null && !localStorage.getItem("mq-quran-last"))
     localStorage.setItem("mq-quran-last", verse[0]);
+  const progress = document.createElement("progress");
+  progress.max = state.goal;
+  progress.value = (state.days[day()] || []).length;
+  progress.setAttribute("aria-label", "تقدّم القراءة");
+  goal.addEventListener("change", () => (progress.max = state.goal));
   el("today").replaceChildren(
     ...(verse?.[5] != null
       ? [button("متابعة القرآن · " + verse[1], () => open(verse))]
       : []),
     button(
-      "ورد " +
-        d.toLocaleDateString("ar", { weekday: "long" }) +
-        " · " +
-        entry[1],
+      weekday
+        ? entry[1]
+        : "ورد " +
+            d.toLocaleDateString("ar", { weekday: "long" }) +
+            " · " +
+            entry[1],
       () => open(entry),
     ),
     document.createElement("br"),
-    "اختيار للقراءة، لا دعاء مخصوص باليوم",
+    weekday ? "من مفاتيح الجنان" : "اختيار للقراءة، لا دعاء مخصوص باليوم",
     document.createElement("br"),
     "قرأت اليوم " + (state.days[day()] || []).length + " من ",
     goal,
     " نصوص ",
+    progress,
     ...(last && last !== verse
       ? [button("متابعة · " + last[1], () => open(last))]
       : []),
@@ -71,31 +80,35 @@ function matches(id, title, body, q) {
   if (!searchable.has(id)) searchable.set(id, normalize(title + " " + body));
   return searchable.get(id).includes(q);
 }
+let returnY = 0;
+function back() {
+  list();
+  window.scrollTo(0, returnY);
+}
 function list() {
   el("reader").hidden = true;
   el("browse").hidden = false;
   daily();
-  const filters = [
-    "الكل",
-    ...new Set(items.map((x) => x[2])),
-    "صباح ومساء",
-    favorites,
-    marks,
-    history,
-  ];
-  el("filters").replaceChildren(
-    ...filters.map((f) =>
-      button(
-        f,
-        () => {
-          filter = f;
-          limit = 40;
-          list();
-        },
-        filter === f,
-      ),
-    ),
-  );
+  const quick = ["الكل", favorites, marks, history];
+  const categories = [...new Set(items.map((x) => x[2])), "صباح ومساء"];
+  const choose = (f) =>
+    button(
+      f,
+      () => {
+        filter = f;
+        limit = 40;
+        el("collections").open = false;
+        list();
+      },
+      filter === f,
+    );
+  el("shortcuts").replaceChildren(...quick.map(choose));
+  el("filters").replaceChildren(...categories.map(choose));
+  el("collections").querySelector("summary").textContent = categories.includes(
+    filter,
+  )
+    ? "المجموعة · " + filter
+    : "تصفّح المجموعات";
   const q = normalize(el("search").value);
   const rows = (
     filter === history ? state.history.map(find).filter(Boolean) : items
@@ -107,8 +120,10 @@ function list() {
         (filter === marks && state.marks.includes(id)) ||
         (filter === favorites && fav.includes(id)) ||
         (filter === "صباح ومساء" && cat === "أذكار")) &&
-      matches(id, title, body, q),
+      (/^\d+:\d+$/.test(q) ? id === q : matches(id, title, body, q)),
   );
+  el("resultsCount").textContent =
+    filter + " · " + rows.length.toLocaleString("ar") + " نتيجة";
   el("results").replaceChildren(
     ...rows
       .slice(0, limit)
@@ -131,6 +146,7 @@ function list() {
     );
 }
 function open(x) {
+  if (!el("browse").hidden) returnY = window.scrollY;
   current = x;
   const [id, title, , body, source] = x;
   if (x[5] != null) {
@@ -147,7 +163,21 @@ function open(x) {
   el("reader").hidden = false;
   el("heading").textContent = title;
   el("passage").textContent = body;
-  el("reference").textContent = source;
+  el("reference").replaceChildren(
+    ...source.split(/(https:\/\/[^\s]+)/).map((part) => {
+      if (!part.startsWith("https://")) return part;
+      const link = document.createElement("a");
+      link.href = part;
+      link.rel = "noopener noreferrer";
+      link.target = "_blank";
+      link.textContent = part.includes("wikisource")
+        ? "المصدر"
+        : part.includes("creativecommons")
+          ? "الترخيص"
+          : "Tanzil";
+      return link;
+    }),
+  );
   controls();
   el("heading").focus({ preventScroll: true });
   el("reader").scrollIntoView();
@@ -163,7 +193,7 @@ function controls() {
   el("reader").classList.toggle("dark", !!state.dark);
   el("passage").style.fontSize = state.size + "px";
   el("controls").replaceChildren(
-    button("رجوع", list),
+    button("رجوع", back),
     button(
       "♥ المفضلة",
       () => {
@@ -256,6 +286,15 @@ function section(id, title, action) {
   el("sections").append(b);
   return b;
 }
+let renderedDay = day();
+function refreshDaily() {
+  if (day() !== renderedDay) {
+    renderedDay = day();
+    daily();
+  }
+}
+document.addEventListener("visibilitychange", refreshDaily);
+el("navWorship").addEventListener("click", refreshDaily);
 section("readTab", "القراءة", list).click();
 section("toolsTab", "الأدوات", () => (el("extras").hidden = false));
 import { audioLibrary } from "./audio.js";

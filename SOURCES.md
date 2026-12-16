@@ -26,4 +26,21 @@ Comparison texts used only to check the transcriptions. Each included body match
 - 50 https://www.duas.org/mobile/sahifasajjadia-dua50-in-fear.html
 - 52 https://www.duas.org/mobile/sahifasajjadia-dua52-imploring-god.html
 
-Selections SHA-256 51b4c9469b743848545e25758b25c193d31ce434057b34aa891cb821b3704954
+## Mafatih al-Jinan selections
+
+Arabic passages from Abbas al-Qummi, Persian Wikisource contributors, [CC BY-SA 4.0](https://fa.wikisource.org/w/api.php?action=query&meta=siteinfo&siprop=rightsinfo&format=json). Adaptations under the same terms. Only the Arabic readings are included. Persian commentary, bracketed variants and surrounding material omitted. Source glyphs retained. Titles and excerpt boundaries editorial.
+
+- [Weekday prayers, pp. 23–28 of the digitization](https://fa.wikisource.org/w/index.php?oldid=142637), [history](https://fa.wikisource.org/w/index.php?curid=41815&action=history). Sunday and Wednesday texts and five selections.
+- [Weekly visits, pp. 54–60](https://fa.wikisource.org/w/index.php?oldid=142639), [history](https://fa.wikisource.org/w/index.php?curid=41952&action=history). Seven readings and three excerpts (Saturday and two Monday visits).
+
+Same normalized comparison as above, excluding the separate opening basmala in weekday prayers. Each body matched in the corresponding Duas.org day file. No Duas.org text is copied from these comparison files.
+
+- https://www.duas.org/data_v2/sunday-rites-taqeeb.json
+- https://www.duas.org/data_v2/monday-rites-taqeeb.json
+- https://www.duas.org/data_v2/tuesday-rites-taqeeb.json
+- https://www.duas.org/data_v2/wednesday-rites-taqeeb.json
+- https://www.duas.org/data_v2/thursday-rites-taqeeb.json
+- https://www.duas.org/data_v2/friday-rites-taqeeb.json
+- https://www.duas.org/data_v2/saturday-rites-taqeeb.json
+
+Selections SHA-256 5bcdf09956647724ccd871665ddf55fe7f6c09f6de66ed4581b69b5b754ea97f
