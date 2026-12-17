@@ -32,9 +32,23 @@ export function shelf(section, items, audio, readItem) {
   panel.innerHTML = `<div id="stacks"><div class="shelfHead"><small>نور القبلة · خزانة القراءة</small><h2>المكتبة الإسلامية</h2><input type="search" id="universal" placeholder="ابحث في الكتب والقرآن والصوت" aria-label="بحث شامل"></div>
  <div class="shelfTools"><select id="subject" aria-label="موضوع المكتبة"></select><button id="syncShelf">تحديث الفهرس</button></div>
  <p id="shelfStatus" role="status"></p><div id="lastBook"></div><div id="bookGrid"></div><div id="hits"></div>
- <details><summary>إضافة كتاب من جهازي</summary><p>TXT · EPUB · PDF · JSON حتى ٢٥ م.ب. تُحفظ الكتب على هذا الجهاز ولا تُرفع إلى الإنترنت. احتفظ بالملف الأصلي. البحث في PDF يحتاج طبقة نصية.</p><input id="importBook" type="file" accept=".txt,.epub,.pdf,.json"></details>
+ <details><summary>دليل المصادر الإسلامية والصوتية</summary><p>روابط للمصادر الأصلية، وليست تسجيلات أو كتباً مستضافة في نور القبلة. الدمج المباشر والتنزيل يتطلبان التحقق من الإذن.</p><div id="sourceDirectory"></div></details><details><summary>إضافة كتاب من جهازي</summary><p>TXT · EPUB · PDF · JSON حتى ٢٥ م.ب. تُحفظ الكتب على هذا الجهاز ولا تُرفع إلى الإنترنت. احتفظ بالملف الأصلي. البحث في PDF يحتاج طبقة نصية.</p><input id="importBook" type="file" accept=".txt,.epub,.pdf,.json"></details>
  <details><summary>سجل القراءة والعلامات والملاحظات</summary><div id="bookLog"></div></details></div><article id="leaf" hidden></article>`;
   el("sound").after(panel);
+  const directory = el("sourceDirectory");
+  for (const [name, url, kind] of [
+    ["صوت الشيعة","https://shiavoice.com/","لطميات وأدعية"],
+    ["شيعة كاست","https://app.shiacast.com/","صوتيات"],
+    ["صوت الأحزان","https://web.soutalahzan.com/","صوتيات"],
+    ["مكتبة أهل البيت","https://ablibrary.net/","كتب"],
+    ["مكتبة رافد","https://lib.rafed.net/","كتب"],
+    ["المكتبة الإسلامية","https://www.al-islam.org/","كتب وترجمات"],
+    ["مكتب السيد السيستاني","https://www.sistani.org/arabic/","فقه"]
+  ]) {
+    const entry = document.createElement("p");
+    entry.append(link(name, url), text("small", " · " + kind));
+    directory.append(entry);
+  }
   const topic = el("subject"),
     q = el("universal"),
     grid = el("bookGrid"),
