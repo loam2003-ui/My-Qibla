@@ -1,5 +1,37 @@
 # Noor Al Qibla development
 
+## V13 digital library · web build 1302
+
+Production https://joyful-mermaid-7e4910.netlify.app/ runs e995af7 on main, Netlify deploy 6b23becda6775e99003b53b0. All 47 files checked against GitHub matched after accounting for Netlify injection. Live Chromium verified settings, update check, books, catalog refresh, ten tracks, Quran and offline reload. Netlify's optional HUD cannot load offline. No site URL or app identifier change.
+
+Phase 0 confirmed all 30 original V12 production files matched 54d48c0. The cache-first worker could wait for existing windows to close. Commits 6de6698 and 7278cb6 enabled full precaching before activation, bypassing HTTP cache on worker checks, version messaging and manual reload. All 32 files in the intermediate V12 build matched. Existing installations should open online, then reopen the installed window after download. Settings → التحقق من التحديثات → تطبيق التحديث وإعادة التحميل when prompted. Do not remove the app or clear storage. Actual reported iPhone installation was not accessible.
+
+Rollback is Netlify deploy 6b23baeddfb6583301e8ce2c at 7278cb6, V12 build 1202. Local archive rollback1202.zip passed integrity verification. Its SHA256 is 5ca0228c828b0a0694e73b127f60334dc504ea30510b7f4fbe7dd22f78c01aee. The earlier V12 rollback remains below. Before downgrading keep a fresh encrypted export and original personal files. Older builds cannot read new V13 backup fields.
+
+### Implementation and limits
+
+- 75f119d implements shelf.js, imports.js, catalog.js, shelf.css, audio.js, library.js, updates.js, backup.js, index.html, sw.js, vendor parsers and tests. Seven Arabic subjects, global search, typographic covers, author context, chapter progress, notes, bookmarks, themes, device imports and deletion. No OCR, EPUB fixed-layout reproduction or DRM bypass. Personal files stay local, outside encrypted backups. Reimport the same book bytes to reconnect its backed-up notes. Audio file IDs are device-specific.
+- The original Tanzil file has 6,236 verses and a live SHA256 matching the original download. 39 existing Arabic selections, including 20 Sahifa and 17 Mafatih items in two partial shelf collections, plus two excerpts. No additional full books. Ten CC0 Quran recordings including new chapters 93, 95 and 96. See SOURCES.md and admin/provenance.json (1e43e9b). One official link to Minhaj is available. The other requested editions still need rights and textual review.
+- Audio genres, downloads, imports, playlists, speed, repeat, shuffle, sleep timer, history, resume and Media Session controls. No verified synchronized timings or alternate quality streams. No new licensed non-Quran recordings or verified radoud profiles. The private local owner queue includes 27 requested names and four further research leads. No candidate or unsupported attribution was published. Confirm official channels, geography, biographies, dates and rights first. No automated scraping.
+- Independent branch noor-catalog at c16496c. Owner console in admin/owner.mjs and admin/README.md uses authenticated GitHub CLI. Manual review and explicit IDs only. Tested owner read and negative validation, no live destructive test. The queue is local. No hosted admin dashboard, automated feeds, multi-user access management, or additional branch protection. Public clients have no credentials. Single 950 KB reviewed JSON index. Pagination, hosted asset rights and scale testing are pending.
+- Tests passed on build 1301 for mobile, readings, reopen, encrypted backup, dashboard and digital shelf in both Chromium and WebKit, settings, six migration baselines and Node owner/legacy backup checks. Initial migration timeouts exposed a test race. Final tests require the replacement controller, stop the source server and verify exact offline 2:255. Chromium also rendered a PDF offline. The simple local HTTP server lacked media Range support. Downloaded audio playback passed in both engines.
+
+Build 1301 (6ef8aec) passed the original gate but a live WebKit stream subsequently stalled. Build 1302 (e995af7) buffers the ten small same-origin CC0 tracks in memory when selected on the web. No permanent download without a user action. The player may need a second tap under media policies. Touch playback before and after download passed on both engines, as did upgrade from 1301 and the mobile regression. Live WebKit then passed playback, settings and shelf. Chromium verified production catalog refresh, settings and offline Quran. Hardware checks remain pending.
+
+### Android 1.2.0
+
+[GitHub prerelease](https://github.com/loam2003-ui/My-Qibla/releases/tag/android-v1.2.0) from 3e714be on android/noor-capacitor. Implementation 956d072, version code 3, com.loam2003.nooralqibla, Android 10+. Embedded build 1301 uses the native wrapper's bundled files and has no dependency on the web delivery fix. Original 1.0.0 and 1.1.0 certificate SHA256 78fd526e8efcda8e5acc46820c125de177f6a998ead9b35c363e1c28df9dec97 verified. Gradle release, apksigner, zipalign, jarsigner, bundletool, scheduler simulation and package extraction tests passed. Self-signed AAB without timestamp. GitHub Releases asset endpoint returned HTTP 401. Both pinned downloads were fetched back and matched SHA256SUMS. No Play Store submission.
+
+[تحميل التطبيق لأندرويد · Download signed APK](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/3e714be23bf9dc31ce02f41d0100db9bdabc9d29/mobile/distribution/1.2.0/Noor-Al-Qibla-1.2.0.apk)
+
+Android 10+ · com.loam2003.nooralqibla · version code 3. Install over 1.1.0 without uninstalling. Keep an encrypted backup and original personal files. Downloads are hosted in the Android branch at a pinned Git commit.
+
+[Google Play bundle](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/3e714be23bf9dc31ce02f41d0100db9bdabc9d29/mobile/distribution/1.2.0/Noor-Al-Qibla-1.2.0.aab) · [SHA-256 checksums](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/3e714be23bf9dc31ce02f41d0100db9bdabc9d29/mobile/distribution/1.2.0/SHA256SUMS)
+
+V13 brings an offline library, two selected collections, book imports, notes, playlists and ten CC0 Quran recordings. No unverified reciter profiles. Background audio and lock-screen actions depend on Android and WebView. Physical in-place update and device features await field testing.
+
+Next QA needs physical iPhone standalone update, Android upgrade over 1.1.0, device storage limits, background/lock-screen playback, notification scheduling, widgets, camera, location and compass. Keep a backup before updating. Confirm rights and official channels before expanding the public library. The catalog console has no automatic publish path for unreviewed records.
+
 ## V12 production and Android 1.1.0
 
 Production https://joyful-mermaid-7e4910.netlify.app/ deployed from main 54d48c0 via automatic Netlify deploy 6b238d06ee3c3f7f09456f61 after 11 passing web runs. Includes 1d872a2. All 30 runtime files matched after accounting for host injection. Live mobile Chromium opened the Quran online and offline. Netlify's optional HUD failed offline as expected. Close all app windows and reopen to activate the waiting worker. Do not clear site data.
