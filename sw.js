@@ -1,9 +1,11 @@
 const prefix = "my-qibla-noor-",
-  version = prefix + "16.0-dev.2";
+  version = prefix + "16.1";
 const assets = [
   "./",
   "./index.html",
   "./app.js",
+  "./settings.js",
+  "./settings.css",
   "./library.js",
   "./library.css",
   "./ui.js",
@@ -40,7 +42,8 @@ self.addEventListener("activate", (event) =>
       for (const k of await caches.keys())
         if (
           (k.startsWith(prefix) && k !== version) ||
-          k === "my-qibla-v11-worship" || k === "my-qibla-v10-counter"
+          k === "my-qibla-v11-worship" ||
+          k === "my-qibla-v10-counter"
         )
           await caches.delete(k);
       await self.clients.claim();

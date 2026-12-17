@@ -104,7 +104,7 @@ with sync_playwright() as p:
     tap('رجوع')
     click('#audioTab')
     t.locator('#tracks button').first.click()
-    t.wait_for_function('document.querySelector("audio").currentTime>0')
+    t.wait_for_function('document.querySelector("#player").currentTime>0')
     t.once('dialog',lambda d:d.accept())
     tap('حذف')
     t.wait_for_function('document.querySelector("#usage").textContent.includes("0.00 م.ب")')

@@ -4,7 +4,7 @@ from threading import Thread
 from pathlib import Path
 import sys
 base=sys.argv[1] if len(sys.argv)>1 else "d9c46cd"
-old_cache="my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
+old_cache="my-qibla-noor-15.3" if base=="fa1a399" else "my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
 from shutil import which
 from tempfile import TemporaryDirectory
 from subprocess import check_output
