@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نور القبلة · إدارة الفهرس</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5ee;color:#103e34;font:17px/1.6 system-ui;margin:auto;max-width:1100px;padding:18px}header,section{padding:18px;background:white;border-radius:18px;margin-bottom:15px}header{background:#103e34;color:white;border-bottom:5px solid #cca75e}main{display:grid;grid-template-columns:2fr 3fr;gap:12px}button,input,select,textarea{font:inherit;padding:7px;max-width:100%;border:1px solid #9eb6a9;border-radius:8px}button{background:#135443;color:white;cursor:pointer;margin:3px}button:hover{background:#236d59}input,select,textarea{width:100%;margin-bottom:8px}label{display:block}input[type=checkbox]{width:auto}#rows button{width:100%;text-align:right}#rows{max-height:75vh;overflow:auto}#approve{background:#926a20}#remove{background:#872f29}#status{position:sticky;top:0;background:#fff4d4;padding:8px;z-index:1}#fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}section{min-width:0}textarea{direction:ltr}small{display:block}@media(max-width:680px){main{display:block}#rows{max-height:35vh}}
+</style>
+<header><strong>نور القبلة · إدارة المحتوى</strong><small>جلسة المالك المحلية · مراجعة مستقلة قبل النشر</small></header>
+<p role="status" id="status">جارٍ التحقق…</p>
+<section><details><summary>المصادر والمزامنة</summary>
+<p>فحص HTTP لا يثبت صلاحية التشغيل أو حقوق النشر. اختر مصدراً للفحص أو جلب مقترحات خاصة.</p>
+<select id="provider"></select><button id="probe">فحص المصدر</button><button id="sync">جلب للمراجعة</button>
+<label><input type="checkbox" id="auto"> مزامنة المصدر المحدد كل ٣٠ دقيقة أثناء الجلسة</label></details></section>
+<main><section><h2>الفهرس والمراجعة</h2><input id="query" placeholder="بحث بالعنوان أو المصدر"><select id="state"><option value="">الكل</option><option value="review">بانتظار المراجعة</option><option value="published">منشور</option></select><button id="create">إضافة سجل</button><div id="rows"></div></section>
+<section><h2 id="heading">تحرير سجل</h2><label>النوع<select id="type"></select></label><div id="fields"></div>
+<label>الترخيص<select id="license"><option>link only</option><option>permission</option><option>CC0</option><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>public domain</option></select></label>
+<label>مشغّل خارجي بإذن موثّق<select id="embed"><option value="">بدون</option><option>shiavoice</option><option>youtube</option><option>soundcloud</option></select></label>
+<label><input id="download" type="checkbox"> إذن تنزيل صريح</label>
+<label>فصول الكتاب بصيغة JSON (عنوان ونص لكل فصل)<textarea id="chapters" rows="3" placeholder='[["العنوان","النص"]]'></textarea></label>
+<small>كل حقول السجل المنشور عامة. احفظ العقود وبيانات الدخول خارج الفهرس.</small>
+<button id="check">فحص الرابط</button><button id="save">حفظ للمراجعة</button><button id="discard">تجاهل المسودة</button>
+<hr><p>النشر يخص النسخة المحفوظة فقط. راجع الحقوق والرابط وهوية المؤدي أولاً.</p>
+<button id="approve">اعتماد ونشر</button><button id="remove">إلغاء النشر</button></section></main>
+<script src="panel.js"></script></html>

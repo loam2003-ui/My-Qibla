@@ -10,7 +10,7 @@ const licenses = [
 ];
 export function validate(rows) {
   if (!Array.isArray(rows) || rows.length > 10000) throw Error();
-  const ids = new Set();
+  const ids = new Set(), sources = new Set();
   for (const r of rows) {
     if (
       ![
@@ -37,7 +37,14 @@ export function validate(rows) {
       Date.parse(r.verified) > Date.now()
     )
       throw Error();
+    const key = JSON.stringify([r.type, new URL(r.source).href, r.title.trim().normalize()]);
+    if (sources.has(key)) throw Error("Duplicate catalog entry");
+    sources.add(key);
     ids.add(r.id);
+    if (r.embed) {
+      if (r.type !== "audio" || !playerURL(r)) throw Error("Invalid embed");
+      continue;
+    }
     if (
       r.type === "book" &&
       r.license !== "link only" &&
@@ -75,4 +82,19 @@ export async function catalog(refresh = false) {
   const rows = validate(await res.json());
   if (refresh) await store.put(endpoint, new Response(JSON.stringify(rows)));
   return rows;
+}
+
+// Only owner-approved, canonical URLs can open an external player.
+// No third-party requests before the listener presses play.
+export function playerURL(row) {
+  if (row.license !== "permission" || row.download !== false) return null;
+  const voice = /^https:\/\/shiavoice\.com\/play-([a-zA-Z0-9]+)$/.exec(row.source);
+  if (row.embed === "shiavoice" && voice)
+    return "https://shiavoice.com/embed-" + voice[1];
+  const video = /^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/.exec(row.source);
+  if (row.embed === "youtube" && video)
+    return "https://www.youtube-nocookie.com/embed/" + video[1];
+  if (row.embed === "soundcloud" && /^https:\/\/soundcloud\.com\/[\w-]+\/[\w-]+$/.test(row.source))
+    return "https://w.soundcloud.com/player/?auto_play=false&url=" + encodeURIComponent(row.source);
+  return null;
 }

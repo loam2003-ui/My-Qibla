@@ -19,7 +19,7 @@ with sync_playwright() as p:
  t.evaluate('navigator.serviceWorker.ready.then(()=>true)')
  t.click('#navWorship')
  t.click('#booksTab')
- assert t.locator('.cover').count()==2
+ assert t.locator('.cover').count()==5
  t.locator('.cover').first.click()
  t.select_option('#chapters','2')
  t.fill('#annotation','ملاحظة خاصة')
@@ -65,7 +65,7 @@ with sync_playwright() as p:
  t.reload()
  t.click('#navWorship')
  t.click('#booksTab')
- t.wait_for_function('document.querySelectorAll(".cover").length===3')
+ t.wait_for_function('document.querySelectorAll(".cover").length===6')
  t.locator('#bookGrid button').first.click()
  t.select_option('#chapters','2')
  assert t.input_value('#annotation')=='ملاحظة خاصة'

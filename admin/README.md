@@ -16,3 +16,16 @@ All records require id (ext- plus lowercase letters, digits or hyphens), type, t
 - The hosted index currently fits one GitHub Contents request (950 KB cap). Keep large licensed books and recordings outside the index until pagination and asset hosting are provisioned. No automated feeds. Manual updates only. Removal does not revoke copies already saved offline.
 
 GitHub repository permissions remain the server-side write boundary. Keep the owner as sole branch writer and review collaborator permissions before granting access. No branch protection settings were changed. The queue is private and local, never checked into git.
+
+## Local visual dashboard
+
+From the project root, use Python 3.10+, Node 22.18+, curl and the owner's authenticated GitHub CLI. Run on a private computer. Never start a public tunnel to this console.
+
+    mkdir -m 700 ../noor-review
+    python3 -B admin/dashboard.py ../noor-review/catalog.json
+
+Open the printed private loopback URL on the same computer. Keep the fragment secret. Stop with Ctrl+C. Sessions expire after one hour. The public website cannot authenticate or publish. The local server checks the existing GitHub owner/admin guard before starting and the CLI checks again on publication. All API calls require an exact loopback host, same origin and a random session token. No GitHub token is sent to the browser. Use one instance per queue. Restart for a fresh URL.
+
+Select a source to check its response, or use the Sistani RSS or Wikisource search adapter to stage results. Optional automatic checks run every 30 minutes with the console open. HTTP 405, rate limiting, geo restrictions and redirects require manual inspection. Health alone never proves permission. Monitor requests are limited to listed public HTTPS hosts. Unlisted URLs require manual review. No automatic publishing. Check the original, identity, rights, public evidence and date. Private correspondence must never enter a public record. Use permissions-ar.md as unsent drafts.
+
+Create or edit records in the form. Save first, inspect the saved version, then approve that individual record with the separate confirmation. An edited published record stays live until replaced. Discard only affects local review. Pull into a fresh file to recover the live version. Publishing writes to noor-catalog, which clients refresh in the library. The bundled static snapshot is maintained in Git separately. Link-only audio appears in the artist directory. For official players use an audio row, canonical watch URL, provider, explicit permission evidence and download disabled. Only verified HTTPS hosts and supported URL forms pass the player allowlist. Do not enter extracted stream URLs. Use the exact Arabic category labels for the player. Provider endpoints and new integration types require a reviewed code change.

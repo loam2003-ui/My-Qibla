@@ -122,3 +122,8 @@
   min-height: 40px;
   padding-inline: 9px;
 }
+#profiles .artist{margin-block:.7rem;padding:.8rem;border:1px solid #ba995a;border-radius:14px;overflow-wrap:anywhere}
+#profiles .artist a{display:inline-block;color:inherit;text-underline-offset:4px;padding:8px 4px;line-height:1.8}
+#profiles summary{font-weight:700;cursor:pointer}
+#directory select{max-width:100%;min-width:0}
+#bookCredit a{color:inherit}

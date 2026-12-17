@@ -1,0 +1,106 @@
+[
+  {
+    "id": "recitation-100",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Chapter_100%2C_Al-Adiyat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/100.mp3",
+    "sha256": "799d6905704123564097dfe260fbd2c4896ae39cec472c0dc4e7078ed36ea047"
+  },
+  {
+    "id": "recitation-101",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chapter_101%2C_Al-Qaria_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/101.mp3",
+    "sha256": "9659e7124a6bc5894a9122c47f407bc08d1c93a974d6f6c8526ac7969ec88386"
+  },
+  {
+    "id": "recitation-102",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/06/Chapter_102%2C_At-Takathur_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/102.mp3",
+    "sha256": "0291ca5ff823b17bae5d06a3d891d72d1d03f51ff4aea172e5c3f03acac704cc"
+  },
+  {
+    "id": "recitation-103",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/19/Chapter_103%2C_Al-Asr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/103.mp3",
+    "sha256": "d35841f1c230d03e957c45c6d55f479b3f9ff6f2e0a0e0aed2e2ac0c20652756"
+  },
+  {
+    "id": "recitation-104",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Chapter_104%2C_Al-Humazah_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/104.mp3",
+    "sha256": "a74e8203bc60cfedd88a14a51da09c6955891ab1c6acdbf3274b942e433c377b"
+  },
+  {
+    "id": "recitation-105",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Chapter_105%2C_Al-Fil_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/105.mp3",
+    "sha256": "132386931bbacc6e67e476fa10a04ae46bed45c4dcbb70c55e5ecfb44e20db67"
+  },
+  {
+    "id": "recitation-106",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Chapter_106%2C_Quraysh_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/106.mp3",
+    "sha256": "d19956267c917110703c107e38eea112d3c9d678e3452d38a86c2b91094b0ee8"
+  },
+  {
+    "id": "recitation-109",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Chapter_109%2C_Al-Kafirun_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/109.mp3",
+    "sha256": "e802a1a0c58bff479c5f6ba607ff7149c4e4039e69f039dbaef09746a14dec0e"
+  },
+  {
+    "id": "recitation-111",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Chapter_111%2C_Al-Masad_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/111.mp3",
+    "sha256": "f230bbe50721832b3c58986a66a2ec447806516ae65d93d4fa2862ecdc1e8e16"
+  },
+  {
+    "id": "recitation-90",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Chapter_90%2C_Al-Balad_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "file": "data/90.mp3",
+    "sha256": "21f5d1b1686c0fc5be7f53429e70a168c99b985c539ccece5424d11d6127fb49"
+  },
+  {
+    "id": "sahifa54",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر",
+    "file": "data/editions.js",
+    "sha256": "2a93419c0cbeb9c840724566553c3a0069b2582476297e115b9d8ffb61d54429"
+  },
+  {
+    "id": "kumayl",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=244127",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر",
+    "file": "data/editions.js",
+    "sha256": "2a93419c0cbeb9c840724566553c3a0069b2582476297e115b9d8ffb61d54429"
+  },
+  {
+    "id": "shaq",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=283602",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر",
+    "file": "data/editions.js",
+    "sha256": "2a93419c0cbeb9c840724566553c3a0069b2582476297e115b9d8ffb61d54429"
+  }
+]

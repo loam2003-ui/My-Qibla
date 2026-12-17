@@ -1,9 +1,11 @@
+import { references } from "./data/references.js";
+import { playerURL } from "./catalog.js";
 import { normalize, button, el, get, put } from "./ui.js";
 export function audioLibrary(section) {
   const panel = document.createElement("section");
   panel.hidden = true;
   panel.id = "sound";
-  panel.innerHTML = `<h3>مكتبة الصوت</h3>تلاوة مرتلة · Aaqib Azeez · Wikimedia Commons · CC0
+  panel.innerHTML = `<h3>مكتبة الصوت</h3><small>٤٦ تسجيلاً عبر مشغّل صوت الشيعة · ٢٠ تلاوة مرتّلة بصوت Aaqib Azeez من Wikimedia Commons · CC0</small>
  <p id="playing" role="status"></p><audio id="player" controls preload="none"></audio>
  <div id="transport"></div><p id="usage"></p>
  <div id="genres"></div><select hidden id="playlist" aria-label="قائمة التشغيل"><option>الكل</option><option>المفضّلة</option><option>قرآن</option><option>دعاء</option><option>زيارة</option></select>
@@ -32,12 +34,34 @@ export function audioLibrary(section) {
     ["112", "الإخلاص"],
     ["113", "الفلق"],
     ["114", "الناس"],
-  ].map(([id, name]) => ({
+    ["100", "العاديات"],
+    ["101", "القارعة"],
+    ["102", "التكاثر"],
+    ["103", "العصر"],
+    ["104", "الهمزة"],
+    ["105", "الفيل"],
+    ["106", "قريش"],
+    ["109", "الكافرون"],
+    ["111", "المسد"],
+    ["90", "البلد"],
+
+  ].sort((a,b)=>Number(a[0])-Number(b[0])).map(([id, name]) => ({
     id,
     name,
     genre: "قرآن",
     src: "./data/" + id + ".mp3",
   }));
+  const hosted = references.filter(r=>r.embed==="shiavoice").map(r=>{
+    const code=/^https:\/\/shiavoice\.com\/play-([a-zA-Z0-9]+)$/.exec(r.source)[1];
+    return {
+      id:"sv-"+code, name:r.title+" · "+r.artist, genre:r.genre,
+      attribution:"صوت الشيعة · "+r.group, occasion:r.group, download:false,
+      frame:"https://shiavoice.com/embed-"+code, source:r.source,
+    };
+  });
+  const frameBox=document.createElement("div");
+  frameBox.id="providerPlayer";
+  player.after(frameBox);
   const storage = () => caches.open("noor-recordings-v1");
   const report = () => {
     el("usage").textContent =
@@ -136,12 +160,12 @@ export function audioLibrary(section) {
     clearTimeout(timer);
     if (+e.target.value)
       timer = setTimeout(() => {
-        player.pause();
+        if(active?.frame) stop(); else player.pause();
         e.target.value = "0";
       }, +e.target.value * 60000);
   };
   function remember() {
-    if (!active || !Number.isFinite(player.currentTime)) return;
+    if (!active || active.frame || !Number.isFinite(player.currentTime)) return;
     data.positions[active.id] = player.ended ? 0 : player.currentTime;
     data.history = [
       active.id,
@@ -151,6 +175,67 @@ export function audioLibrary(section) {
   }
   const lookup = (id) => tracks.find((t) => t.id === id);
   const matches = (s, q) => normalize(s).includes(q);
+  const externalLink = (name,href) => {
+    const a=document.createElement("a");
+    a.textContent=name+" ↗";
+    a.href=href;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    return a;
+  };
+  function external(box,country,group) {
+    const query=normalize(el("trackSearch").value);
+    const published=rows.filter(r=>r.type==="audio" && (r.license==="link only" || r.embed));
+    const byArtist=new Map();
+    for(const r of [...references,...published]){
+      if(r.type==="book" || country && country!==r.country) continue;
+      const artist=r.artist || rows.find(a=>a.id===r.artistId)?.title || r.attribution;
+      if(!byArtist.has(artist)) byArtist.set(artist,[]);
+      byArtist.get(artist).push(r);
+    }
+    const note=document.createElement("p");
+    note.textContent="مصادر خارجية · تتطلب الإنترنت وقد تعرض إعلانات. التشغيل والتنزيل حسب شروط المصدر. لا نعرض بلدًا بلا توثيق.";
+    for(const [artist,items] of byArtist){
+      const results=items.filter(r=>r.type==="audio" &&
+        (!group || (r.group || r.occasion)===group) &&
+        matches([artist,r.title,r.attribution,r.group,r.release,r.occasion,r.album].join(" "),query));
+      if(!results.length) continue;
+      if(!box.childElementCount) box.append(note);
+      const card=document.createElement("details"), head=document.createElement("summary");
+      card.className="artist";
+      head.textContent=artist+" · "+results.length;
+      card.append(head);
+      card.open=!!query || !!group;
+      for(const r of items.filter(x=>x.type==="reciter"))
+        card.append(externalLink(r.attribution,r.source));
+      for(const r of results){
+        const line=document.createElement("p");
+        line.append(externalLink([r.title,r.group || r.album,r.release,r.group ? "" : r.occasion,r.attribution].filter(Boolean).join(" · "),r.source));
+        if(r.license==="provider player" && r.embed==="shiavoice"){
+          const t=hosted.find(x=>x.source===r.source);
+          if(t)line.append(button("استماع هنا",()=>play(t)));
+        }else if(r.embed && playerURL(r)){
+          const toggle=button("فتح مشغّل "+r.embed,()=>{
+            const frame=line.querySelector("iframe");
+            if(frame){frame.remove();toggle.textContent="فتح مشغّل "+r.embed;return}
+            player.pause();
+            const embed=document.createElement("iframe");
+            embed.src=playerURL(r);
+            embed.title=r.title;
+            embed.referrerPolicy="strict-origin-when-cross-origin";
+            embed.allowFullscreen=true;
+            embed.style="width:100%;min-height:210px;border:0";
+            line.append(embed);
+            toggle.textContent="إغلاق المشغّل";
+          });
+          line.append(toggle);
+        }
+        card.append(line);
+      }
+      box.append(card);
+    }
+  }
+
   function directory() {
     const box = el("profiles"),
       country = el("country").selectedIndex ? el("country").value : "",
@@ -158,6 +243,7 @@ export function audioLibrary(section) {
         ? el("occasionFilter").value
         : "";
     box.replaceChildren();
+    external(box,country,occasion);
     const artists = rows.filter(
       (x) =>
         x.type === "reciter" &&
@@ -186,7 +272,7 @@ export function audioLibrary(section) {
         link.href = a.channel;
         link.rel = "noopener noreferrer";
         link.target = "_blank";
-        link.textContent = "القناة الرسمية";
+        link.textContent = "صفحة المصدر ↗";
         card.append(
           bio,
           link,
@@ -216,9 +302,10 @@ export function audioLibrary(section) {
       }
       box.append(card);
     }
-    if (!artists.length)
+    if (!box.childElementCount)
       box.textContent = "لا توجد ملفات موثّقة مطابقة حالياً.";
   }
+  el("artists").textContent="الرواديد والمصادر ↗";
   el("artists").onclick = () => {
     el("directory").hidden = !el("directory").hidden;
     directory();
@@ -229,6 +316,7 @@ export function audioLibrary(section) {
       draw();
     };
   el("trackSearch").oninput = () => {
+    el("directory").hidden=!el("trackSearch").value;
     draw();
     directory();
   };
@@ -243,8 +331,13 @@ export function audioLibrary(section) {
       try {
         navigator.mediaSession.setActionHandler(action, fn);
       } catch {}
+  new MutationObserver(()=>{
+    if (panel.hidden && active?.frame) stop();
+  }).observe(panel,{attributes:true,attributeFilter:["hidden"]});
   let playRequest = 0;
   function stop() {
+    frameBox.replaceChildren();
+    player.hidden=false;
     playRequest++;
     remember();
     player.pause();
@@ -258,6 +351,22 @@ export function audioLibrary(section) {
     if (!track) return;
     stop();
     active = track;
+    if(track.frame){
+      player.hidden=true;
+      el("playing").textContent=track.name;
+      el("rights").textContent=track.attribution+" · عند تحميل المشغّل يتصل جهازك بصوت الشيعة. يتطلب الإنترنت ولا يدعم التنزيل أو التشغيل المتتابع.";
+      const load=button("تحميل مشغّل صوت الشيعة",()=>{
+        const frame=document.createElement("iframe");
+        frame.title=track.name;
+        frame.src=track.frame;
+        frame.allow="autoplay";
+        frame.style="width:100%;height:100px;border:0;border-radius:8px";
+        load.replaceWith(frame);
+      });
+      frameBox.append(load,externalLink("فتح المصدر",track.source),button("إغلاق",stop));
+      frameBox.scrollIntoView({block:"center"});
+      return;
+    }
     el("rights").textContent = track.attribution
       ? [track.attribution, track.license, track.source].join(" · ")
       : "";
@@ -284,11 +393,27 @@ export function audioLibrary(section) {
         source = await res.blob();
         if (request !== playRequest) return;
       }
-      player.src = source ? (url = URL.createObjectURL(source)) : track.src;
-      el("playing").textContent = track.name;
-      player.playbackRate = data.speed;
-      if (resume) player.currentTime = start;
-      await player.play();
+      // A rapid source switch can leave WebKit's media pipeline unavailable.
+      // Retry only buffered local files, never remote streams or denied playback.
+      for (let attempt=0; ; attempt++) {
+        player.src = source ? (url = URL.createObjectURL(source)) : track.src;
+        el("playing").textContent = track.name;
+        player.playbackRate = data.speed;
+        if (resume) player.currentTime = start;
+        try {
+          await player.play();
+          break;
+        } catch (error) {
+          if (!source || attempt >= 2 || request !== playRequest ||
+              !player.error || error.name === "NotAllowedError") throw error;
+          player.removeAttribute("src");
+          player.load();
+          URL.revokeObjectURL(url);
+          await new Promise(resolve => setTimeout(resolve, 300 * (attempt + 1)));
+          if (request !== playRequest) return;
+        }
+      }
+      if (request !== playRequest) return;
       remember();
       draw();
     } catch (e) {
@@ -392,7 +517,7 @@ export function audioLibrary(section) {
     for (const t of queue) {
       const row = document.createElement("div");
       row.append(
-        button("▷ " + t.name, () => play(t)),
+        button((t.frame?"صوت الشيعة ↗ · ":"▷ ") + t.name, () => play(t)),
         button(
           "♥",
           () => {
@@ -502,7 +627,7 @@ export function audioLibrary(section) {
   };
   menu.onchange = draw;
   section("audioTab", "الصوت", () => (panel.hidden = false));
-  tracks = [...catalog];
+  tracks = [...catalog,...hosted];
   draw();
   (async () => {
     const cache = await storage();
@@ -525,7 +650,7 @@ export function audioLibrary(section) {
   })().catch(() => (el("usage").textContent = "التخزين المحلي غير متاح"));
 
   return {
-    find: (q) => tracks.filter((t) => matches(t.name, q)),
+    find: (q) => tracks.filter((t) => matches([t.name,t.attribution,t.occasion].join(" "), q)),
     play: (t) => {
       el("audioTab").click();
       play(t);
@@ -533,7 +658,7 @@ export function audioLibrary(section) {
     update(next) {
       rows = next;
       const updated = rows.filter(
-        (x) => x.type === "audio" && x.license !== "link only",
+        (x) => x.type === "audio" && !x.embed && x.license !== "link only",
       );
       tracks = tracks.filter(
         (t) => !t.id.startsWith("ext-") || updated.some((x) => x.id === t.id),
@@ -564,10 +689,10 @@ export function audioLibrary(section) {
         ),
       );
       el("occasionFilter").replaceChildren(
-        new Option("جميع المناسبات"),
+        new Option("المناسبات والألبومات"),
         ...Array.from(
           new Set(
-            rows.filter((x) => x.type === "occasion").map((x) => x.title),
+            [...rows.filter((x) => x.type === "occasion").map((x) => x.title), ...references.map(r=>r.group).filter(Boolean)],
           ),
           (v) => new Option(v),
         ),
