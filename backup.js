@@ -76,7 +76,7 @@ function validate(data) {
         check(v.scale===undefined||["100","110","120"].includes(v.scale));
         for(const [k,allowed,test] of [["visible",prayers,x=>typeof x==="boolean"],["offsets",prayers,x=>integer(x,-60,60)],["cards",["resume","today"],x=>typeof x==="boolean"]]) check(v[k]===undefined||(object(v[k])&&Object.entries(v[k]).every(([a,b])=>allowed.includes(a)&&test(b))));
         check(v.daily===undefined||typeof v.daily==="boolean");
-        check(v.dailyTime===undefined||/^([01]\d|2[0-3]):[0-5]\\d$/.test(v.dailyTime));
+        check(v.dailyTime===undefined||/^([01]\d|2[0-3]):[0-5]\d$/.test(v.dailyTime));
         check(v.dailyContent===undefined||["verse","salawat"].includes(v.dailyContent));
         break;
       }
