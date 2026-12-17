@@ -377,6 +377,7 @@ function section(id, title, action) {
       "reader",
       "extras",
       "sound",
+      "shelf",
     ])
       if (el(name)) el(name).hidden = true;
     action();
@@ -425,7 +426,8 @@ export function tool(i) {
 }
 
 import { audioLibrary } from "./audio.js";
-audioLibrary(section);
+import { shelf } from "./shelf.js";
+shelf(section, items, audioLibrary(section), open);
 import "./backup.js";
 const cards = [
   ["book", "القرآن الكريم", "كامل · ١١٤ سورة", () => browse("القرآن الكريم")],

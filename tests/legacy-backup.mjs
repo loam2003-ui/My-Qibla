@@ -13,5 +13,5 @@ const current=codec(readFileSync("backup.js","utf8"));
 const data=old.snapshot();
 assert(!("myqibla-personal-v12" in data));
 const file=await old.encode(data,"fixture-password");
-assert.deepEqual(await current.decode(file,"fixture-password"),{...data,"myqibla-personal-v12":prefs});
+assert.deepEqual(await current.decode(file,"fixture-password"),{...data,"mq-shelf":null,"mq-listen":null,"myqibla-personal-v12":prefs});
 console.log("PASS previous production encrypted file and retained device personalization");

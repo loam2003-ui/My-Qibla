@@ -1,0 +1,124 @@
+#library #sections,
+#library #genres,
+.shelfTools,
+#turnPage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+#library #sections button {
+  padding-inline: 6px;
+  flex: 1 0 auto;
+}
+#shelf,
+#sound,
+#leaf {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  padding-bottom: 24px;
+}
+#shelf :is(select, input, textarea),
+#sound :is(select, input, audio) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+.shelfHead {
+  padding: 18px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 10% 10%, #366b56, #103e34 68%);
+  color: #f2d69c;
+  border: 1px solid #ba995d;
+}
+#shelf .shelfHead h2 {
+  color: #fffaee;
+  margin: 2px 0 12px;
+}
+#universal,
+#annotation,
+#progress,
+#player {
+  width: 100%;
+  accent-color: #b38740;
+}
+.shelfTools {
+  margin: 12px 0;
+}
+.shelfTools :is(select, input) {
+  flex: 1 1 90px;
+}
+#bookGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 16px;
+}
+#library #shelf .cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 206px;
+  white-space: normal;
+  background: linear-gradient(90deg, #143e37 92%, #092f29 94%, #286152);
+  border: 1px solid #c59e59;
+  outline: 1px solid #c59e59;
+  outline-offset: -7px;
+  border-radius: 6px 12px 12px 6px;
+  padding: 20px 14px;
+  box-shadow: 0 5px 10px #103e3426;
+  color: #fffbeb;
+}
+#library #shelf .cover:nth-child(even) {
+  background: linear-gradient(90deg, #6a4328 92%, #4a2c18 94%, #825634);
+}
+#bookGrid .cover strong {
+  font: 700 21px/1.7 serif;
+  color: #ffe5a8;
+}
+#leaf {
+  padding: 14px;
+  border-radius: 16px;
+}
+#leaf[data-paper="dark"] {
+  background: #102520;
+  color: #fffaeb;
+}
+#leaf[data-paper="cream"] {
+  background: #fff6df;
+  color: #19352b;
+}
+#bookText {
+  line-height: 2.1;
+  white-space: pre-wrap;
+}
+#hits a,
+#hits button,
+#bookLog button,
+#lastBook button,
+.artist {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: start;
+  padding: 12px;
+  margin-block: 6px;
+}
+#library #tracks > div {
+  flex-wrap: wrap;
+}
+#library #tracks button:first-child {
+  min-width: 70px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#sound small,
+#bookCredit {
+  overflow-wrap: anywhere;
+}
+#library #genres button {
+  min-height: 40px;
+  padding-inline: 9px;
+}

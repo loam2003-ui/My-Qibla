@@ -9,6 +9,9 @@
     return;
   }
   const sw = navigator.serviceWorker;
+  button.disabled = true;
+  sw.ready.then(() => (button.disabled = false));
+  setTimeout(() => (button.disabled = false), 9000);
   let ready = false;
   function available() {
     ready = true;
@@ -34,7 +37,15 @@
     try {
       if (!navigator.onLine) throw Error();
       const reg = await sw.getRegistration();
-      if (!reg) throw Error();
+      if (!reg?.active) {
+        status.textContent = "جارٍ تجهيز التطبيق";
+        await Promise.race([
+          sw.ready,
+          new Promise((_, reject) => setTimeout(reject, 8000)),
+        ]);
+        if (!ready) status.textContent = "لا يتوفر تحديث أحدث";
+        return await compare();
+      }
       status.textContent = "جارٍ التحقّق…";
       await reg.update();
       if (reg.installing || reg.waiting)

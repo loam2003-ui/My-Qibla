@@ -38,7 +38,7 @@ with sync_playwright() as p:
         if i in [1,2,3,4]:
             assert page.locator('#results button').count()>0
         elif i==6:
-            assert page.locator('#tracks>div').count()==7
+            assert page.locator('#tracks>div').count()==10
             page.locator('#genres button').last.tap()
             assert 'مرخّصة' in page.inner_text('#tracks')
         else:

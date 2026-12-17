@@ -13,7 +13,8 @@ with sync_playwright() as p:
     t.locator('summary',has_text='النسخ الاحتياطي').click()
     t.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     t.context.set_offline(True)
-    seed={'myqibla-personal-v12':json.dumps(dict(alerts={'Fajr':'silent'},order=['info','times','hero'],dailyTime='06:00',occasion=True,message='خاص')), 'myqibla-maghrib-adjustment':'60','mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
+    seed={'mq-shelf':json.dumps(dict(recent=['sahifa:0'],marks=['sahifa:0'],notes={'sahifa:0':'تجربة'},size=24,theme='auto')),
+          'mq-listen':json.dumps(dict(history=['1'],follow=[],lists=[{'name':'test','ids':['1']}],positions={'1':7},speed=1)), 'myqibla-personal-v12':json.dumps(dict(alerts={'Fajr':'silent'},order=['info','times','hero'],dailyTime='06:00',occasion=True,message='خاص')), 'myqibla-maghrib-adjustment':'60','mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
           'mq-quran-last':'2:255','mq-lib-last':'four','mq-lib-fav':'["four"]',
           'mq-debts':json.dumps({'الآيات':17}), 'myqibla-vibration':'off',
           'myqibla-dhikr-counts':'{"free":14}', 'myqibla-hijri-offset':'1',

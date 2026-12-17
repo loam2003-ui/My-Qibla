@@ -70,3 +70,16 @@ Short original Arabic summaries. Fasting on the Prophet’s birthday, the Biʿth
 [Sayyid Sistani, Islamic Laws, ruling 726](https://www.sistani.org/english/book/48/2212/) defines the night from sunset until dawn. The displayed midpoint uses AlAdhan method 0 Sunset and the next day's Fajr in the device zone, before manual offsets. These are model outputs, not observed signs or a ruling. At absolute latitude 48° and higher the app warns and omits the midpoint. This is a conservative software threshold, not a religious boundary. No polar substitute has been verified. Calendar reminders reuse the adjusted estimated calendar.
 
 A Commons search for Shia Adhan and اذان شيعي did not establish a recording with verified provenance, wording and redistribution permission. No new recording is distributed. Personal audio stays in device cache, outside encrypted exports.
+
+## V13 content review
+
+Reviewed 2026-12-17. Reader editions are the existing Arabic Wikisource selections (20 Sahifa and 17 weekly Mafatih entries), with credits on each chapter. No claim to a complete edition. The Arabic Quran file is unchanged.
+
+The official [Sistani books list](https://www.sistani.org/arabic/book/fatwa/) lists the three Minhaj volumes. Only a link is provided. [Rafed](https://books.rafed.net/) displays a copyright notice. [Al-Islam.org](https://www.al-islam.org/) describes its own non-commercial hosting permission. Neither establishes permission here to distribute third-party editions. Ahlulbayt library access did not establish a usable grant. Nahj al-Balagha, Al-Kafi, Al-Mizan, Al-Amthal, full Mafatih, full Sahifa, Minhaj, Al-Irshad and Al-Ghadir remain pending edition and rights checks. [ShiaVoice](https://shiavoice.com/) offers an artists directory and contact route. No syndication agreement or official artist ownership inferred. No recordings obtained there.
+
+Three additional unmodified files attributed to Aaqib Azeez / Atcovi under CC0 1.0 per Wikimedia Commons imageinfo extmetadata. Metadata checked and MP3s decoded for technical validation. No independent religious certification of performances.
+- https://upload.wikimedia.org/wikipedia/commons/f/f5/Chapter_93%2C_Ad-Dhuha_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+- https://upload.wikimedia.org/wikipedia/commons/4/43/Chapter_95%2C_At-Tin_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+- https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_96%2C_Al-Alaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3
+
+Bundled parsers from npm include pdfjs-dist 4.10.38 legacy minified modules (Apache 2.0, vendor/pdf-LICENSE.txt) and fflate 0.8.2 ESM browser module (MIT, vendor/zip-LICENSE.txt). PDF scripting and eval are disabled. EPUB imports use the reading spine and plain text, without active markup. Scanned PDFs have no OCR. Personal files are never published by the catalog.
