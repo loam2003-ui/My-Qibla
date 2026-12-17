@@ -11,6 +11,8 @@ mkdirSync("www", { recursive: true });
 for (const file of [
   "index.html",
   "app.js",
+  "settings.js",
+  "settings.css",
   "library.js",
   "quran.js",
   "audio.js",

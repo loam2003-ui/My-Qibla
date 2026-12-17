@@ -13,6 +13,7 @@ with TemporaryDirectory() as tmp:
     with ZipFile(next(dist.glob('*.apk'))) as apk, ZipFile(next(dist.glob('*.aab'))) as aab:
         assert apk.testzip() is None and aab.testzip() is None
         assert b'NoorDevice' in apk.read('classes.dex')
+        assert b"PrayerWidget" in apk.read("classes.dex")
         for file in Path('www').rglob('*'):
             if not file.is_file(): continue
             name=file.relative_to('www')
@@ -55,7 +56,7 @@ with TemporaryDirectory() as tmp:
         t.get_by_role('button',name='رجوع',exact=True).tap()
         t.click('#audioTab')
         t.locator('#tracks button').first.click()
-        t.wait_for_function('document.querySelector("audio").currentTime>0')
+        t.wait_for_function('document.querySelector("#player").currentTime>0')
         t.get_by_role('button',name='تنزيل',exact=True).first.click()
         t.get_by_role('button',name='حذف',exact=True).first.wait_for()
         t.click('#toolsTab')

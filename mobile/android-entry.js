@@ -45,7 +45,7 @@ function setupReminders() {
   box.className = "panel";
   box.dir = "rtl";
   box.innerHTML =
-    '<h2>تنبيهات الصلاة</h2><p>مواقيت تقديرية لسبعة أيام من موقعك المحفوظ عبر خدمة الأذان. يتجدد الجدول عند فتح التطبيق. قد يؤخّر أندرويد التنبيه لتوفير الطاقة. أعد التحديث عند تغيير المكان أو ضبط المغرب.</p><button id="remindOn">تفعيل أو تحديث</button> <button id="remindOff">إيقاف</button><p role="status" id="remindStatus"></p>';
+    '<h2>تنبيهات الصلاة</h2><p>مواقيت تقديرية لسبعة أيام من موقعك المحفوظ عبر خدمة الأذان. يتجدد الجدول عند فتح التطبيق. قد يؤخّر أندرويد التنبيه لتوفير الطاقة. اختر تنبيه كل صلاة أعلاه ثم فعّل الجدول. يتبع ظهور المحتوى على القفل إعدادات الهاتف. الأذان الشخصي أثناء الفتح فقط ويُستبدل بتنبيه قصير في الخلفية.</p><button id="remindOn">تفعيل أو تحديث</button> <button id="remindOff">إيقاف</button><p role="status" id="remindStatus"></p>';
   element("settingsView").append(box);
   const on = element("remindOn"),
     off = element("remindOff"),
@@ -54,11 +54,16 @@ function setupReminders() {
   async function cancel() {
     const { notifications: pending } = await notifications.getPending();
     const owned = pending
-      .filter((n) => n.id >= 7100 && n.id < 7135)
+      .filter((n) => n.id >= 7100 && n.id < 7149)
       .map(({ id }) => ({ id }));
     if (owned.length) await notifications.cancel({ notifications: owned });
   }
-  async function setSchedule(enabled, manual) {
+  let pending = false;
+  async function setSchedule(enabled, manual, widgetOnly = false) {
+    if (on.disabled) {
+      pending = true;
+      return;
+    }
     if (on.disabled) return;
     on.disabled = off.disabled = true;
     try {
@@ -75,15 +80,19 @@ function setupReminders() {
         status.textContent = "حدّد موقعك أولاً";
         return;
       }
-      const permission = manual
-        ? await notifications.requestPermissions()
-        : await notifications.checkPermissions();
+      const permission = widgetOnly
+        ? { display: "granted" }
+        : manual
+          ? await notifications.requestPermissions()
+          : await notifications.checkPermissions();
       if (permission.display !== "granted") {
         status.textContent = "اسمح بالتنبيهات من إعدادات أندرويد";
         return;
       }
       status.textContent = "جارٍ تحديث المواقيت…";
-      const schedule = [];
+      const schedule = [],
+        times = [];
+      const prefs = noorPrefs();
       const now = new Date();
       for (let d = 0; d < 7; d++) {
         const date = new Date(
@@ -114,11 +123,14 @@ function setupReminders() {
         let index = 0;
         for (const [prayer, label] of Object.entries(prayerLabels)) {
           const time = clockValue(data.timings[prayer]);
-          if (time === null) throw Error();
+          if (time === null) {
+            index++;
+            continue;
+          }
           const offset =
             prayer === "Maghrib"
               ? Number(localStorage.getItem("myqibla-maghrib-adjustment") || 0)
-              : 0;
+              : noorOffset(prayer);
           const at = new Date(date);
           at.setHours(0, time + offset, 0, 0);
           // Do not schedule a remote city's times in the phone's local zone.
@@ -141,29 +153,101 @@ function setupReminders() {
             }
           }
           const id = 7100 + d * 5 + index++;
-          if (at > Date.now() + 5000)
+          const mode = element("alert" + prayer).value;
+          if (at > Date.now())
+            times.push({
+              at: +at,
+              title:
+                label +
+                " · " +
+                at.toLocaleTimeString("ar", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                }),
+            });
+          if (mode !== "off" && at > Date.now() + 5000)
             schedule.push({
               id,
               title: "نور القبلة",
+              channelId: "noor_" + (mode === "full" ? "short" : mode),
               body: "موعد صلاة " + label + " التقريبي",
               smallIcon: "ic_prayer",
               schedule: { at, allowWhileIdle: true },
             });
         }
+
+        const [hour, min] = (prefs.dailyTime || "09:00").split(":").map(Number);
+        const at = new Date(date);
+        at.setHours(hour, min, 0, 0);
+        const add = (id, body) => {
+          if (body && at > Date.now() + 5000)
+            schedule.push({
+              id,
+              title: "نور القبلة",
+              body,
+              smallIcon: "ic_prayer",
+              channelId: "noor_short",
+              schedule: { at, allowWhileIdle: true },
+            });
+        };
+        if (prefs.daily) add(7135 + d, window.noorMessage());
+        if (prefs.occasion) add(7142 + d, window.noorOccasion(date));
+      }
+      times.sort((a, b) => a.at - b.at);
+      await device.updateWidget({ times });
+      if (widgetOnly) {
+        status.textContent = "تم تحديث أداة الشاشة الرئيسية. التنبيهات متوقفة";
+        return;
       }
       await cancel();
-      await notifications.schedule({ notifications: schedule });
+      if (schedule.length)
+        await notifications.schedule({ notifications: schedule });
       localStorage.setItem(pref, now.toDateString());
-      status.textContent =
-        "تمت جدولة التنبيهات حتى " +
-        schedule.at(-1).schedule.at.toLocaleDateString("ar");
+      status.textContent = schedule.length
+        ? "تمت جدولة " + schedule.length + " تنبيهات للأسبوع القادم"
+        : "لا تنبيهات محددة. اختر نوع التنبيه لكل صلاة.";
     } catch {
       status.textContent =
         "تعذّر تحديث التنبيهات. تحقّق من الاتصال والأذونات وأعد المحاولة.";
     } finally {
       on.disabled = off.disabled = false;
+      if (pending) {
+        pending = false;
+        queueMicrotask(update);
+      }
     }
   }
+  const update = () => setSchedule(true, false, !localStorage.getItem(pref));
+  let timer;
+  function changed() {
+    clearTimeout(timer);
+    timer = setTimeout(update, 1000);
+  }
+  for (const ev of ["noor-location", "noor-settings"])
+    window.addEventListener(ev, changed);
+  for (const id of ["hijriOffset", "maghribAdjustment"])
+    element(id).addEventListener("change", changed);
+  element("noorTestNotice").onclick = async () => {
+    try {
+      if ((await notifications.requestPermissions()).display !== "granted")
+        throw Error();
+      await notifications.schedule({
+        notifications: [
+          {
+            id: 7099,
+            title: "نور القبلة",
+            body: "تجربة التنبيه",
+            channelId: "noor_short",
+            smallIcon: "ic_prayer",
+          },
+        ],
+      });
+    } catch {
+      element("noorNoticeStatus").textContent = "تحقق من إذن التنبيهات";
+    }
+  };
+  element("noorNoticeStatus").textContent =
+    "اضبط خياراتك ثم فعّل جدول أندرويد أسفل الصفحة.";
   on.onclick = () => setSchedule(true, true);
   off.onclick = () => setSchedule(false, true);
   const refresh = () => {
@@ -173,7 +257,7 @@ function setupReminders() {
   status.textContent = localStorage.getItem(pref)
     ? "التنبيهات مفعّلة"
     : "التنبيهات متوقفة";
-  refresh();
+  if (localStorage.getItem("myqibla-position")) update();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();
   });

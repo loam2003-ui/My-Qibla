@@ -6,7 +6,7 @@ umask 077
 : "${NOOR_PASSWORD_FILE:?Set the absolute path of the private password file}"
 out=${1:?Provide an empty output directory}
 mkdir -p "$out"
-name=Noor-Al-Qibla-1.0.0
+name=Noor-Al-Qibla-1.1.0
 base=android/app/build/outputs
 apk="$out/$name.apk"
 aab="$out/$name.aab"

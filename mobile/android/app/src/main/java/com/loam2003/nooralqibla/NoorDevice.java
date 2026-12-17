@@ -22,7 +22,26 @@ public class NoorDevice extends Plugin implements SensorEventListener {
     private final float[] rotated = new float[9];
     private final float[] angles = new float[3];
 
+    @PluginMethod public void updateWidget(PluginCall call) {
+        JSArray times = call.getArray("times");
+        if (times == null) { call.reject("Missing times"); return; }
+        Context c = getContext();
+        c.getSharedPreferences("widget",0).edit().putString("times",times.toString()).apply();
+        PrayerWidget.refresh(c);
+        call.resolve();
+    }
     @Override public void load() {
+        android.app.NotificationManager nm = getContext().getSystemService(android.app.NotificationManager.class);
+        for (String mode : new String[]{"short","silent","vibrate"}) {
+            boolean vibrate = mode.equals("vibrate");
+            android.app.NotificationChannel channel = new android.app.NotificationChannel("noor_"+mode,
+                vibrate ? "اهتزاز" : mode.equals("silent") ? "صامت" : "تنبيه قصير",
+                android.app.NotificationManager.IMPORTANCE_DEFAULT);
+            if (!mode.equals("short")) channel.setSound(null,null);
+            channel.enableVibration(vibrate);
+            channel.setLockscreenVisibility(android.app.Notification.VISIBILITY_PRIVATE);
+            nm.createNotificationChannel(channel);
+        }
         manager = (SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
         vector = manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
     }
