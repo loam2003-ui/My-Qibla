@@ -3,6 +3,7 @@ const encoder = new TextEncoder();
 const format = "noor-backup-v1";
 const maxBytes = 12 * 1024 * 1024;
 const keys = [
+  "myqibla-personal-v12",
   "mq-reader",
   "mq-quran-last",
   "mq-lib-last",
@@ -33,7 +34,17 @@ const ids = (v) =>
   Array.isArray(v) && v.every((x) => typeof x === "string" && x.length <= 100);
 const modes = ["fatima", "prayer", "free", "daily"];
 function validate(data) {
-  check(object(data) && Object.keys(data).length === keys.length);
+  check(object(data));
+  const pref = "myqibla-personal-v12";
+  if (
+    !Object.prototype.hasOwnProperty.call(data, pref) &&
+    Object.keys(data).length === keys.length - 1
+  )
+    data[pref] = localStorage.getItem(pref);
+  check(
+    Object.keys(data).length === keys.length &&
+      keys.every((k) => Object.prototype.hasOwnProperty.call(data, k)),
+  );
   for (const k of keys) {
     const raw = data[k];
     if (raw === null) continue;
@@ -55,7 +66,7 @@ function validate(data) {
       continue;
     }
     if (k === "myqibla-maghrib-adjustment") {
-      check(integer(Number(raw), -30, 30));
+      check(integer(Number(raw), -60, 60));
       continue;
     }
     if (k === "mq-quran-last" || k === "mq-lib-last") {
@@ -64,6 +75,89 @@ function validate(data) {
     }
     const v = JSON.parse(raw);
     switch (k) {
+      case "myqibla-personal-v12": {
+        const prayers = [
+          "Imsak",
+          "Fajr",
+          "Sunrise",
+          "Dhuhr",
+          "Asr",
+          "Maghrib",
+          "Isha",
+        ];
+        check(
+          object(v) &&
+            Object.keys(v).every((k) =>
+              [
+                "theme",
+                "hero",
+                "scale",
+                "visible",
+                "offsets",
+                "cards",
+                "daily",
+                "dailyTime",
+                "dailyContent",
+                "order",
+                "alerts",
+                "occasion",
+                "message",
+              ].includes(k),
+            ),
+        );
+        check(
+          v.theme === undefined || ["auto", "light", "dark"].includes(v.theme),
+        );
+        check(v.hero === undefined || ["green", "light"].includes(v.hero));
+        check(v.scale === undefined || ["100", "110", "120"].includes(v.scale));
+        for (const [k, allowed, test] of [
+          ["visible", prayers, (x) => typeof x === "boolean"],
+          ["offsets", prayers, (x) => integer(x, -60, 60)],
+          [
+            "cards",
+            ["resume", "today", "hero", "times", "info"],
+            (x) => typeof x === "boolean",
+          ],
+        ])
+          check(
+            v[k] === undefined ||
+              (object(v[k]) &&
+                Object.entries(v[k]).every(
+                  ([a, b]) => allowed.includes(a) && test(b),
+                )),
+          );
+        check(
+          v.order === undefined ||
+            (Array.isArray(v.order) &&
+              v.order.length === 3 &&
+              new Set(v.order).size === 3 &&
+              v.order.every((k) => ["hero", "times", "info"].includes(k))),
+        );
+        check(
+          v.alerts === undefined ||
+            (object(v.alerts) &&
+              Object.entries(v.alerts).every(
+                ([k, m]) =>
+                  prayers.includes(k) &&
+                  ["off", "silent", "vibrate", "short", "full"].includes(m),
+              )),
+        );
+        check(v.occasion === undefined || typeof v.occasion === "boolean");
+        check(
+          v.message === undefined ||
+            (typeof v.message === "string" && v.message.length <= 160),
+        );
+        check(v.daily === undefined || typeof v.daily === "boolean");
+        check(
+          v.dailyTime === undefined ||
+            /^([01]\d|2[0-3]):[0-5]\d$/.test(v.dailyTime),
+        );
+        check(
+          v.dailyContent === undefined ||
+            ["verse", "salawat", "custom"].includes(v.dailyContent),
+        );
+        break;
+      }
       case "mq-reader":
         check(
           object(v) &&

@@ -1,0 +1,87 @@
+#prayerView > [hidden] {
+  display: none !important;
+}
+#homeOrder label {
+  flex: 1;
+}
+#homeOrder button {
+  min-width: 44px;
+  font-size: 20px;
+}
+#homeOrder button:disabled {
+  opacity: 0.4;
+}
+#nightEstimate {
+  line-height: 1.8;
+  font-size: 14px;
+}
+.noor-banner {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  inset-inline: 5%;
+  z-index: 5000;
+  background: #103e34;
+  color: #fff;
+  border: 1px solid #bd9b54;
+}
+html[data-noor-dark="true"]
+  :is(
+    .times,
+    .prayer-row,
+    .tabs,
+    .rCircle,
+    .v9-day,
+    textarea,
+    details,
+    #library #cards button,
+    #library #results button,
+    #library #sections button,
+    #library #reader:not(.dark),
+    #library #today,
+    .nav
+  ) {
+  background: #19372f;
+  color: #ecf3e9;
+  border-color: #53776a;
+}
+html[data-noor-dark="true"]
+  :is(
+    .prayer-name,
+    .prayer-time,
+    .prayer-symbol,
+    #cards strong,
+    #cards small,
+    #cards .glyph,
+    h3,
+    a,
+    label,
+    summary,
+    #passage,
+    #heading,
+    #reference,
+    .nav button span,
+    #today
+  ) {
+  color: #e9eee2;
+}
+html[data-noor-dark="true"]
+  :is(
+    .prayer-row.next,
+    .nav button.active,
+    #library #sections button[aria-pressed="true"],
+    button.primary
+  ) {
+  background: #28584a;
+  color: #ffdfa0;
+}
+html[data-noor-dark="true"]
+  :is(.rCircle strong, #countdown, .prayer-row.next *) {
+  color: #ffdfa0;
+}
+.settings-line input[type="number"] {
+  max-width: 6em;
+}
+#settingsView :is(input, select, a) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

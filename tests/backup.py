@@ -13,7 +13,7 @@ with sync_playwright() as p:
     t.locator('summary',has_text='النسخ الاحتياطي').click()
     t.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     t.context.set_offline(True)
-    seed={'mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
+    seed={'myqibla-personal-v12':json.dumps(dict(alerts={'Fajr':'silent'},order=['info','times','hero'],dailyTime='06:00',occasion=True,message='خاص')), 'myqibla-maghrib-adjustment':'60','mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
           'mq-quran-last':'2:255','mq-lib-last':'four','mq-lib-fav':'["four"]',
           'mq-debts':json.dumps({'الآيات':17}), 'myqibla-vibration':'off',
           'myqibla-dhikr-counts':'{"free":14}', 'myqibla-hijri-offset':'1',

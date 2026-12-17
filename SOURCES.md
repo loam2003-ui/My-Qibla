@@ -64,3 +64,9 @@ Unmodified Murattal MP3 recordings by Aaqib Azeez, Wikimedia Commons contributor
 ## Calendar
 
 Short original Arabic summaries. Fasting on the Prophet’s birthday, the Biʿtha and the 25th of Dhu al-Qaʿda follows [Sistani, Minhaj al-Salihin, 1064](https://www.sistani.org/arabic/book/23720/4709/). Service and clearing hazards on the Arbaeen route follows [Sistani office, answers 1–4](https://www.sistani.org/arabic/archive/25492/). Other linked readings are thematic suggestions unless explicitly identified. No special practice is inferred from the date alone. All dates are local estimates subject to [moon sighting](https://www.sistani.org/arabic/qa/0483/).
+
+## V12 prayer estimates
+
+[Sayyid Sistani, Islamic Laws, ruling 726](https://www.sistani.org/english/book/48/2212/) defines the night from sunset until dawn. The displayed midpoint uses AlAdhan method 0 Sunset and the next day's Fajr in the device zone, before manual offsets. These are model outputs, not observed signs or a ruling. At absolute latitude 48° and higher the app warns and omits the midpoint. This is a conservative software threshold, not a religious boundary. No polar substitute has been verified. Calendar reminders reuse the adjusted estimated calendar.
+
+A Commons search for Shia Adhan and اذان شيعي did not establish a recording with verified provenance, wording and redistribution permission. No new recording is distributed. Personal audio stays in device cache, outside encrypted exports.
