@@ -3,6 +3,7 @@ const encoder = new TextEncoder();
 const format = "noor-backup-v1";
 const maxBytes = 12 * 1024 * 1024;
 const keys = [
+  "myqibla-personal-v12",
   "mq-reader",
   "mq-quran-last",
   "mq-lib-last",
@@ -33,7 +34,10 @@ const ids = (v) =>
   Array.isArray(v) && v.every((x) => typeof x === "string" && x.length <= 100);
 const modes = ["fatima", "prayer", "free", "daily"];
 function validate(data) {
-  check(object(data) && Object.keys(data).length === keys.length);
+  check(object(data));
+  const pref = "myqibla-personal-v12";
+  if (!Object.prototype.hasOwnProperty.call(data,pref) && Object.keys(data).length === keys.length-1) data[pref]=null;
+  check(Object.keys(data).length === keys.length && keys.every(k=>Object.prototype.hasOwnProperty.call(data,k)));
   for (const k of keys) {
     const raw = data[k];
     if (raw === null) continue;
@@ -64,6 +68,18 @@ function validate(data) {
     }
     const v = JSON.parse(raw);
     switch (k) {
+      case "myqibla-personal-v12": {
+        const prayers=["Imsak","Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+        check(object(v) && Object.keys(v).every(k=>["theme","hero","scale","visible","offsets","cards","daily","dailyTime","dailyContent"].includes(k)));
+        check(v.theme===undefined||["auto","light","dark"].includes(v.theme));
+        check(v.hero===undefined||["green","light"].includes(v.hero));
+        check(v.scale===undefined||["100","110","120"].includes(v.scale));
+        for(const [k,allowed,test] of [["visible",prayers,x=>typeof x==="boolean"],["offsets",prayers,x=>integer(x,-60,60)],["cards",["resume","today"],x=>typeof x==="boolean"]]) check(v[k]===undefined||(object(v[k])&&Object.entries(v[k]).every(([a,b])=>allowed.includes(a)&&test(b))));
+        check(v.daily===undefined||typeof v.daily==="boolean");
+        check(v.dailyTime===undefined||/^([01]\d|2[0-3]):[0-5]\\d$/.test(v.dailyTime));
+        check(v.dailyContent===undefined||["verse","salawat"].includes(v.dailyContent));
+        break;
+      }
       case "mq-reader":
         check(
           object(v) &&
