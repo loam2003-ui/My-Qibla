@@ -38,17 +38,28 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     for item in [*Path("vendor").glob("*"),*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),Path('manifest.webmanifest'),*Path('data').glob('*')]:
         if item.suffix=='.mp3': continue
         (root/item).write_bytes(item.read_bytes())
-    t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
-    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
-    t.wait_for_function("async()=> (await navigator.serviceWorker.ready).active?.state==='activated'")
-    t.close()
-    t=context.new_page()
-    t.goto(url)
+    t.evaluate("window.oldController=navigator.serviceWorker.controller;true")
+    if base=="7278cb6":
+        t.click("#settingsButton")
+        t.click("#checkBuild")
+        t.wait_for_function("document.querySelector('#checkBuild').textContent.includes('تطبيق التحديث')")
+    else:
+        t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
+    t.wait_for_function("navigator.serviceWorker.controller!==window.oldController && navigator.serviceWorker.controller?.state==='activated'")
+    assert t.evaluate("async k=>!(await caches.has(k))",old_cache)
+    if base=="7278cb6":
+        with t.expect_navigation(): t.click("#checkBuild")
+    else:
+        t.close()
+        t=context.new_page()
+        t.goto(url)
+    assert '1301' in t.inner_text('#buildNumber')
     t.click("#navWorship")
     t.wait_for_selector('#cards button')
-    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
+    assert t.evaluate("async k=>!(await caches.has(k))",old_cache)
     assert t.evaluate("async()=>await caches.has('unrelated')&&await caches.has('noor-recordings-v1')")
-    context.set_offline(True)
+    server.shutdown()
+    server.server_close()
     t.reload()
     t.click('#navWorship')
     t.click('#resume button')
