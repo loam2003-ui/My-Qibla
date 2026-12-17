@@ -26,7 +26,7 @@ $('sensor').addEventListener('click',async()=>{message('sensorwait');try{if(type
 $('toggle').addEventListener('click',()=>{$('manualFields').classList.toggle('hidden');$('toggle').textContent=t($('manualFields').classList.contains('hidden')?'show':'hide')});
 $('apply').addEventListener('click',()=>{const lat=Number($('lat').value),lon=Number($('lon').value);if(!$('lat').value||!$('lon').value||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){message('invalid');return}setPosition(lat,lon);message('manualok')});
 $('language').addEventListener('change',e=>language(e.target.value));
-try{const saved=JSON.parse(localStorage.getItem('myqibla-position'));if(saved&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon))setPosition(saved.lat,saved.lon)}catch(e){}language(localStorage.getItem('myqibla-language')||'ar');$('language').value=lang;if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+try{const saved=JSON.parse(localStorage.getItem('myqibla-position'));if(saved&&Number.isFinite(saved.lat)&&Number.isFinite(saved.lon))setPosition(saved.lat,saved.lon)}catch(e){}language(localStorage.getItem('myqibla-language')||'ar');$('language').value=lang;if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
 
 $('maghribAdjustment').value=String(maghribAdjustment);$('maghribAdjustment').addEventListener('change',e=>{maghribAdjustment=Math.max(-60,Math.min(60,Math.round(Number(e.target.value)||0)));e.target.value=maghribAdjustment;localStorage.setItem('myqibla-maghrib-adjustment',String(maghribAdjustment));loadPrayers()});
 
