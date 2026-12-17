@@ -39,6 +39,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
         (root/item).write_bytes(item.read_bytes())
     t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
     t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
+    t.wait_for_function("async()=> (await navigator.serviceWorker.ready).active?.state==='activated'")
     t.close()
     t=context.new_page()
     t.goto(url)
