@@ -243,7 +243,9 @@ export function audioLibrary(section) {
       try {
         navigator.mediaSession.setActionHandler(action, fn);
       } catch {}
+  let playRequest = 0;
   function stop() {
+    playRequest++;
     remember();
     player.pause();
     player.removeAttribute("src");
@@ -265,16 +267,37 @@ export function audioLibrary(section) {
         artist: track.attribution || (track.src ? "Aaqib Azeez" : "ملف شخصي"),
       });
     el("playing").textContent = track.name;
-    player.src = track.blob
-      ? (url = URL.createObjectURL(track.blob))
-      : track.src;
+    const request = playRequest;
+    const start = resume ? data.positions[track.id] || 0 : 0;
     try {
+      let source = track.blob;
+      // WebKit can stall when a service worker forwards a ranged media request.
+      // Buffer only our small, same-origin CC0 files. Never cache a stream-only item.
+      if (
+        !source &&
+        track.src?.startsWith("./data/") &&
+        !window.Capacitor?.isNativePlatform?.()
+      ) {
+        el("playing").textContent = "جارٍ التحميل · " + track.name;
+        const res = await fetch(track.src);
+        if (!res.ok) throw Error();
+        source = await res.blob();
+        if (request !== playRequest) return;
+      }
+      player.src = source ? (url = URL.createObjectURL(source)) : track.src;
+      el("playing").textContent = track.name;
       player.playbackRate = data.speed;
-      if (resume) player.currentTime = data.positions[track.id] || 0;
+      if (resume) player.currentTime = start;
       await player.play();
       remember();
       draw();
     } catch (e) {
+      if (request !== playRequest) return;
+      if (e.name === "NotAllowedError") {
+        el("playing").textContent =
+          "التسجيل جاهز. اضغط تشغيل في المشغّل للسماح بالصوت.";
+        return;
+      }
       if (e.name !== "AbortError")
         el("playing").textContent =
           "تعذّر التشغيل. تحقق من الاتصال أو صيغة التسجيل.";
