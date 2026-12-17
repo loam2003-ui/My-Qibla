@@ -4,7 +4,7 @@ from threading import Thread
 from pathlib import Path
 import sys
 base=sys.argv[1] if len(sys.argv)>1 else "d9c46cd"
-old_cache="my-qibla-noor-15.3" if base=="fa1a399" else "my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
+old_cache="my-qibla-noor-16.2" if base=="7278cb6" else "my-qibla-noor-16.1" if base=="54d48c0" else "my-qibla-noor-15.3" if base=="fa1a399" else "my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
 from shutil import which
 from tempfile import TemporaryDirectory
 from subprocess import check_output
@@ -34,11 +34,13 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     t.evaluate("""async()=>{localStorage['mq-quran-last']='2:255';await caches.open('noor-recordings-v1');await caches.open('unrelated')}""")
     assert t.evaluate('k=>caches.has(k)',old_cache)
     (root/'data').mkdir(exist_ok=True)
-    for item in [*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),Path('manifest.webmanifest'),*Path('data').glob('*')]:
+    (root/"vendor").mkdir(exist_ok=True)
+    for item in [*Path("vendor").glob("*"),*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),Path('manifest.webmanifest'),*Path('data').glob('*')]:
         if item.suffix=='.mp3': continue
         (root/item).write_bytes(item.read_bytes())
     t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
-    t.wait_for_function("async()=>!!(await navigator.serviceWorker.ready).waiting")
+    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
+    t.wait_for_function("async()=> (await navigator.serviceWorker.ready).active?.state==='activated'")
     t.close()
     t=context.new_page()
     t.goto(url)

@@ -1,12 +1,20 @@
 const prefix = "my-qibla-noor-",
-  version = prefix + "16.1";
+  version = prefix + "17.0";
 const assets = [
   "./",
   "./index.html",
   "./app.js",
   "./settings.js",
+  "./updates.js",
   "./settings.css",
   "./library.js",
+  "./shelf.js",
+  "./shelf.css",
+  "./catalog.js",
+  "./imports.js",
+  "./vendor/zip.js",
+  "./vendor/pdf.min.mjs",
+  "./vendor/pdf.worker.min.mjs",
   "./library.css",
   "./ui.js",
   "./icons.js",
@@ -33,7 +41,8 @@ self.addEventListener("install", (event) =>
         cache.addAll(
           assets.map((url) => new Request(url, { cache: "reload" })),
         ),
-      ),
+      )
+      .then(() => self.skipWaiting()),
   ),
 );
 self.addEventListener("activate", (event) =>
@@ -62,4 +71,8 @@ self.addEventListener("fetch", (event) => {
           (await cache.match(req, { ignoreSearch: true })) || fetch(req),
       ),
   );
+});
+self.addEventListener("message", (e) => {
+  if (e.data === "version")
+    e.ports[0]?.postMessage(version.slice(prefix.length));
 });

@@ -1,5 +1,24 @@
 # Noor Al Qibla development
-Branch v11-worship-library only, baseline 6128975. No production release.
+
+## V12 production and Android 1.1.0
+
+Production https://joyful-mermaid-7e4910.netlify.app/ deployed from main 54d48c0 via automatic Netlify deploy 6b238d06ee3c3f7f09456f61 after 11 passing web runs. Includes 1d872a2. All 30 runtime files matched after accounting for host injection. Live mobile Chromium opened the Quran online and offline. Netlify's optional HUD failed offline as expected. Close all app windows and reopen to activate the waiting worker. Do not clear site data.
+
+Rollback to previous Netlify deploy 6b22669e664945ea271f9df8 or rebuild fa1a3998ed42efd68b1b40bd5396b3e5ed17b98a. Local git archive rollback-fa1a399.zip passed unzip verification. Its SHA256 is a8351608e1d5f2dd8ba41f83cb32b3ce179a05b9855c9569dde1ae6b8f52b75c.
+
+- Web changes in app.js, settings.js, settings.css, index.html, backup.js and sw.js cover automatic/light/dark themes, existing color and scale choices, home order and visibility, independent ±60 minute offsets, hidden prayer countdown, estimated midnight, device audio import, prayer modes, custom daily text and adjusted calendar reminders. See SOURCES.md for limits. Personal audio is local and excluded from exports. No verified new licensed Adhan. Web reminders require a visible app. No background push service or native iPhone widgets.
+- Tests on localhost passed mobile, readings, reopen, backup, dashboard (Chromium and WebKit), settings and upgrade from fa1a399, 3cb5aca, 2a3bbb5 and d9c46cd. Initial duplicate occasion ID, default theme, ambiguous audio selector and collapsed test control fixed. A transient upgrade timeout cleared on full rerun. Node tests/legacy-backup.mjs passed using the old production encoder. Fresh Tanzil Uthmani download matched all bytes (bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8).
+- Android branch android/noor-capacitor at e0a3aab, scheduler and widget 597a85e. Gradle release, apksigner, zipalign, jarsigner, bundletool validation, mobile/test-package.py and mocked mobile/test-schedule.mjs passed. Same signing certificate as 1.0.0 (SHA256 78fd526e8efcda8e5acc46820c125de177f6a998ead9b35c363e1c28df9dec97). Self-signed AAB with no timestamp. Release asset endpoint returned 401. Pinned downloads below rechecked against local SHA256. [Published prerelease](https://github.com/loam2003-ui/My-Qibla/releases/tag/android-v1.1.0).
+- Next QA on real Android and iPhone hardware should check in-place update, permission flows, location, compass, camera, playback, widget countdown rollover, Doze, reboot, lock-screen privacy, installed PWA storage and contrast at large sizes. Verify polar practice with qualified guidance before expanding estimates. Android scheduling requires location, network and local device time zone. No guarantee of exact alarms.
+
+[تحميل التطبيق لأندرويد · Download signed APK](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/e0a3aabf0b0c43118a9dc23039e84459d6943e61/mobile/distribution/1.1.0/Noor-Al-Qibla-1.1.0.apk)
+
+Android 10+ · com.loam2003.nooralqibla · version code 2. Install over 1.0.0 without uninstalling. Keep an encrypted backup. Downloads are hosted in the Android branch at a pinned Git commit.
+
+[Google Play bundle](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/e0a3aabf0b0c43118a9dc23039e84459d6943e61/mobile/distribution/1.1.0/Noor-Al-Qibla-1.1.0.aab) · [SHA-256 checksums](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/e0a3aabf0b0c43118a9dc23039e84459d6943e61/mobile/distribution/1.1.0/SHA256SUMS)
+
+Settings, prayer adjustments, widget and per-prayer notifications. Choose your location and alert modes and enable the seven-day schedule in Settings. Reopen weekly to refresh. Android may delay alarms and limit lock-screen visibility. Full personal Adhan requires the app in the foreground. Physical device upgrade, sensors, widget and background delivery await field testing.
+
 
 ## Historical baseline through 4df8864
 

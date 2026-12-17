@@ -3,6 +3,8 @@ const encoder = new TextEncoder();
 const format = "noor-backup-v1";
 const maxBytes = 12 * 1024 * 1024;
 const keys = [
+  "mq-shelf",
+  "mq-listen",
   "myqibla-personal-v12",
   "mq-reader",
   "mq-quran-last",
@@ -35,6 +37,13 @@ const ids = (v) =>
 const modes = ["fatima", "prayer", "free", "daily"];
 function validate(data) {
   check(object(data));
+  if (
+    !Object.prototype.hasOwnProperty.call(data, "mq-shelf") &&
+    !Object.prototype.hasOwnProperty.call(data, "mq-listen")
+  ) {
+    for (const k of ["mq-shelf", "mq-listen"])
+      data[k] = localStorage.getItem(k);
+  }
   const pref = "myqibla-personal-v12";
   if (
     !Object.prototype.hasOwnProperty.call(data, pref) &&
@@ -158,6 +167,42 @@ function validate(data) {
         );
         break;
       }
+      case "mq-shelf":
+        check(
+          object(v) &&
+            ids(v.recent) &&
+            ids(v.marks) &&
+            integer(v.size, 16, 42) &&
+            ["auto", "cream", "dark"].includes(v.theme) &&
+            object(v.notes) &&
+            Object.entries(v.notes).every(
+              ([id, n]) =>
+                /^[a-z0-9-]+:[0-9]+$/.test(id) &&
+                typeof n === "string" &&
+                n.length <= 3000,
+            ),
+        );
+        break;
+      case "mq-listen":
+        check(
+          object(v) &&
+            ids(v.history) &&
+            ids(v.follow) &&
+            Array.isArray(v.lists) &&
+            v.lists.every(
+              (l) =>
+                object(l) &&
+                typeof l.name === "string" &&
+                l.name.length <= 70 &&
+                ids(l.ids),
+            ) &&
+            object(v.positions) &&
+            Object.values(v.positions).every(
+              (n) => Number.isFinite(n) && n >= 0,
+            ) &&
+            [0.5, 0.75, 1, 1.25, 1.5, 2].includes(v.speed),
+        );
+        break;
       case "mq-reader":
         check(
           object(v) &&
@@ -278,7 +323,7 @@ function apply(data) {
 }
 const box = document.createElement("details");
 box.innerHTML = `<summary>النسخ الاحتياطي والاستعادة</summary>
-<p>ملف مشفّر لعلاماتك وآخر آية وسجلّك ومفضّلتك والقضاء والختمات والتسبيح والتفضيلات. لا يشمل موقعك أو التسجيلات الصوتية أو مسودة الوصية. احتفظ بكلمة السر فلا يمكن استرجاعها.</p>
+<p>ملف مشفّر لعلاماتك وآخر آية وسجلّك ومفضّلتك والقضاء والختمات والتسبيح والتفضيلات. يشمل الملاحظات وقوائم التشغيل. لا يشمل ملفات الكتب المستوردة أو موقعك أو التسجيلات الصوتية أو مسودة الوصية. احتفظ بكلمة السر فلا يمكن استرجاعها.</p>
 <label>كلمة سر النسخة (١٠ أحرف على الأقل)<input id="secret" type="password" autocomplete="new-password"></label>
 <button id="exportData">حفظ نسخة مشفّرة</button>
 <hr><label>اختر نسخة سابقة<input id="backupFile" type="file"></label>

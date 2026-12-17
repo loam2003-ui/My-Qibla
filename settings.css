@@ -85,3 +85,4 @@ html[data-noor-dark="true"]
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+#settingsButton.update-ready{box-shadow:0 0 0 4px #d4a94b}#personalSettings{scroll-margin-top:100px}
