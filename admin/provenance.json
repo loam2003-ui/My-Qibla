@@ -1,0 +1,502 @@
+[
+  {
+    "id": "quran",
+    "source": "https://tanzil.net/",
+    "license": "CC BY 3.0, verbatim only",
+    "attribution": "Tanzil Project",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/quran.txt",
+    "sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8"
+  },
+  {
+    "id": "sahifa-2",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-9",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-11",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-13",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-15",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-18",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-22",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-23",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-28",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-29",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-30",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-33",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-34",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-35",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-37",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-38",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-40",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-46",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-50",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "sahifa-52",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=591900",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=591900 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "ashura-selection",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=254488",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=254488 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "kumayl-selection",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=244127",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مساهمو ويكي مصدر · تنسيق واختيار وعناوين تحريرية · https://ar.wikisource.org/w/index.php?oldid=244127 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-0",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-1",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-2",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-3",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-4",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-5",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "weekday-6",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142637",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142637 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-22",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-31",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-38",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-44",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-52",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-59",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-67",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-75",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-83",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "visit-91",
+    "source": "https://fa.wikisource.org/w/index.php?oldid=142639",
+    "license": "CC BY-SA 4.0",
+    "attribution": "مفاتيح الجنان · عباس القمي · اختيار وتنسيق من مساهمي ويكي مصدر · https://fa.wikisource.org/w/index.php?oldid=142639 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/selections.json",
+    "sha256": "e3215076738dd9eb567f5a374469c5f1b7f7bad123220eac4ff24a0fc8110026"
+  },
+  {
+    "id": "recitation-107",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chapter_107%2C_Al-Ma%27un_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/107.mp3",
+    "sha256": "6d46bfb0289c6de165bfb043643d925465fe0c0fa764be5429462fb2a8207f55"
+  },
+  {
+    "id": "recitation-110",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/56/Chapter_110%2C_An-Nasr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/110.mp3",
+    "sha256": "9a12bffa26687a12124b6c698193f86e3a8e7d457b3d6e1bde64f81891fa0f4f"
+  },
+  {
+    "id": "recitation-108",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/108.mp3",
+    "sha256": "b973e5a7e4c582c95436187d99ea5bf315ef5c820a6d3114b81ab145519a86bb"
+  },
+  {
+    "id": "recitation-113",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Chapter_113%2C_Al-Falaq_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/113.mp3",
+    "sha256": "2e01e8048cca4ff3a7419331e119241d15565e1e5a531fab85bd53d7283afcc9"
+  },
+  {
+    "id": "recitation-93",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Chapter_93%2C_Ad-Dhuha_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/93.mp3",
+    "sha256": "31badb0885326308768efcdc3921c3f615d347d86889ce0a892cff6149253765"
+  },
+  {
+    "id": "recitation-95",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/Chapter_95%2C_At-Tin_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/95.mp3",
+    "sha256": "613641b5077635a846fb78a054677c76c3050ad09b7e26af1c38ec3195359818"
+  },
+  {
+    "id": "recitation-96",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_96%2C_Al-Alaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/96.mp3",
+    "sha256": "a9ba90891d6173c52d16c611a93d57aff663f2285cf3f98b4360dd6062653194"
+  },
+  {
+    "id": "recitation-1",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Chapter_1%2C_Al-Fatiha_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/1.mp3",
+    "sha256": "46fe21a5118957d52ac76f5a6a7fdd7e75d52e4a569619ae3e174a23ce5c82bc"
+  },
+  {
+    "id": "recitation-112",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/20/Chapter_112%2C_Al-Ikhlas_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/112.mp3",
+    "sha256": "9ad15357702fd585cfc9a4cb082c65a7d3930ff34ed1c720f14447a0fc60d361"
+  },
+  {
+    "id": "recitation-114",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Chapter_114%2C_Al-Nas_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "license": "CC0",
+    "attribution": "Aaqib Azeez / Atcovi",
+    "verified": "2026-12-17",
+    "status": "published",
+    "file": "data/114.mp3",
+    "sha256": "176441a835915036e7b517f723d49d2954a86cfd8bfd12d6172c77edcc85405e"
+  }
+]
