@@ -15,3 +15,14 @@ assert(!("myqibla-personal-v12" in data));
 const file=await old.encode(data,"fixture-password");
 assert.deepEqual(await current.decode(file,"fixture-password"),{...data,"mq-shelf":null,"mq-listen":null,"myqibla-personal-v12":prefs});
 console.log("PASS previous production encrypted file and retained device personalization");
+for (const dailyTime of [["09:00"], "24:00", "12:60", null]) {
+  seed["myqibla-personal-v12"] = JSON.stringify({dailyTime});
+  await assert.rejects(current.encode(current.snapshot(), "fixture-password"));
+}
+for (const dailyTime of ["00:00", "23:59"]) {
+  seed["myqibla-personal-v12"] = JSON.stringify({dailyTime});
+  const snapshot = current.snapshot();
+  const encrypted = await current.encode(snapshot, "fixture-password");
+  assert.deepEqual(await current.decode(encrypted, "fixture-password"), snapshot);
+}
+console.log("PASS daily time type and midnight boundaries");

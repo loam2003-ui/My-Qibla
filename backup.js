@@ -159,7 +159,8 @@ function validate(data) {
         check(v.daily === undefined || typeof v.daily === "boolean");
         check(
           v.dailyTime === undefined ||
-            /^([01]\d|2[0-3]):[0-5]\d$/.test(v.dailyTime),
+            (typeof v.dailyTime === "string" &&
+              /^([01]\d|2[0-3]):[0-5]\d$/.test(v.dailyTime)),
         );
         check(
           v.dailyContent === undefined ||

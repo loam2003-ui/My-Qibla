@@ -14,7 +14,12 @@ function language(value){lang=value;document.documentElement.lang=lang;document.
 let dayShift=0, displayedPrayers=[];
 const prayerIcons={Imsak:'◔',Fajr:'☀',Sunrise:'☼',Dhuhr:'☀',Asr:'◉',Maghrib:'◕',Isha:'☾'};
 const prayerNames={en:{Imsak:'Imsak',Fajr:'Fajr',Sunrise:'Sunrise',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'},fr:{Imsak:'Imsak',Fajr:'Fajr',Sunrise:'Lever du soleil',Dhuhr:'Dhuhr',Asr:'Asr',Maghrib:'Maghrib',Isha:'Isha'},ar:{Imsak:'الإمساك',Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'}};
-function clockValue(raw){const m=String(raw).match(/^(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
+function clockValue(raw) {
+  // AlAdhan may append a time-zone label, e.g. 05:12 (EET).
+  if (typeof raw !== 'string') return null;
+  const match = raw.trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s+\([^()]+\))?$/);
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
 function adjustTime(raw,minutes){const n=clockValue(raw);if(n===null)return '—';const t=(n+minutes+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function nextPrayer(){if(!displayedPrayers.length||dayShift!==0)return;const now=new Date(),mins=now.getHours()*60+now.getMinutes();const item=displayedPrayers.filter(x=>!['Imsak','Sunrise'].includes(x.key)&&clockValue(x.time)!==null).find(x=>clockValue(x.time)>mins);const upcoming=item||displayedPrayers.find(x=>!['Imsak','Sunrise'].includes(x.key)&&clockValue(x.time)!==null);if(!upcoming){$('countdown').textContent='--:--:--';return;}const target=clockValue(upcoming.time)+(item?0:1440);const sec=Math.max(0,(target-mins)*60-now.getSeconds());$('countdown').textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':');$('nextTitle').textContent=({ar:'الوقت المتبقي حتى أذان ',en:'Time until ',fr:'Temps avant '})[lang]+prayerNames[lang][upcoming.key];document.querySelectorAll('.prayer-row').forEach(x=>x.classList.toggle('next',x.dataset.key===upcoming.key))}
 var prayerRequest=0;async function loadPrayers(){const request=++prayerRequest;if(!position)return;const {lat,lon}=position;const day=new Date();day.setDate(day.getDate()+dayShift);const date=`${String(day.getDate()).padStart(2,'0')}-${String(day.getMonth()+1).padStart(2,'0')}-${day.getFullYear()}`;const url=`https://api.aladhan.com/v1/timings/${date}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=0&school=0`;
