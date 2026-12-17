@@ -12,6 +12,7 @@ for (const file of [
   "index.html",
   "app.js",
   "settings.js",
+  "updates.js","shelf.js","shelf.css","catalog.js","imports.js",
   "settings.css",
   "library.js",
   "quran.js",
@@ -32,6 +33,7 @@ for (const file of [
   copyFileSync("../" + file, "www/" + file);
 }
 cpSync("../data", "www/data", { recursive: true });
+cpSync("../vendor","www/vendor",{recursive:true});
 if (
   createHash("sha256")
     .update(readFileSync("www/data/quran.txt"))

@@ -25,8 +25,8 @@ with TemporaryDirectory() as tmp:
             target.write_bytes(data)
         assert (root/'data/quran.txt').read_bytes()==Path('../data/quran.txt').read_bytes()
         assert len(json.loads((root/'data/selections.json').read_text()))==39
-        assert len(list((root/'data').glob('*.mp3')))==7
-        print('PASS APK and AAB contents, native bridge, Quran, 39 readings and 7 recordings')
+        assert len(list((root/'data').glob('*.mp3')))==10
+        print('PASS APK and AAB contents, native bridge, Quran, 39 readings and 10 recordings')
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kw): super().__init__(*args,directory=tmp,**kw)
         def log_message(self,*args): pass
