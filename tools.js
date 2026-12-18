@@ -18,7 +18,7 @@ root.innerHTML = `
 <details open><summary>دليل الشهر</summary>
 <select id="monthGuide" aria-label="الشهر الهجري"></select><p id="act"></p>
 <p>من صور صيام ثلاثة أيام مستحبة في الشهر لمن يصحّ منه التطوّع: الخميس الأول والخميس الأخير وأول أربعاء من العشرة الوسطى. لا ينطبق ذلك على صيام رمضان الواجب.</p>التاريخ تقديري. تحقّق من الهلال وشروط الصوم وموانعه، ومنها قضاء رمضان قبل التطوّع. لا تصم يوم العيد.
-<a href="https://www.sistani.org/arabic/book/23720/4709/">منهاج الصالحين · ١٠٦٤ وما بعدها</a>
+<p>راجع شروط الصوم قبل العمل. يحرم صوم العيدين وأيام التشريق لمن كان بمنى. لا يحدّد التطبيق أهليتك للصيام.</p><a href="https://www.sistani.org/arabic/book/23720/4709/">منهاج الصالحين · ١٠٦٤ وما بعدها</a>
 </details>
 <details><summary>صلاة الليل</summary>ثمان ركعات للّيل تُصلّى مثنى مثنى، ثم ركعتا الشفع ثم ركعة الوتر. الأفضل قرب الفجر الصادق، والأحوط الأولى بعد منتصف الليل. يجوز الاقتصار على الشفع والوتر أو الوتر وحده.
 <a href="https://www.sistani.org/arabic/book/13/565/">النوافل اليومية · السيد السيستاني</a></details>
@@ -27,7 +27,7 @@ root.innerHTML = `
 <details><summary>متابعة الختمة</summary>سجل خاص بهذا الجهاز. في الختمة الجماعية يدوّن المنسّق الأسماء المستعارة والإنجاز يدويًا.
 <select id="kind" aria-label="نوع الختمة"><option value="solo">شخصية</option><option value="group">جماعية</option></select>
 <p id="progress"></p><div id="parts"></div><button id="resetParts">بدء ختمة جديدة</button></details>
-<details><summary>سجلّ القضاء</summary>أدخل المتبقي عليك حسب تكليفك، وأنقصه بعد الأداء. هذا السجل لا يحدّد ما يجب عليك.<div id="owed"></div></details>
+<details><summary>سجلّ القضاء</summary>أدخل المتبقي عليك حسب تكليفك، وأنقصه بعد الأداء. هذا السجل لا يحدّد ما يجب عليك.<div id="owed"></div><p><a href="https://www.sistani.org/arabic/book/23720/4667/">صلاة القضاء</a> · <a href="https://www.sistani.org/arabic/book/13/597/">صلاة الآيات</a> · <a href="https://www.sistani.org/arabic/book/13/604/">قضاء الصوم</a></p></details>
 <details><summary>مسوّدة وصية</summary><p>للتنظيم فقط. ليست فتوى أو وثيقة قانونية نافذة. راجع أهل الاختصاص في الحقوق والثلث والميراث والقانون المحلي. لا تكتب كلمات المرور. تبقى الحقول في الذاكرة فقط حتى إعادة التحميل. النسخ المطبوعة خارج التطبيق.</p>
 <a href="https://www.sistani.org/arabic/book/13/688/">أحكام الوصية</a>
 <div id="draft"></div><button id="preview">معاينة</button><button id="clearDraft">مسح</button><div id="paper" hidden></div><button hidden id="print">طباعة أو حفظ PDF</button></details>

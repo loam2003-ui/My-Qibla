@@ -127,3 +127,64 @@ tawassul-alt | ذيل دعاء التوسل · رواية أخرى | excerpt | S
 ram-baha | دعاء البهاء | complete | Selected Arabic Wikisource body. Header and source notes excluded.
 ram-hamza | دعاء أبي حمزة الثمالي | complete | Selected Arabic Wikisource body. Header and source notes excluded.
 ashura-body | زيارة عاشوراء · المتن دون صورة البسملة | complete | Selected Arabic Wikisource body. Basmala image excluded. Both hundredfold cues retained. HTML layout tags replaced by line breaks.
+
+## Build 1410 · source alignment
+
+123 overlapping records. 96 selected bodies, 18 excerpts, 9 pending. Five pending post-prayer IDs now contain marked excerpts. Three new bodies are separate records. No older passage was overwritten. 105 of 106 pinned comparisons matched by exact substring after documented extraction. This includes the 54 Sahifa chapter bodies and their separate reader selections. For visit-22 the two Arabic directions were reversed to the Persian original for comparison. Ashura layout tags become newlines. No Arabic marks or letter shapes were normalized. The Shaqshaqiyya body did not match the raw wikitext as a contiguous string. Leave it pending. A substring test cannot establish whether a source itself is complete, whether it is authentic, or whether its boundaries are correct. Run python3 admin/compare141.py to repeat the network check.
+
+The reference index below records **starting pages**, not licenses. Ali Al-Kawthar edition, Rafed 1731, first printing 1425 AH. Chapter headings are indexed from the table of contents. Coverage means a topic is represented, not a reproduction of this edition. General material outside numbered chapters is not exhaustively indexed.
+
+Page | Chapter | In-app coverage
+---|---|---
+53 | الفصل الأول : في التعقيبات العامّة | General ta‘qib, selected only
+58 | الفصل الثاني : في التعقيبات الخاصة | Five excerpts
+67 | الفصل الثالث : في دعوات أيام الأسبوع | Seven weekday readings
+73 | الفصل الرابع : في فضل ليلة الجمعة ونهارها وأعمالها | Kumayl night link
+104 | الفصل الخامس : في تعيين أسماء النَبِّي والائِمَّة المَعصُومين عليهم‌السلام باَيّام الاسبُوع والزّيارات لهُم في كُلِّ يَوم | Ten visits including one variant
+112 | الفَصلُ السَّادِس : في ذِكر نبذ مِنَ الدَّعَواتِ المَشهُورة | Selected readings, Simat pending
+166 | الفصل السابع : في ذكر نبذ من الدعوات النافعة | No chapter-level verification
+178 | الفصل الثامن : في المناجيات الخامس عشرة لمولانا علي بن الحسين عليه‌السلام | 15 Munajat missing
+194 | الفصل الأوّل : في فضل شهر رجب وأعماله | Guide only
+221 | الفصل الثاني : في فضل شهر شعبان والأعمال الواردة فيه | Guide only
+241 | الفصلُ الثّالثُ : في فَضلِ شَهرِ رَمَضان وأعمالهِ | Baha, Abu Hamza, Qadr links
+323 | الفصل الرابع : في أعمال شَهر شّوال | No chapter-level verification
+329 | الفصل الخامس : في أعمال شهر ذي القعدة | No chapter-level verification
+333 | الفصل السادس : في أعمال شهر ذي الحجة | Selected Sahifa and fasting links
+372 | الفصل السابع : في أعمال شهر محرّم | Ashura reading
+379 | الفصل الثامن : في أعمال شهر صفر | Arbaeen calendar only
+382 | الفصل التاسع : في شهر ربيع الأول | No chapter-level verification
+384 | الفصل العاشر : في شهر ربيع الثاني ، وجمادى الأولى ، وجمادى الآخِرة | No chapter-level verification
+386 | الفصل الحادي عشر : في اعمال عامة الشهور، وأعمال النيروز، وأعمال الأشهر الرومية | No chapter-level verification
+396 | الفصل الأول : في آداب الزيارة | No chapter-level verification
+401 | الفصل الثاني : في ذكر الاستئذان للدخول في كل من الروضات الشريفة | No chapter-level verification
+404 | الفصل الثالث : في زيارة النبي والزهراء عليها‌السلام والأئمة بالبقيع (صَلوات الله عَلَيْهم أجمَعين) في المدينة الطيبة | No chapter-level verification
+429 | الفصل الرابع : في فضل زيارة مولانا أمير المؤمنين عليه‌السلام وكيفيتها | No chapter-level verification
+480 | الفصل الخامس : في فضل الكوفة ومسجدها الأعظم وأعماله وزيارة مسلم عليه‌السلام | No chapter-level verification
+500 | الفصل السادس : في فضل مسجد السهلة وأعماله وأعمال مسجد زيد قدس‌سره ومسجد صعصعة | No chapter-level verification
+506 | الفصل السابع في فضل زيارة أبي عبد الله الحسين عليه‌السلام والآداب التي ينبغي للزائر رعايتها في طريقه إلى زيارته عليه‌السلام في حرمه الطاهر وفي كيفية زيارته عليه‌السلام | Ashura selection and body
+576 | الفصل الثامن : في فضل زيارة الكاظمين عليهما‌السلام | No chapter-level verification
+598 | الفصل التاسع : في فضل زيارة إمام الإنس والجن المدفون بأرض الغربة بضعة سيد الورى مولانا أبي الحسن علي بن موسى الرضا صَلَوات الله وسَلامَهُ عَلَيه وَعَلى آبائِه وأولادَهُ أئمة الهدى وفي كيفية زيارته | No chapter-level verification
+612 | الفصل العاشر : في زيارة أئمة سر من رأى عليه‌السلام وأعمال السرداب الطاهر ويحتوي على مقامين | No chapter-level verification
+721 | الفصل الأول : فيما يتعلق بالغداة ما بين الفجر وطلوع الشمس | No chapter-level verification
+748 | الفصل الثاني : في نزر مما يعمل في النهار ما بين طلوع الشمس وغروبها | No chapter-level verification
+750 | الفصل الثالث : فيما يعمل من حين الغروب إلى حين النوم | No chapter-level verification
+755 | الفصل الرابع : في الانتباه من النوم وصلاة الليل | No chapter-level verification
+761 | الفصل الخامس : في أذكار ودعوات تقرأ صباحا ومساءً | No chapter-level verification
+767 | الفصل السادس : فيما يدعى به في كل ساعة من ساعات اليوم وما يدعى به في كل يوم ولا يخص ساعة معينة منه | No chapter-level verification
+813 | الفصل الأول : في عدة من الأدعية التي يدعى بها صباحاً ومساءً | No chapter-level verification
+816 | الفصل الثاني : في أدعية يدعى بها عند النوم وعند الانتباه منه | No chapter-level verification
+818 | الفصل الثالث : في ذكر عدة دعوات يدعى بها إذا خرج الانسان من منزله | No chapter-level verification
+819 | الفصل الرابع : في دعوات مأثورة قبل الصلاة وفي أدبارها | No chapter-level verification
+821 | الفصل الخامس : في أدعية مأثورة للرزق | No chapter-level verification
+823 | الفصل السادس : في ذكر دعاءين للدّين | No chapter-level verification
+823 | الفصل السابع : في ذكر بعض ما ورد للهم والغم والخوف وغيرها | No chapter-level verification
+826 | الفصل الثامن : في أدعية العلل والامراض | No chapter-level verification
+827 | الفصل التاسع : في بعض الاحراز والعوذ | No chapter-level verification
+829 | الفصل العاشر : في دعوات موجزات لجميع حوائج الدنيا والآخرة | No chapter-level verification
+
+Remaining priority gaps include Ahad, Nudba, Sabah, Ale Yasin, Faraj, Simat, Warith, Amin Allah, Jami’a opening and full five-prayer sequences. No approval inferred from public access.
+
+
+excerpt · ashura-selection, kumayl-selection, rabbana, musa, yunus, adam, knowledge, parents, ibrahim, patience, mercy, jamia, post-0, post-1, post-2, post-3, post-4, tawassul-alt
+
+pending verification · kumayl:1, shaq:1, four, salawat, ahad, sabah, nudba, yasin, istighfar

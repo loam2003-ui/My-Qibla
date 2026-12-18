@@ -790,7 +790,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
  <select id="month14" aria-label="الشهر"></select><select id="length14" aria-label="عدد الأيام"><option>29</option><option>30</option></select><button>تثبيت</button></form><div id="starts14"></div></details>
  <details><summary>مناسبة شخصية</summary><form id="personal14"><input id="eventTitle" maxlength="100" required placeholder="المناسبة"><input type="date" required id="eventDay" aria-label="تاريخ المناسبة"><button>إضافة</button></form><div id="mine14"></div></details>
  <details><summary>تذكير المناسبات أثناء فتح التطبيق</summary><select id="before14" aria-label="موعد التذكير"><option value="-1">إيقاف</option><option value="0">يوم المناسبة</option><option value="1">قبل يوم</option><option value="2">قبل يومين</option></select><input type="time" id="alarm14" aria-label="ساعة التذكير"></details>
- <h3>القادمة</h3><div id="next14"></div><h3>جميع الأشهر</h3><input id="lookup14" type="search" placeholder="بحث في المناسبات"><select id="category14" aria-label="فئة المناسبة"><option>الكل</option></select><div id="yearList"></div>`;
+ <p><a href="https://www.sistani.org/arabic/book/13/599/">ثبوت الهلال · التقويم الحسابي ليس إثباتاً شرعيّاً</a></p><h3>القادمة</h3><div id="next14"></div><h3>جميع الأشهر</h3><input id="lookup14" type="search" placeholder="بحث في المناسبات"><select id="category14" aria-label="فئة المناسبة"><option>الكل</option></select><div id="yearList"></div>`;
   months.forEach((m, i) => el("month14").add(new Option(m, i + 1)));
   el("month14").value = h(today).month;
   el("year14").value = h(today).year;

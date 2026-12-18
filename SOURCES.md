@@ -121,3 +121,11 @@ Five Arabic excerpts from [Abbas al-Qummi, Mafatih, chapter 2, Persian Wikisourc
 - [زيارة عاشوراء · المتن دون صورة البسملة](https://ar.wikisource.org/w/index.php?oldid=254488), Arabic Wikisource contributors, CC BY-SA 4.0. Selected Arabic Wikisource body. Basmala image excluded. Both hundredfold cues retained. HTML layout tags replaced by line breaks.
 
 Final selections SHA-256 1d7eeffe7544742b01ae9b940582aff1b19ebc9af6e3699c9e84e4ed6030f552
+
+### Reference and rights review · 2026-12-18
+
+- [Rafed 1731](https://lib.rafed.net/view.php?b_id=1731&type=c_fbook) identifies Abbas al-Qummi, editor Sheikh Ali Al-Kawthar, Majma Ihya al-Thaqafa al-Islamiyya, first edition 1425 AH. Consulted the contents and page windows 58, 67, 71, 104, 255 and 554. No exact contiguous matches in the 26 sampled reader strings against their assigned rendered windows. Page boundaries, layout, script and vocalization can all affect this result. No inference of corruption and no passage replaced from this edition. No reuse grant established.
+- [Alseraj](https://alseraj.net/mafatih_al_jinan/) and [Azzahra](https://azzahra.ca/mafatih?az_site_lang=ar) returned Mafatih pages. [Al Hoda](https://www.alhodacenter.net/article/cat/27/1/96/list/) returned monthly acts. Their underlying editions, transmission and digital republication rights remain unresolved. No copies distributed.
+- [WikiShia](https://ar.wikishia.net/) is a secondary research lead. Initial page accessible, later HTTPS-only check redirected. [Duas.org](https://www.duas.org/) provides a secondary calendar and activity leads. A public listing alone grants no republication rights.
+- [Sistani, Minhaj 1064](https://www.sistani.org/arabic/book/23720/4709/) and [general ta‘qib](https://www.sistani.org/arabic/book/23720/4655/) are the official jurisprudential references. Selecting a reading is not proof of prayer or fasting.
+- See [availability snapshot](admin/source-checks.json). HTTP results are a point-in-time transport check. The visit revision returned 429 in a later check after successful body comparison. Run python3 admin/check-sources.py manually to refresh. Run python3 admin/compare141.py separately for exact matches. Both need network access. See AUDIT.md for scope.

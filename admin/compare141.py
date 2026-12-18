@@ -12,17 +12,21 @@ def api(lang,oldid,kind):
 def compare():
     records=json.loads(Path('admin/audit14.json').read_text())
     texts={x[0]:x[3] for x in json.loads(Path('data/selections.json').read_text())}
-    result=subprocess.check_output(['node','--input-type=module','-e','import {editions} from "./data/editions.js";console.log(JSON.stringify(editions[0][6]))'])
-    texts.update({'sahifa54:'+str(i+1):c[1] for i,c in enumerate(json.loads(result))})
+    result=subprocess.check_output(['node','--input-type=module','-e','import {editions} from "./data/editions.js";import {readings} from "./data/readings.js";console.log(JSON.stringify([editions,readings]))'])
+    editions,readings=json.loads(result)
+    texts.update({row[0]:row[3] for row in readings if len(row)>3})
+    for book in editions:
+        texts.update({book[0]+":"+str(i+1):c[1] for i,c in enumerate(book[6])})
     pages={}
     for r in records:
         k=r['id']
         if k not in texts:continue
         url=r['source']
+        if "oldid=" not in (url or ""):continue
         rev=int(url.split('oldid=')[1])
-        if rev not in (142637,142639,591900,102189,254488,493622,496856):continue
+        if rev not in (142637,142639,591900,102189,254488,493622,496856,278680,607632,244127,283602):continue
         if rev not in pages:
-            if rev in (254488,493622,496856): pages[rev]=api('ar',rev,'wikitext')
+            if rev in (254488,493622,496856,278680,607632,244127,283602): pages[rev]=api('ar',rev,'wikitext')
             elif rev==102189:pages[rev]=html.unescape(re.sub('<[^>]+>','',api('fa',rev,'text')))
             else:pages[rev]=rendered(url)
         text=texts[k]
