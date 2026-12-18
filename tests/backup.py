@@ -20,6 +20,10 @@ with sync_playwright() as p:
           'myqibla-dhikr-counts':'{"free":14}', 'myqibla-hijri-offset':'1',
           'mq-parts-group':'{"3":{"name":"guest","done":true}}',
           'mq-time':json.dumps('17:30')}
+    daily=json.loads(seed['mq-amaal14'])
+    daily.update(disabled=['fast-guide'],dates={'2026-12-15':'تاريخ محفوظ'})
+    daily['days']['2026-12-15'].append(dict(id='auto-visit-67-2026-12-15',type='visit-67',title='زيارة',goal=1,count=1,week=-1,auto=True,refs=[dict(reason='أعمال يوم الثلاثاء',ref='visit')]))
+    seed['mq-amaal14']=json.dumps(daily)
     t.evaluate('seed=>Object.assign(localStorage,seed)',seed)
     t.evaluate("localStorage.unrelated='keep';localStorage['myqibla-position']='{}'")
     password='a test password'
@@ -49,6 +53,8 @@ with sync_playwright() as p:
     t.wait_for_selector('#readTab')
     actual=t.evaluate('Object.assign({},localStorage)')
     records=json.loads(actual['mq-amaal14'])
+    assert records['disabled']==daily['disabled'] and records['dates']['2026-12-15']=='تاريخ محفوظ'
+    assert records['days']['2026-12-15']==daily['days']['2026-12-15']
     assert records['days']['2026-12-15'][0]['count']==63 and records['events'][0]['title']=='خاص'
     assert all(actual.get(k)==v for k,v in seed.items() if k!='mq-amaal14')
     assert actual['unrelated']=='keep' and 'myqibla-position' not in actual

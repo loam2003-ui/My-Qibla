@@ -30,12 +30,13 @@ for (let month = 1; month <= 12; month++)
       assert.equal(
         rows.has("fast-guide"),
         [7, 8].includes(month) ||
-          (month === 12 && [9, 24].includes(day)) ||
+          (month!==9 && !(month===10 && day===1 || month===12 && day===10) && (w===4 || w===5 || w===3 && day>=11 && day<=17)) ||
+          (month === 12 && [9, 18, 24].includes(day)) ||
           (month === 1 && [1, 3, 7].includes(day)) ||
           (month === 11 && day === 25),
       );
       const night = schedule((w + 6) % 7, {}, date, "evening");
-      assert.deepEqual(night, schedule(w, date, {}, "dawn"));
+      const dawn=schedule(w,date,{},"dawn");for(const id of ["ram-hamza","ram-baha"]){assert.equal(dawn.has(id),month===9);dawn.delete(id)}assert.deepEqual(night,dawn);
       const qadr = month === 9 && [19, 21, 23].includes(day);
       assert.equal(night.has("nightly"), month === 9);
       assert.equal(night.has("kumayl"), w === 5 || qadr);

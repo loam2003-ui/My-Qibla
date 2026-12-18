@@ -6,7 +6,7 @@ import json
 file=Path('data/selections.json')
 assert sha256(file.read_bytes()).hexdigest() in Path('SOURCES.md').read_text()
 rows=json.loads(file.read_text())
-assert len(rows)==len(set(x[0] for x in rows))==39
+assert len(rows)==len(set(x[0] for x in rows))==47
 assert all('CC BY-SA 4.0' in x[4] and 'oldid=' in x[4] for x in rows)
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=which('chromium'))

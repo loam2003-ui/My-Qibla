@@ -118,9 +118,12 @@ tawassul | دعاء التوسل | complete | Prayer body. Duas.org comparison d
 yasin | زيارة آل ياسين | pending verification | External reading link only. No redistribution grant verified.
 jamia | الزيارة الجامعة الكبيرة · المتن | excerpt | Prayer body. Duas.org comparison differs internally. No merged variants. Opening template excluded.
 istighfar | الاستغفار | pending verification | No complete standalone text imported.
-post-0 | تعقيب الصبح | pending verification | No complete standalone text imported.
-post-1 | تعقيب الظهر | pending verification | No complete standalone text imported.
-post-2 | تعقيب العصر | pending verification | No complete standalone text imported.
-post-3 | تعقيب المغرب | pending verification | No complete standalone text imported.
-post-4 | تعقيب العشاء | pending verification | No complete standalone text imported.
+post-0 | تعقيب الصبح · مقطع | excerpt | Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded.
+post-1 | تعقيب الظهر · مقطع | excerpt | Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded.
+post-2 | تعقيب العصر · مقطع | excerpt | Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded.
+post-3 | تعقيب المغرب · مقطع بعد تسبيح الزهراء | excerpt | Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded. After Tasbih al-Zahra.
+post-4 | تعقيب العشاء · مقطع | excerpt | Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded.
 tawassul-alt | ذيل دعاء التوسل · رواية أخرى | excerpt | Separate alternative ending
+ram-baha | دعاء البهاء | complete | Selected Arabic Wikisource body. Header and source notes excluded.
+ram-hamza | دعاء أبي حمزة الثمالي | complete | Selected Arabic Wikisource body. Header and source notes excluded.
+ashura-body | زيارة عاشوراء · المتن دون صورة البسملة | complete | Selected Arabic Wikisource body. Basmala image excluded. Both hundredfold cues retained. HTML layout tags replaced by line breaks.

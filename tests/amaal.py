@@ -18,7 +18,7 @@ with sync_playwright() as p:
  def taps(n):t.evaluate("n=>{for(let i=0;i<n;i++)document.querySelector('#dhikrTap').click()}",n)
  click('#a14home')
  assert t.locator('#yearList details').count()==12
- assert t.locator('#yearList button').count()==71
+ assert t.locator('#yearList button').count()==88
  assert t.evaluate("document.documentElement.scrollWidth<=innerWidth")
  start('dua')
  assert 'الجمعة' in t.inner_text('#heading') and len(t.text_content('#passage'))==1373

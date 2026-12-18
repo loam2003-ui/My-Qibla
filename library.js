@@ -3,8 +3,8 @@ import { flow } from "./flow.js";
 let session,
   fromHome = false;
 const groups = {
-  "مفاتيح الجنان": (x) => /^(weekday|visit)-/.test(x),
-  الزيارات: (x) => x.startsWith("visit-") || x === "ashura-selection",
+  "مفاتيح الجنان": (x) => /^(weekday|visit|post|ram|ashura)-/.test(x),
+  الزيارات: (x) => x.startsWith("visit-") || x.startsWith("ashura-"),
   "الأدعية اليومية": (x) =>
     !x.includes(":") && !/^(visit-|sahifa-|ashura-)/.test(x),
 };
@@ -431,7 +431,7 @@ const a14audio=audioLibrary(section);const a14book=shelf(section, items, a14audi
 import "./backup.js";
 const cards = [
   ["book", "القرآن الكريم", "كامل · ١١٤ سورة", () => browse("القرآن الكريم")],
-  ["key", "مفاتيح الجنان", "مختارات من فصلين", () => browse("مفاتيح الجنان")],
+  ["key", "مفاتيح الجنان", "أدعية وزيارات وتعقيبات", () => browse("مفاتيح الجنان")],
   [
     "pages",
     "الصحيفة السجادية",
@@ -493,7 +493,7 @@ const occasions = {
     "من خدمة زوّار الأربعين المساهمة في تنظيف الطريق وإزالة الأذى وتيسير مرور الزائرين.",
     "visit-59",
   ],
-  "1-10": [null, "ashura-selection"],
+  "1-10": [null, "ashura-body"],
   "9-21": [null, "visit-31"],
   "7-13": [null, "visit-31"],
   "8-15": [null, "visit-91"],

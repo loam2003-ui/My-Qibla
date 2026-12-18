@@ -30,6 +30,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": []
  },
  {
+  "id": "h5",
+  "key": "1-7",
+  "title": "منع الماء عن مخيم الإمام الحسين",
+  "category": "تاريخ",
+  "description": "منع الماء عن مخيم الإمام الحسين · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "01-07 · Access to water was blocked from the camp of Imam Hussain(a.s.) ‐ (61 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
   "id": "h6",
   "key": "1-9",
   "title": "تاسوعاء",
@@ -55,7 +70,7 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "verified": "2026-12-18",
   "status": "تقويم منقول · التاريخ تقديري",
   "readings": [
-   "ashura-selection"
+   "ashura-body"
   ],
   "fast": "",
   "fiqh": null,
@@ -92,6 +107,23 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": []
  },
  {
+  "id": "h17",
+  "key": "2-2",
+  "title": "شهادة زيد بن علي",
+  "category": "شهادة",
+  "description": "شهادة زيد بن علي · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "02-02 · Martyrdom of Zayd ibn ‘Ali (r) ‐ (121 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "2-9"
+  ]
+ },
+ {
   "id": "h19",
   "key": "2-7",
   "title": "ولادة الإمام الكاظم",
@@ -121,6 +153,57 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "fiqh": null,
   "alternatives": [
    "2-28"
+  ]
+ },
+ {
+  "id": "h21",
+  "key": "2-8",
+  "title": "وفاة سلمان الفارسي",
+  "category": "وفاة",
+  "description": "وفاة سلمان الفارسي · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "02-08 · Wafat of Salman al-Muhammadi (al-Farsi) (r) ‐ (34 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "2-12"
+  ]
+ },
+ {
+  "id": "h22",
+  "key": "2-9",
+  "title": "شهادة زيد بن علي",
+  "category": "شهادة",
+  "description": "شهادة زيد بن علي · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "02-09 · Martyrdom of Zayd ibn ‘Ali (r) ‐ (121 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "2-2"
+  ]
+ },
+ {
+  "id": "h25",
+  "key": "2-12",
+  "title": "وفاة سلمان الفارسي",
+  "category": "وفاة",
+  "description": "وفاة سلمان الفارسي · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "02-12 · Death of Salman al-Farsi (r)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "2-8"
   ]
  },
  {
@@ -211,6 +294,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   ]
  },
  {
+  "id": "h40",
+  "key": "3-4",
+  "title": "خروج النبي من غار ثور",
+  "category": "تاريخ",
+  "description": "خروج النبي من غار ثور · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "03-04 · Prophet Muhammad (s.a.w.a.) leaves Ghar-e-Thawr (Cave of Saur)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
   "id": "h41",
   "key": "3-8",
   "title": "شهادة الإمام العسكري",
@@ -282,6 +380,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "reference": "03-17 · Birth of Imam Jafer Sadiq(a.s.) – the 6th Holy Imam ‐ (83 A.H.)",
   "verified": "2026-12-18",
   "status": "تقويم منقول · التاريخ تقديري",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
+  "id": "h60",
+  "key": "4-2",
+  "title": "ولادة عبد العظيم الحسني",
+  "category": "ولادة",
+  "description": "ولادة عبد العظيم الحسني · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "04-02 · Birth of Syed Abdul Azeem al-Hasani (Shah Abdul Azim) ‐ (173 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
   "readings": [],
   "fast": "",
   "fiqh": null,
@@ -393,6 +506,23 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   ]
  },
  {
+  "id": "h71",
+  "key": "5-6",
+  "title": "غزوة مؤتة",
+  "category": "تاريخ",
+  "description": "غزوة مؤتة · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "05-06 · Battle of Mauta – (8 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "6-10"
+  ]
+ },
+ {
   "id": "h74",
   "key": "5-13",
   "title": "شهادة السيدة فاطمة الزهراء",
@@ -447,6 +577,23 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": [
    "4-8",
    "5-13"
+  ]
+ },
+ {
+  "id": "h84",
+  "key": "6-10",
+  "title": "غزوة مؤتة",
+  "category": "تاريخ",
+  "description": "غزوة مؤتة · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "06-10 · Battle of Mu'tah and Martyrdom of Hazrat Ja'far at-Tayyar (a.s.) ‐ (3 A.H. / 8 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": [
+   "5-6"
   ]
  },
  {
@@ -557,6 +704,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "reference": "07-10 · Birth of Imam Mohammad Taqi (a.s.) ‐ (195 A.H.)",
   "verified": "2026-12-18",
   "status": "تقويم منقول · التاريخ تقديري",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
+  "id": "h106",
+  "key": "7-12",
+  "title": "اتخاذ الإمام علي الكوفة عاصمة",
+  "category": "تاريخ",
+  "description": "اتخاذ الإمام علي الكوفة عاصمة · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "07-12 · Imam Ali (a.s.) takes Kufa as the new capital of his caliphate ‐ (36 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
   "readings": [],
   "fast": "",
   "fiqh": null,
@@ -736,6 +898,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": []
  },
  {
+  "id": "h139",
+  "key": "8-15",
+  "title": "بدء الغيبة الكبرى",
+  "category": "تاريخ",
+  "description": "بدء الغيبة الكبرى · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "08-15 · Commencement of Ghaibat al‐Kubra ‐ (329 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
   "id": "h159",
   "key": "9-10",
   "title": "وفاة السيدة خديجة",
@@ -790,6 +967,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "reference": "09-19 · Shab‐e‐Qadr",
   "verified": "2026-12-18",
   "status": "تقويم منقول · التاريخ تقديري",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
+  "id": "h174",
+  "key": "9-19",
+  "title": "ضربة الإمام علي في الكوفة",
+  "category": "تاريخ",
+  "description": "ضربة الإمام علي في الكوفة · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "09-19 · Imam Ali(a.s.) injured by an attack by a munafiq ‐ (40 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
   "readings": [],
   "fast": "",
   "fiqh": null,
@@ -890,6 +1082,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   ]
  },
  {
+  "id": "h197",
+  "key": "10-8",
+  "title": "هدم قبور البقيع",
+  "category": "تاريخ",
+  "description": "هدم قبور البقيع · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "10-08 · Demolition of Jannatul Baqi by Aal e Saud.",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
   "id": "h202",
   "key": "10-15",
   "title": "شهادة حمزة بن عبد المطلب",
@@ -905,6 +1112,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": [
    "10-7"
   ]
+ },
+ {
+  "id": "h203",
+  "key": "10-15",
+  "title": "غزوة أحد",
+  "category": "تاريخ",
+  "description": "غزوة أحد · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "10-15 · Battle of Uhud ‐ (3 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
  },
  {
   "id": "h205",
@@ -994,6 +1216,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "reference": "11-29 · Martyrdom of Imam Mohammad Taqi (a.s.) ‐ (220 A.H.)",
   "verified": "2026-12-18",
   "status": "تقويم منقول · التاريخ تقديري",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
+  "id": "h220",
+  "key": "12-1",
+  "title": "زواج الإمام علي والسيدة فاطمة الزهراء",
+  "category": "تاريخ",
+  "description": "زواج الإمام علي والسيدة فاطمة الزهراء · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "12-01 · Wedding of Imam Ali (a.s.) and Janabe Fatema Zahra (s.a.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
   "readings": [],
   "fast": "",
   "fiqh": null,
@@ -1111,6 +1348,21 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
   "alternatives": []
  },
  {
+  "id": "h231",
+  "key": "12-22",
+  "title": "شهادة ميثم التمار",
+  "category": "شهادة",
+  "description": "شهادة ميثم التمار · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "12-22 · Martyrdom of Maitham al-Tammar (r) ‐ (60 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
+ },
+ {
   "id": "h233",
   "key": "12-24",
   "title": "يوم المباهلة",
@@ -1143,5 +1395,20 @@ export const months=["محرم", "صفر", "ربيع الأول", "ربيع ال
    "7-5",
    "12-15"
   ]
+ },
+ {
+  "id": "h239",
+  "key": "12-28",
+  "title": "وقعة الحرّة",
+  "category": "تاريخ",
+  "description": "وقعة الحرّة · تاريخ منقول عن تقويم دعاء، وقد تختلف الروايات.",
+  "source": "https://www.duas.org/data_v2/events-data.json",
+  "reference": "12-28 · Massacre of Al-Harra near Madina by Yazid’s forces ‐ (63 A.H.)",
+  "verified": "2026-12-18",
+  "status": "تاريخ منقول بلا ترجيح",
+  "readings": [],
+  "fast": "",
+  "fiqh": null,
+  "alternatives": []
  }
 ];
