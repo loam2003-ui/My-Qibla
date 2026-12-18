@@ -12,7 +12,7 @@ for (const file of [
   "index.html",
   "app.js",
   "settings.js",
-  "amaal.js","amaal.css",
+  "schedule.js","amaal.js","amaal.css",
   "updates.js","shelf.js","shelf.css","catalog.js","imports.js",
   "settings.css",
   "library.js",
