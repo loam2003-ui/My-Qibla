@@ -4,7 +4,7 @@ from threading import Thread
 from pathlib import Path
 import sys
 base=sys.argv[1] if len(sys.argv)>1 else "d9c46cd"
-old_cache="my-qibla-noor-16.2" if base=="7278cb6" else "my-qibla-noor-16.1" if base=="54d48c0" else "my-qibla-noor-15.3" if base=="fa1a399" else "my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
+old_cache="my-qibla-noor-18.0" if base=="513640f" else "my-qibla-noor-17.2" if base=="ba987ac" else "my-qibla-noor-17.1" if base=="e995af7" else "my-qibla-noor-17.0" if base=="6ef8aec" else "my-qibla-noor-16.2" if base=="7278cb6" else "my-qibla-noor-16.1" if base=="54d48c0" else "my-qibla-noor-15.3" if base=="fa1a399" else "my-qibla-v10-counter" if base=="2a3bbb5" else "my-qibla-noor-15.2" if base=="3cb5aca" else "my-qibla-noor-14.6"
 from shutil import which
 from tempfile import TemporaryDirectory
 from subprocess import check_output
@@ -38,17 +38,28 @@ with TemporaryDirectory() as tmp, sync_playwright() as p:
     for item in [*Path("vendor").glob("*"),*Path('.').glob('*.js'),*Path('.').glob('*.css'),Path('index.html'),Path('manifest.webmanifest'),*Path('data').glob('*')]:
         if item.suffix=='.mp3': continue
         (root/item).write_bytes(item.read_bytes())
-    t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
-    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
-    t.wait_for_function("async()=> (await navigator.serviceWorker.ready).active?.state==='activated'")
-    t.close()
-    t=context.new_page()
-    t.goto(url)
+    t.evaluate("window.oldController=navigator.serviceWorker.controller;true")
+    if base in ("7278cb6","6ef8aec","e995af7","ba987ac","513640f"):
+        t.click("#settingsButton")
+        t.click("#checkBuild")
+        t.wait_for_function("document.querySelector('#checkBuild').textContent.includes('تطبيق التحديث')")
+    else:
+        t.evaluate("navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)")
+    t.wait_for_function("navigator.serviceWorker.controller!==window.oldController && navigator.serviceWorker.controller?.state==='activated'")
+    assert t.evaluate("async k=>!(await caches.has(k))",old_cache)
+    if base in ("7278cb6","6ef8aec","e995af7","ba987ac","513640f"):
+        with t.expect_navigation(): t.click("#checkBuild")
+    else:
+        t.close()
+        t=context.new_page()
+        t.goto(url)
+    assert '1401' in t.inner_text('#buildNumber')
     t.click("#navWorship")
     t.wait_for_selector('#cards button')
-    t.wait_for_function("async k=>!(await caches.keys()).includes(k)",arg=old_cache)
+    assert t.evaluate("async k=>!(await caches.has(k))",old_cache)
     assert t.evaluate("async()=>await caches.has('unrelated')&&await caches.has('noor-recordings-v1')")
-    context.set_offline(True)
+    server.shutdown()
+    server.server_close()
     t.reload()
     t.click('#navWorship')
     t.click('#resume button')

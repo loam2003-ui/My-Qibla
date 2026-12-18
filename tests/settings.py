@@ -13,6 +13,7 @@ with sync_playwright() as p:
     t.goto('http://127.0.0.1:4174/')
     t.wait_for_function("document.querySelector('#nightEstimate').textContent.includes('منتصف')")
     assert t.get_attribute('html','data-noor-dark')=='true'
+    assert t.evaluate("""[null, ["05:01"], "24:00", "05:60", "05:010", "5:01 (EET)", "23:59", "00:00"].map(clockValue)""") == [None]*5 + [301, 1439, 0]
     t.click('#settingsButton')
     t.select_option('#noorTheme','light')
     t.click('#homeOrder button:not(:disabled)')

@@ -223,7 +223,7 @@ function open(x) {
       : id.startsWith("sahifa-")
         ? "نص الدعاء من مختارات الصحيفة السجادية"
         : /^(weekday|visit)-/.test(id)
-          ? "نص من مختارات مفاتيح الجنان"
+          ? "متن من طبعة ويكي مصدر لمفاتيح الجنان · قد تختلف النسخ، وما بين معقوفين بدل أو إرشاد"
           : group;
   }
   update(x);
@@ -376,7 +376,7 @@ function section(id, title, action) {
       "browse",
       "reader",
       "extras",
-      "sound",
+      "sound","amaal",
       "shelf",
     ])
       if (el(name)) el(name).hidden = true;
@@ -427,7 +427,7 @@ export function tool(i) {
 
 import { audioLibrary } from "./audio.js";
 import { shelf } from "./shelf.js";
-shelf(section, items, audioLibrary(section), open);
+const a14audio=audioLibrary(section);const a14book=shelf(section, items, a14audio, open);
 import "./backup.js";
 const cards = [
   ["book", "القرآن الكريم", "كامل · ١١٤ سورة", () => browse("القرآن الكريم")],
@@ -545,3 +545,5 @@ el("calendarView").addEventListener("click", (event) => {
   );
 });
 occasionPanel.hidden = true;
+
+import {amaal} from './amaal.js';amaal({section,find,open,tool,audio:a14audio,book:a14book})

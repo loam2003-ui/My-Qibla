@@ -51,3 +51,15 @@ The home grid links to books, selected prayers, monthly acts and private tools. 
 The licensed selections and new audio credits are in SOURCES.md. The calendar distinguishes sourced acts from thematic readings. The app cannot determine the actual start of the Hijri month.
 
 The upgrade test needs commit d9c46cd in local Git history. With Playwright WebKit installed run `python3 tests/dashboard.py webkit` for a second engine. Physical Safari testing is still needed.
+
+## V13.1 provider checks
+
+Run the existing tests, then run these from the checkout root. The providers test starts and shuts down a disposable HTTP server to check offline reading. The live player check requires localhost port 4174 serving this build, network access and the provider's player. It plays a public recording through the site's own controls. It never downloads a copy for offline use.
+
+    node tests/rights.mjs
+    python3 tests/providers.py
+    python3 tests/providers.py webkit
+    python3 tests/live_player.py chromium
+    python3 tests/live_player.py webkit
+
+Read admin/README.md for owner-only review, and SOURCES.md for permission boundaries. Keep data/editions.js and data/references.js with the other data files in Android sync and offline packages.

@@ -1,3 +1,5 @@
+import { editions } from "./data/editions.js";
+import { references } from "./data/references.js";
 import { button, el, get, put, normalize } from "./ui.js";
 import { parseBook, pdf } from "./imports.js";
 import { catalog } from "./catalog.js";
@@ -32,9 +34,25 @@ export function shelf(section, items, audio, readItem) {
   panel.innerHTML = `<div id="stacks"><div class="shelfHead"><small>نور القبلة · خزانة القراءة</small><h2>المكتبة الإسلامية</h2><input type="search" id="universal" placeholder="ابحث في الكتب والقرآن والصوت" aria-label="بحث شامل"></div>
  <div class="shelfTools"><select id="subject" aria-label="موضوع المكتبة"></select><button id="syncShelf">تحديث الفهرس</button></div>
  <p id="shelfStatus" role="status"></p><div id="lastBook"></div><div id="bookGrid"></div><div id="hits"></div>
- <details><summary>إضافة كتاب من جهازي</summary><p>TXT · EPUB · PDF · JSON حتى ٢٥ م.ب. تُحفظ الكتب على هذا الجهاز ولا تُرفع إلى الإنترنت. احتفظ بالملف الأصلي. البحث في PDF يحتاج طبقة نصية.</p><input id="importBook" type="file" accept=".txt,.epub,.pdf,.json"></details>
+ <details><summary>دليل المصادر الإسلامية والصوتية</summary><p>روابط للمصادر الأصلية، وليست تسجيلات أو كتباً مستضافة في نور القبلة. الدمج المباشر والتنزيل يتطلبان التحقق من الإذن.</p><div id="sourceDirectory"></div></details><details><summary>إضافة كتاب من جهازي</summary><p>TXT · EPUB · PDF · JSON حتى ٢٥ م.ب. تُحفظ الكتب على هذا الجهاز ولا تُرفع إلى الإنترنت. احتفظ بالملف الأصلي. البحث في PDF يحتاج طبقة نصية.</p><input id="importBook" type="file" accept=".txt,.epub,.pdf,.json"></details>
  <details><summary>سجل القراءة والعلامات والملاحظات</summary><div id="bookLog"></div></details></div><article id="leaf" hidden></article>`;
   el("sound").after(panel);
+  const directory = el("sourceDirectory");
+  for (const [name, url, kind] of [
+    ["صوت الشيعة","https://shiavoice.com/","لطميات وأدعية"],
+    ["شيعة كاست","https://app.shiacast.com/","صوتيات"],
+    ["صوت الأحزان","https://web.soutalahzan.com/","صوتيات"],
+    ["ويكي مصدر","https://ar.wikisource.org/","نصوص عربية"],
+    ["Shia Central","https://www.shiacentral.com/books","دليل كتب"],
+    ["مكتبة أهل البيت","https://ablibrary.net/","كتب"],
+    ["مكتبة رافد","https://lib.rafed.net/","كتب"],
+    ["المكتبة الإسلامية","https://www.al-islam.org/","كتب وترجمات"],
+    ["مكتب السيد السيستاني","https://www.sistani.org/arabic/","فقه"]
+  ]) {
+    const entry = document.createElement("p");
+    entry.append(link(name, url), text("small", " · " + kind));
+    directory.append(entry);
+  }
   const topic = el("subject"),
     q = el("universal"),
     grid = el("bookGrid"),
@@ -73,6 +91,13 @@ export function shelf(section, items, audio, readItem) {
         .map((x) => [x[1], x[3], x[4]]),
     }))
     .filter((b) => b.chapters.length);
+  const additions = editions.map(([id,title,author,scope,rev,genre,chapters]) => ({
+    id,title,author,scope,chapters,category: genres[genre],
+    source: "https://ar.wikisource.org/w/index.php?oldid="+rev,
+    attribution: "مساهمو ويكي مصدر · تنسيق نصي",
+    license: "CC BY-SA 4.0",
+    about: scope+" · نسخة تعاونية غير محقّقة، قد تختلف عن الطبعات المطبوعة.",
+  }));
   let remote = [],
     books = [],
     session = 0,
@@ -92,6 +117,7 @@ export function shelf(section, items, audio, readItem) {
   function reload() {
     books = [
       ...base,
+      ...additions,
       ...local,
       ...types("book")
         .filter((b) => b.license !== "link only")
@@ -214,6 +240,14 @@ export function shelf(section, items, audio, readItem) {
           "https://www.sistani.org/arabic/book/fatwa/",
         ),
       );
+    for (const r of references) {
+      const subject = r.attribution === "مكتب السيد السيستاني" ? genres[2]
+        : r.title.includes("الميزان") ? genres[0] : genres[1];
+      if (topic.selectedIndex && (r.type !== "book" || topic.value !== subject)) continue;
+      if (!search && r.type !== "book") continue;
+      if (!match([r.title,r.artist,r.group,r.attribution].join(" "))) continue;
+      hits.append(link([r.title,r.type === "audio" ? r.artist : "",r.group,r.attribution,"خارجي ↗"].filter(Boolean).join(" · "),r.source));
+    }
     for (const r of remote.filter(
       (x) =>
         ["featured", "latest"].includes(x.type) ||
@@ -313,6 +347,8 @@ export function shelf(section, items, audio, readItem) {
     el("bookCredit").textContent =
       credit ||
       [b.attribution, b.license, b.source].filter(Boolean).join(" · ");
+    if (b.license === "CC BY-SA 4.0")
+      el("bookCredit").replaceChildren(b.attribution+" · ",link("المصدر ↗",b.source)," · ",link(b.license,"https://creativecommons.org/licenses/by-sa/4.0/"));
     el("annotation").value = state.notes[id] || "";
     el("annotation").oninput = (e) => {
       if (e.target.value) state.notes[id] = e.target.value;
@@ -408,4 +444,5 @@ export function shelf(section, items, audio, readItem) {
     status.textContent = "تعذّر فتح التخزين المحلي";
     reload();
   });
+return (id,i=0)=>{const b=books.find(x=>x.id===id);if(b){openTab.click();read(b,i)}}
 }

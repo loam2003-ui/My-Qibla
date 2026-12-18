@@ -34,3 +34,12 @@ assert.throws(() => approve([ok], [ok.id]));
 console.log(
   "PASS owner role, review gate, duplicate ID, missing evidence, unsafe URL and license rejection",
 );
+const {playerURL}=await import("../catalog.js");
+for (const [embed,source] of [["shiavoice","https://shiavoice.com/play-lk6MW"],["youtube","https://www.youtube.com/watch?v=abcdefghijk"],["soundcloud","https://soundcloud.com/example/track"]]){
+  const candidate={...ok,type:"audio",embed,source,license:"permission",download:false};
+  assert(playerURL(validate([candidate])[0]).startsWith("https://"));
+  for(const bad of [{license:"link only"},{download:true},{source:source+"?redirect=bad"}])
+    assert.throws(()=>validate([{...candidate,...bad}]));
+}
+assert.throws(()=>validate([ok,{...ok,id:"ext-other"}]));
+console.log("PASS embedded player restrictions and duplicate source detection");

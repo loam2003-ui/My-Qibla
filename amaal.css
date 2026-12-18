@@ -1,0 +1,117 @@
+#amaal,
+#almanac,
+#occasion {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#a14home,
+#a14shortcut,
+#library #daily14 {
+  background: #104c3e;
+  color: #fff6d6;
+  border: 1px solid #b99854;
+  padding: 12px;
+  border-radius: 15px;
+}
+#a14home,
+#a14shortcut {
+  width: 100%;
+  margin: 10px auto;
+  font-weight: 700;
+}
+#amaal :is(input, select),
+#almanac :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-block: 5px;
+}
+.a14hero,
+.task14,
+.a14line,
+#return14:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.a14hero {
+  background: linear-gradient(125deg, #0b3b31, #22624e);
+  padding: 15px;
+  border-radius: 20px;
+  color: white;
+}
+#library .a14hero h2 {
+  color: #f7d592;
+  margin: 0;
+}
+#ring14 {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  background:
+    radial-gradient(circle, #104c3e 57%, transparent 59%),
+    conic-gradient(#efca7d var(--pct), #ffffff36 0);
+}
+.task14 {
+  padding: 10px 0;
+  border-bottom: 1px solid #b9985466;
+}
+.task14 > button:first-child {
+  flex: 1;
+  text-align: start;
+  min-width: 120px;
+  font-weight: bold;
+}
+.task14 > button:disabled {
+  opacity: 0.85;
+}
+.task14 details[open] {
+  width: 100%;
+}
+#amaal button,
+#almanac button,
+#occasion button {
+  min-height: 44px;
+  white-space: normal;
+}
+#almanac details,
+#amaal details {
+  padding: 8px;
+}
+#yearList button,
+#next14 button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  margin-block: 5px;
+}
+#return14 {
+  position: fixed;
+  inset-inline: 4%;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  background: #103e34;
+  color: white;
+  padding: 9px;
+  z-index: 1300;
+  border-radius: 15px;
+  border: 1px solid #cfab65;
+  box-shadow: 0 6px 18px #0003;
+}
+#return14 span {
+  font-size: 14px;
+}
+#return14 button {
+  min-height: 42px;
+}
+body:has(#return14:not([hidden])) main {
+  padding-bottom: 240px;
+}
+#dhikrTap {
+  min-height: 88px;
+}

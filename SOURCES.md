@@ -83,3 +83,29 @@ Three additional unmodified files attributed to Aaqib Azeez / Atcovi under CC0 1
 - https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_96%2C_Al-Alaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3
 
 Bundled parsers from npm include pdfjs-dist 4.10.38 legacy minified modules (Apache 2.0, vendor/pdf-LICENSE.txt) and fflate 0.8.2 ESM browser module (MIT, vendor/zip-LICENSE.txt). PDF scripting and eval are disabled. EPUB imports use the reading spine and plain text, without active markup. Scanned PDFs have no OCR. Personal files are never published by the catalog.
+
+## V13.1 · source and permission record
+
+The expanded reader in data/editions.js includes three texts from Arabic Wikisource contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The extracted text remains under the same license. Revision links include contributor histories. Removed markup and navigation, adjusted spacing and supplied chapter labels. No claims of scholarly authentication.
+
+- [Al-Sahifa al-Sajjadiyya, revision 591900](https://ar.wikisource.org/w/index.php?oldid=591900). The 54 numbered prayer sections of this source. Excludes introductory material and supplemental prayers. The earlier checked selections retain their original identifiers. Some readings differ between editions.
+- [Dua Kumayl, revision 244127](https://ar.wikisource.org/w/index.php?oldid=244127). Prayer body, excluding the article's introduction and commentary.
+- [Nahj al-Balagha, revision 283602](https://ar.wikisource.org/w/index.php?oldid=283602). Al-Shiqshiqiyya sermon page, including its explanatory paragraphs. One excerpt from the book.
+
+The ten additions to the standalone Quran audio collection are unmodified Murattal files by Aaqib Azeez / Atcovi from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Recitations_of_the_Qur%27an_by_Aaqib_Azeez). Checked each original file page for CC-Zero, uploader and reciter. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Chapters 90, 100–106, 109 and 111. See admin/v131-rights.json for exact files, attribution, source and digest. Other candidates with HTTP 429 were excluded. Decoding and playback do not establish recitation accuracy.
+
+### Provider boundaries
+
+Each item in data/references.js has a public source. ShiaVoice offers تضمين with an iframe for each of 46 specific recordings. The player URL is recorded in evidence and derived from the original link. Each widget was checked for the matching title, original link and audio element. No media extraction, offline copy or claim of redistribution rights. Provider availability, tracking and any third-party advertising remain outside Noor's control. Play requires a user action. Missing country, year or occasion means the source did not establish the field.
+
+[ShiaCast terms](https://www.shiacast.com/terms.html) describe personal listening. Seven working links from Nizar Al-Qatari's القطار السريع are references only. Two 503 pages excluded. Sout Al Ahzan provides six matching artist links. No verified public stream license, supported embedded player or catalog feed was established for those two services. No restricted endpoints were used. [YouTube](https://developers.google.com/youtube/iframe_api_reference) and [SoundCloud](https://developers.soundcloud.com/docs/api/html5-widget) document players. No recordings from them are approved in this release. ShiaVoice artist pages linked several channels but direct YouTube verification was blocked. An unverified SoundCloud handle returned 404. Do not substitute search matches.
+
+External reading links include 12 official Sistani indexes, two Nahj pages and one Al-Mizan volume on Al-Islam.org, eight Al-Kafi volumes on Thaqalayn and one Rafed commentary. These are referrals only. No redistribution grant established for these editions, AB Library or Shia Central. No complete Mafatih text was verified. The [Sistani RSS](https://www.sistani.org/arabic/rss/) supplies general updates. The [Wikisource API](https://ar.wikisource.org/w/api.php) supplies search metadata. Neither feed is auto-published. Owner outreach templates are unsent.
+
+## V14 · 2026-12-18
+
+Current selections SHA-256 93f6dc826b76b39451113f246943fa7c24acffbc54c92d5fe4e77fe313f0d9cc. Supersedes the earlier clipped weekday selection. The stored Persian Wikisource renders were byte-compared with fresh API responses for oldid 142637 and 142639. Arabic words and marks follow that edition, including bracketed variants. The Saturday Persian repetition directions were translated as directions only. See AUDIT.md. No inference that matching one edition resolves variants.
+
+[Minhaj prayer follow-up](https://www.sistani.org/arabic/book/23720/4655/) covers the three stages of Tasbih al-Zahra and reading al-Hamd and Ayat al-Kursi after prayer. [Friday chapter of Mafatih](https://fa.wikisource.org/w/index.php?oldid=142936) identifies Dua Kumayl on Thursday evening. The personal goals and three readings of al-Ikhlas are organizational choices. See CALENDAR.md and data/events.js. No authorization to copy Duas.org passages was inferred.
+
+Additional Arabic Wikisource contributor transcriptions under CC BY-SA 4.0 with introductions removed. [Tawassul 278680](https://ar.wikisource.org/w/index.php?oldid=278680) keeps its alternate tail separate. [Jami'a 607632](https://ar.wikisource.org/w/index.php?oldid=607632) displays the body without expanding the opening template. Both have matching normalized opening and closing anchors at [Duas.org Tawassul](https://www.duas.org/dua-tawassul.html) and [Jami'a](https://www.duas.org/ziyarat-jamia-kabeera.html) respectively, with internal differences. Additional links are for reading at the publisher. No offline redistribution rights claimed.
