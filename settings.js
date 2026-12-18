@@ -340,8 +340,10 @@
       local = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const high = Math.abs(position.lat) >= 48;
     const warning = high
-      ? "تنبيه للعروض العليا: قد تكون أوقات الفجر والعشاء مقدّرة عند غياب العلامات. راجع الجهة الشرعية المحلية. "
+      ? "تنبيه للعروض العليا: قد تُعدّل أوقات الفجر والمغرب والعشاء بنسبة من الليل فتختلف عن العلامات المحلية. راجع الجهة الشرعية المحلية. "
       : "";
+    $("latitudeNotice").textContent=warning;
+    $("latitudeNotice").hidden=!high;
     box.textContent = warning + "المواقيت حسابات فلكية تقريبية وليست فتوى.";
     const adjusted = (timings) =>
       Object.fromEntries(
