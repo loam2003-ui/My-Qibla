@@ -1,3 +1,4 @@
+import { schedule, period, sources } from "./schedule.js";
 import { button, el, get, put, day, normalize } from "./ui.js";
 import { months, events } from "./data/events.js";
 const date = (s) => new Date(s + "T12:00:00"),
@@ -21,14 +22,16 @@ const link = (label, href) => {
 };
 const after = "https://www.sistani.org/arabic/book/23720/4655/";
 const fasting = "https://www.sistani.org/arabic/book/23720/4709/";
-const friday = "https://fa.wikisource.org/w/index.php?oldid=142936";
+
 const outside = {
+  nightly: "ramadan-every-night-dua",
   ahad: "dua-ahad",
   yasin: "ziyarat-aal-e-yasin",
   nudba: "dua-nudbah",
   sabah: "mobile/dua-sabah",
 };
 const labels = {
+  nightly: "أدعية كل ليلة من رمضان · خارجي",
   dua: "دعاء اليوم",
   fatima: "تسبيح الزهراء (ع)",
   fatiha: "سورة الفاتحة",
@@ -59,20 +62,29 @@ const target = (id) => (id === "fatima" ? 100 : id === "ikhlas" ? 3 : 1);
 const counters = ["fatima", "four", "istighfar", "salawat"];
 export function amaal({ section, find, open, tool, audio, book }) {
   const state = get("amaal14", {
-    plans: Object.keys(labels)
-      .slice(0, 9)
-      .map((id) => ({
-        id,
-        type: id,
-        title: labels[id],
-        goal: target(id),
-        week: -1,
-      })),
+    plans: [
+      "dua",
+      "fatima",
+      "fatiha",
+      "ikhlas",
+      "kursi",
+      "salawat",
+      "four",
+      "istighfar",
+      "resume",
+    ].map((id) => ({
+      id,
+      type: id,
+      title: labels[id],
+      goal: target(id),
+      week: -1,
+    })),
     days: {},
     events: [],
     starts: [],
     home: true,
   });
+  if ("amaalClock" in window) state.clock = window.amaalClock;
   const save = () => put("amaal14", state);
   let today = day(),
     selected = today,
@@ -177,16 +189,160 @@ export function amaal({ section, find, open, tool, audio, book }) {
     !p.hidden &&
     (!p.on || p.on === s) &&
     (p.week === -1 || p.week === date(s).getDay());
-  function list(s) {
-    if (!state.days[s]) {
-      state.days[s] = state.plans
-        .filter((p) => matches(p, s))
-        .map((p) => ({ ...p, count: 0 }));
-      save();
-    }
-    return state.days[s];
+  const passages = {
+    "surah-29": "العنكبوت",
+    "surah-30": "الروم",
+    "surah-44": "الدخان",
+    "surah-56": "الواقعة",
+  };
+  const targetId = (k) => (Object.hasOwn(passages, k) ? k.slice(6) + ":1" : k);
+  const titleOf = (k) =>
+    k === "fast-guide"
+      ? "قراءة دليل الصوم وشروطه"
+      : labels[k] || (passages[k] ? "سورة " + passages[k] : find(k)?.[1]);
+  const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+  let stamp, phase, times, prayer;
+  function context() {
+    const now = new Date(),
+      minutes = now.getHours() * 60 + now.getMinutes();
+    const saved = state.clock;
+    times =
+      saved?.zone !== zone()
+        ? null
+        : saved.date === today
+          ? saved.times
+          : saved.next?.date === today
+            ? saved.next.times
+            : null;
+    phase = period(times, minutes);
+    prayer = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+      .filter((k) => Number.isInteger(times?.[k]) && times[k] <= minutes)
+      .pop();
+    return JSON.stringify([
+      today,
+      h(today),
+      h(shift(today, 1)),
+      phase,
+      prayer,
+      state.clock,
+    ]);
   }
-  const visible = (s) => list(s).filter((p) => !p.hidden);
+  function refresh() {
+    stamp = context();
+    const next = shift(today, 1),
+      previous = shift(today, -1);
+    const rules = schedule(date(today).getDay(), h(today), h(next), phase);
+    const night = phase === "evening" || phase === "dawn";
+    const nightDate = phase === "evening" ? next : today;
+    const rows = (state.days[today] ||= []);
+    state.dates ||= {};
+    state.dates[today] = format(h(today));
+    // Retain the original objects for any open counter or reading.
+    const wanted = new Set();
+    function include(plan, refs, slot) {
+      const existing = rows.find((x) => x.id === plan.id);
+      const row = existing || { ...plan, count: 0 };
+      if (!existing) rows.push(row);
+      wanted.add(row);
+      row.refs = refs;
+      row.slot = slot;
+      row.phase = phase;
+      row.elapsed = false;
+      row.expired = false;
+      row.hidden = !!plan.hidden;
+    }
+    const used = new Set();
+    for (const p of state.plans) {
+      if (!matches(p, today) || (p.type !== "personal" && used.has(p.type)))
+        continue;
+      const common = ["fatima", "kursi", "fatiha"].includes(p.type);
+      const refs = rules.get(p.type) || [];
+      if (common) {
+        const name = {
+          Fajr: "الفجر",
+          Dhuhr: "الظهر",
+          Asr: "العصر",
+          Maghrib: "المغرب",
+          Isha: "العشاء",
+        }[prayer];
+        refs.push({
+          reason:
+            "أعمال يومية مشتركة · بعد الصلاة" +
+            (name ? " · آخر وقت دخل: " + name : ""),
+          ref: "daily",
+        });
+      }
+      if (p.type === "dua" && !refs.length && !p.custom && p.week === -1)
+        continue;
+      if (!refs.length || p.custom || p.week !== -1 || p.on)
+        refs.push({ reason: "أعمال شخصية" });
+      include(p, refs, today);
+      used.add(p.type);
+    }
+    for (const [k, refs] of rules) {
+      if (
+        used.has(k) ||
+        state.disabled?.includes(k) ||
+        state.plans.some(
+          (p) => p.type === k && !p.on && (p.hidden || k === "dua"),
+        )
+      )
+        continue;
+      const slot = night ? nightDate : today;
+      if (
+        phase === "dawn" &&
+        state.days[previous]?.some(
+          (x) => x.type === k && x.slot === slot && x.count >= x.goal,
+        )
+      )
+        continue;
+      const title = titleOf(k);
+      if (!title) continue;
+      include(
+        {
+          type: k,
+          title,
+          id: "auto-" + k + "-" + slot,
+          goal: 1,
+          week: -1,
+          on: today,
+          auto: true,
+        },
+        refs,
+        slot,
+      );
+    }
+    for (const x of rows)
+      if (!wanted.has(x) && !x.expired) {
+        x.elapsed =
+          (x.phase === "day" && phase === "evening") ||
+          (x.phase === "dawn" && phase === "day");
+        x.expired = true;
+      }
+    save();
+  }
+  function list(s) {
+    if (s === today && stamp !== context()) refresh();
+    return state.days[s] || [];
+  }
+  const enabled = (p) => !p.hidden && !p.expired;
+  // Keep elapsed periods in the day's denominator, outside the active list.
+  const dailyRows = (s) =>
+    list(s).filter(
+      (p) =>
+        !p.hidden && (!p.expired || p.elapsed || (s !== today && p.count > 0)),
+    );
+  const visible = (s) =>
+    list(s).filter(
+      (p) =>
+        enabled(p) ||
+        (!p.hidden && (p.count > 0 || p.elapsed) && p.expired && s !== today),
+    );
+  window.addEventListener("amaal-times", () => {
+    state.clock = window.amaalClock;
+    if (today !== day()) return roll();
+    render();
+  });
   const stats = (rows) => [
     rows.filter((x) => x.count >= x.goal).length,
     rows.length,
@@ -220,6 +376,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
   };
   type.value = "personal";
   function add(p) {
+    stamp = null;
     const old = state.plans.find((x) => x.id === p.id);
     if (old) Object.assign(old, p, { hidden: false });
     else state.plans.push(p);
@@ -242,6 +399,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
       title: name || labels[k],
       type: k,
       goal: k === "fatima" ? 100 : +goal.value,
+      custom: true,
       week: +week.value,
       time: el("time14").value,
     });
@@ -279,6 +437,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
               : "أتممت القراءة",
           () => {
             if (active?.p !== p) return;
+            if (day() !== active.date) return roll();
             adjust(p, p.count + 1);
             if (p.count === p.goal) go();
             else toolbar();
@@ -382,7 +541,11 @@ export function amaal({ section, find, open, tool, audio, book }) {
       ashura: "ashura-selection",
       resume: localStorage.getItem("mq-quran-last") || "1:1",
     };
-    if (Object.prototype.hasOwnProperty.call(outside, p.type)) {
+    if (p.type === "fast-guide") {
+      tool(0);
+      el("monthGuide").value = h(today).month;
+      el("monthGuide").onchange();
+    } else if (Object.prototype.hasOwnProperty.call(outside, p.type)) {
       const url = "https://www.duas.org/" + outside[p.type] + ".html";
       window.open(url, "_blank", "noopener,noreferrer");
       bar.hidden = false;
@@ -393,7 +556,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
       audio.play(audio.find("الفاتحة").find((t) => t.id === "1"));
     else if (p.type === "kumayl") book("kumayl");
     else {
-      const x = find(route[p.type] || p.type);
+      const x = find(route[p.type] || targetId(p.type));
       if (!x) return;
       el("searchTab").click();
       open(x);
@@ -404,7 +567,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
   function suggest(box, k, title, on) {
     if (!labels[k] && !find(k)) return;
     const id = "special-" + k + "-" + on;
-    const exists = list(on).some(
+    const exists = visible(on).some(
       (x) => !x.hidden && (x.type === k || x.id === id),
     );
     box.append(
@@ -415,10 +578,10 @@ export function amaal({ section, find, open, tool, audio, book }) {
   }
   function render() {
     const rows = visible(selected),
-      [done, total] = stats(rows),
+      [done, total] = stats(dailyRows(selected)),
       pct = total ? Math.round((100 * done) / total) : 0;
     home.hidden = !state.home;
-    const now = visible(today),
+    const now = dailyRows(today),
       sum = stats(now).join("/");
     home.textContent = shortcut.textContent = "الأعمال اليومية · " + sum;
     el("a14day").value = selected;
@@ -429,15 +592,13 @@ export function amaal({ section, find, open, tool, audio, book }) {
       day: "numeric",
       year: "numeric",
     });
-    el("a14h").textContent = format(h(selected));
+    el("a14h").textContent = state.dates?.[selected] || format(h(selected));
     el("ring14").textContent = pct + "%";
     el("ring14").style.setProperty("--pct", pct + "%");
     const history = Object.entries(state.days).filter(([s]) => s <= selected);
     const range = (since) =>
       stats(
-        history
-          .filter(([s]) => s >= since)
-          .flatMap(([, a]) => a.filter((x) => !x.hidden)),
+        history.filter(([s]) => s >= since).flatMap(([s]) => dailyRows(s)),
       ).join("/");
     el("a14history").textContent =
       "مكتمل " +
@@ -451,6 +612,16 @@ export function amaal({ section, find, open, tool, audio, book }) {
     const box = el("a14suggest");
     box.replaceChildren();
     if (selected === today) {
+      const elapsed = dailyRows(today).filter((p) => p.elapsed);
+      if (elapsed.length) {
+        const past = node("details", "");
+        past.append(
+          node("summary", "أعمال انتهى وقتها · " + stats(elapsed).join("/")),
+        );
+        for (const p of elapsed)
+          past.append(node("p", (p.count === p.goal ? "✓ " : "") + p.title));
+        box.append(past);
+      }
       const weekday = date(today).getDay(),
         m = h(today).month;
       box.append(
@@ -460,34 +631,41 @@ export function amaal({ section, find, open, tool, audio, book }) {
           el("monthGuide").onchange();
         }),
       );
-      const num = h(today).day;
-      if (num === 1) suggest(box, "moon", labels.moon, today);
-      if (m === 9 && num === 1) suggest(box, "ramadan", labels.ramadan, today);
-      if (m === 9 && num >= 29)
-        suggest(box, "farewell", labels.farewell, today);
-      if (m === 12 && num === 9) suggest(box, "arafa", labels.arafa, today);
-      if ((m === 12 && num === 10) || weekday === 5)
-        suggest(box, "adha", labels.adha, today);
-      if ([1, 2].includes(m))
-        suggest(box, "ashura", "قراءة شخصية · مقطع عاشوراء", today);
-      if (m === 9)
-        box.append(
-          node("p", "ليالي القدر المحتملة: مساء ما قبل ١٩ و٢١ و٢٣ رمضان."),
-        );
-      const visit = [31, 52, 67, 75, 83, 91, 22][weekday];
-      suggest(box, "visit-" + visit, find("visit-" + visit)[1], today);
-      if (weekday === 4 || weekday === 5) {
-        if (weekday === 4)
-          suggest(box, "kumayl", "دعاء كميل · مساء الخميس بعد الغروب", today);
-        if (weekday === 5)
-          box.append(node("small", "ليلة الجمعة تبدأ مساء الخميس."));
-        box.append(link("مصدر ليلة الجمعة", friday));
-      }
+      const night = phase === "evening" || phase === "dawn";
+      const stampTime = (k) =>
+        String(Math.floor(times[k] / 60)).padStart(2, "0") +
+        ":" +
+        String(times[k] % 60).padStart(2, "0");
+      box.append(
+        node(
+          "p",
+          phase === "unknown"
+            ? "جدول النهار فقط · حدّث مواقيت موقعك لتحديد الليل والفجر."
+            : (night
+                ? "الليلة · " +
+                  format(h(phase === "evening" ? shift(today, 1) : today))
+                : "النهار") +
+                " · الفجر " +
+                stampTime("Fajr") +
+                " · المغرب " +
+                stampTime("Maghrib"),
+        ),
+      );
+      box.append(
+        node(
+          "small",
+          "النسبة لأعمال اليوم المفعّلة، بما فيها الفترات المنتهية. هدف القراءة متابعة شخصية، ولا يدل على عدد مأثور.",
+        ),
+      );
       if (m === 7 || m === 8 || weekday === 4 || weekday === 5)
         box.append(link("شروط الصوم المستحب واستثناء العيدين", fasting));
       for (const r of [
-        ...dated(today),
-        ...dated(shift(today, 1)).filter((x) => x.category === "ليلة"),
+        ...dated(today).filter(
+          (x) => x.category !== "ليلة" || phase === "dawn",
+        ),
+        ...dated(shift(today, 1)).filter(
+          (x) => phase === "evening" && x.category === "ليلة",
+        ),
       ])
         box.append(eventButton(r));
     }
@@ -531,6 +709,8 @@ export function amaal({ section, find, open, tool, audio, book }) {
         edit.append(
           button("إخفاء", () => {
             p.hidden = true;
+            if (p.auto) (state.disabled ||= []).push(p.type);
+            stamp = null;
             const plan = state.plans.find((x) => x.id === p.id);
             if (plan) plan.hidden = true;
             save();
@@ -540,11 +720,25 @@ export function amaal({ section, find, open, tool, audio, book }) {
       }
       card.append(run, node("small", p.count + " / " + p.goal));
       if (p.count) card.append(button("تراجع", () => adjust(p, p.count - 1)));
+      for (const { reason, ref } of p.refs || []) {
+        const why = node("small", reason);
+        if (Object.hasOwn(sources, ref))
+          why.append(" · ", link("المصدر", sources[ref]));
+        card.append(why);
+      }
       card.append(edit);
       area.append(card);
     });
     const hidden = el("hidden14");
     hidden.replaceChildren();
+    for (const k of state.disabled || [])
+      hidden.append(
+        button("إظهار " + titleOf(k), () => {
+          state.disabled = state.disabled.filter((x) => x !== k);
+          stamp = null;
+          render();
+        }),
+      );
     for (const p of state.plans.filter((x) => x.hidden && !x.on))
       hidden.append(
         button("إظهار " + p.title, () => add({ ...p, hidden: false })),
@@ -777,6 +971,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
       if (linked) go();
     }
     if (document.hidden) return;
+    if (stamp !== context()) render();
     const now = new Date().toTimeString().slice(0, 5),
       messages = [];
     for (const x of visible(today))
@@ -800,6 +995,16 @@ export function amaal({ section, find, open, tool, audio, book }) {
     }
   }
   document.addEventListener("visibilitychange", roll);
-  setInterval(roll, 15000);
+  // Align changes with local minute boundaries even after background throttling.
+  function tick() {
+    setTimeout(
+      () => {
+        roll();
+        tick();
+      },
+      60000 - (Date.now() % 60000),
+    );
+  }
+  tick();
   updateCalendar();
 }

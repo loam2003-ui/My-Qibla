@@ -24,6 +24,8 @@ with sync_playwright() as p:
     t.keyboard.press('Tab')
     t.wait_for_function("document.querySelector('#times').textContent.includes('19:50')")
     assert '05:01' not in t.inner_text('#times') and 'الفجر' in t.inner_text('#nextTitle')
+    t.wait_for_function("JSON.parse(localStorage['mq-amaal14']).clock.next?.times.Maghrib===1190")
+    assert t.evaluate("JSON.parse(localStorage['mq-amaal14']).clock.times.Fajr")==301
     t.clock.fast_forward(75000)
     assert 'الفجر' in t.inner_text('.noor-banner')
     t.set_input_files('#noorAudio',dict(name='a.mp3',mimeType='audio/mpeg',buffer=b'fixture'))
