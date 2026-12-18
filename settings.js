@@ -336,13 +336,35 @@
       ? "تنبيه للعروض العليا: قد تكون أوقات الفجر والعشاء مقدّرة عند غياب العلامات. راجع الجهة الشرعية المحلية. "
       : "";
     box.textContent = warning + "المواقيت حسابات فلكية تقريبية وليست فتوى.";
+    const adjusted = (timings) =>
+      Object.fromEntries(
+        ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].map((key) => {
+          const raw = clockValue(timings[key]);
+          return [
+            key,
+            raw === null
+              ? null
+              : raw + (key === "Maghrib" ? maghribAdjustment : noorOffset(key)),
+          ];
+        }),
+      );
+    function publish(clock) {
+      window.amaalClock = clock;
+      window.dispatchEvent(new Event("amaal-times"));
+    }
     if (zone && zone !== local) {
+      if (!dayShift) publish(null);
       box.textContent +=
         " تختلف منطقة الموقع عن الجهاز. تحقّق من الساعة المحلية.";
       scheduled = [];
       return;
     }
     if (!dayShift) {
+      publish({
+        date: day.toLocaleDateString("sv-SE"),
+        zone: local,
+        times: adjusted(data.timings),
+      });
       loaded = day.toDateString();
       scheduled = displayedPrayers
         .filter(
@@ -381,6 +403,18 @@
         sunset >= 1440
       )
         return;
+      if (
+        !dayShift &&
+        window.amaalClock &&
+        (!json.data.meta?.timezone || json.data.meta.timezone === local)
+      )
+        publish({
+          ...window.amaalClock,
+          next: {
+            date: next.toLocaleDateString("sv-SE"),
+            times: adjusted(json.data.timings),
+          },
+        });
       const start = new Date(day);
       start.setHours(0, sunset, 0, 0);
       next.setHours(0, dawn, 0, 0);

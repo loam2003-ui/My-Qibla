@@ -213,6 +213,11 @@ function validate(data) {
           /^\d{4}-\d{2}-\d{2}$/.test(x) &&
           Number.isFinite(Date.parse(x));
         const entry = (x) =>
+          (!x?.refs ||
+            (Array.isArray(x.refs) &&
+              x.refs.every(
+                (r) => object(r) && typeof r.reason === "string",
+              ))) &&
           object(x) &&
           typeof x.title === "string" &&
           x.title.length < 250 &&
@@ -225,6 +230,12 @@ function validate(data) {
         check(
           object(v) &&
             typeof v.home === "boolean" &&
+            (!v.disabled ||
+              (Array.isArray(v.disabled) &&
+                v.disabled.every(
+                  (k) => typeof k === "string" && /^[a-z0-9-]+$/.test(k),
+                ))) &&
+            (!v.dates || object(v.dates)) &&
             Array.isArray(v.plans) &&
             v.plans.every(entry) &&
             object(v.days) &&
