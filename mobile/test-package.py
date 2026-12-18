@@ -14,7 +14,7 @@ with TemporaryDirectory() as tmp:
         assert apk.testzip() is None and aab.testzip() is None
         assert b'NoorDevice' in apk.read('classes.dex')
         assert b"PrayerWidget" in apk.read("classes.dex")
-        assert b"1402" in apk.read("assets/public/index.html") and "assets/public/schedule.js" in apk.namelist()
+        assert b"1410" in apk.read("assets/public/index.html") and "assets/public/schedule.js" in apk.namelist()
         for file in Path('www').rglob('*'):
             if not file.is_file(): continue
             name=file.relative_to('www')
@@ -25,9 +25,9 @@ with TemporaryDirectory() as tmp:
             target.parent.mkdir(exist_ok=True,parents=True)
             target.write_bytes(data)
         assert (root/'data/quran.txt').read_bytes()==Path('../data/quran.txt').read_bytes()
-        assert len(json.loads((root/'data/selections.json').read_text()))==39
+        assert len(json.loads((root/'data/selections.json').read_text()))==47
         assert len(list((root/'data').glob('*.mp3')))==20
-        print('PASS APK and AAB contents, native bridge, Quran, 39 readings and 20 recordings')
+        print('PASS APK and AAB contents, native bridge, Quran, 47 readings and 20 recordings')
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kw): super().__init__(*args,directory=tmp,**kw)
         def log_message(self,*args): pass
