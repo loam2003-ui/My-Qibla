@@ -27,7 +27,8 @@ export function icon(kind) {
   return node;
 }
 for (const [id, name] of Object.entries({
-  navCounter: "check",
+  navCounter: "ring",
+  navDaily: "check",
   navCalendar: "calendar",
   navWorship: "book",
   navQibla: "compass",

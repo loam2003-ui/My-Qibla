@@ -41,7 +41,7 @@ const labels = {
   four: "التسبيحات الأربع",
   istighfar: "الاستغفار",
   resume: "متابعة القرآن",
-  ashura: "زيارة عاشوراء · مقطع",
+  ashura: "زيارة عاشوراء · المتن",
   qada: "سجل القضاء",
   listen: "الاستماع إلى الفاتحة",
   kumayl: "دعاء كميل",
@@ -120,7 +120,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
   panel.id = "amaal";
   panel.hidden = true;
   panel.dir = "rtl";
-  el("extras").after(panel);
+  el("dailyView").append(panel);
   panel.innerHTML = `<div class="a14hero"><div><h2>الأعمال اليومية</h2><div id="a14date"></div><small id="a14h"></small></div><strong id="ring14"></strong></div>
  <p>تنظيم شخصي فقط. النسبة لا تقيس الإيمان أو الثواب. الأهداف اختيارية وليست أحكاماً شرعية.</p>
  <div class="a14line"><label>السجل <input type="date" id="a14day"></label><button id="a14now">اليوم</button></div>
@@ -148,6 +148,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
           document.querySelector('[data-dhikr="fatima"]').click();
         } else {
           el("searchTab").click();
+          showView("worshipView");
           open(find(k === "kursi" ? "2:255" : "1:1"));
         }
       }),
@@ -161,6 +162,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
   document.body.append(bar);
   const launch = section("daily14", "الأعمال اليومية", () => {
     stop();
+    showView("dailyView");
     panel.hidden = false;
     render();
   });
@@ -169,7 +171,9 @@ export function amaal({ section, find, open, tool, audio, book }) {
   el("dashboard").prepend(shortcut);
   const home = button("", () => go());
   home.id = "a14home";
-  el("prayerView").append(home);
+  document.querySelector("#prayerView .hero").after(home);
+  el("navDaily").addEventListener("click",()=>launch.click());
+  el("directQada").onclick=()=>{showView("worshipView");tool(4);};
   const check = node("input", "");
   check.type = "checkbox";
   check.checked = state.home;
@@ -182,7 +186,6 @@ export function amaal({ section, find, open, tool, audio, book }) {
   label.prepend(check);
   el("personalSettings").append(label);
   const go = () => {
-    showView("worshipView");
     launch.click();
   };
   const matches = (p, s) =>
@@ -232,6 +235,11 @@ export function amaal({ section, find, open, tool, audio, book }) {
     const next = shift(today, 1),
       previous = shift(today, -1);
     const rules = schedule(date(today).getDay(), h(today), h(next), phase);
+    const prayerNames=["الصبح","الظهر","العصر","المغرب","العشاء"];
+    const reached=["Fajr","Dhuhr","Asr","Maghrib","Isha"].indexOf(prayer);
+    if (phase!=="unknown") for(let i=0;i<=reached;i++) {
+      rules.set("post-"+i,[{reason:"بعد أداء صلاة "+prayerNames[i]+" · مقطع من التعقيب الخاص",ref:"post"}]);
+    }
     const night = phase === "evening" || phase === "dawn";
     const nightDate = phase === "evening" ? next : today;
     const rows = (state.days[today] ||= []);
@@ -288,7 +296,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
         )
       )
         continue;
-      const slot = night ? nightDate : today;
+      const slot = night && !k.startsWith("post-") ? nightDate : today;
       if (
         phase === "dawn" &&
         state.days[previous]?.some(
@@ -533,12 +541,13 @@ export function amaal({ section, find, open, tool, audio, book }) {
       el("dhikrTap").scrollIntoView({ block: "center" });
       return;
     }
+    if (!Object.hasOwn(outside,p.type)) showView("worshipView");
     const route = {
       dua: "weekday-" + date(today).getDay(),
       fatiha: "1:1",
       ikhlas: "112:1",
       kursi: "2:255",
-      ashura: "ashura-selection",
+      ashura: "ashura-body",
       resume: localStorage.getItem("mq-quran-last") || "1:1",
     };
     if (p.type === "fast-guide") {
@@ -583,7 +592,21 @@ export function amaal({ section, find, open, tool, audio, book }) {
     home.hidden = !state.home;
     const now = dailyRows(today),
       sum = stats(now).join("/");
-    home.textContent = shortcut.textContent = "الأعمال اليومية · " + sum;
+    shortcut.textContent = "الأعمال اليومية · " + sum;
+    const [finished,all]=stats(now);
+    const percent=all?Math.round(100*finished/all):0;
+    const ring=node("strong",percent+"%");
+    ring.style.setProperty("--pct", percent+"%");
+    const copy=node("span","");
+    const evening=phase==="evening";
+    const lunar=evening?shift(today,1):today;
+    const occasions=[...dated(today).filter(e=>e.category!=="ليلة" && !evening),
+      ...dated(lunar).filter(e=>e.category==="ليلة" && (evening||phase==="dawn"))];
+    copy.append(node("b","الأعمال اليومية · "+all),
+      node("small",date(today).toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"})+" · "+(evening?"ليلة ":"")+format(h(lunar))));
+    if(occasions.length)copy.append(node("small",occasions.map(e=>e.title).join(" · ")));
+    copy.append(node("span","مكتمل "+finished+" · متبقٍ "+(all-finished)+"   ‹"));
+    home.replaceChildren(ring,copy);
     el("a14day").value = selected;
     el("a14day").max = today;
     el("a14date").textContent = date(selected).toLocaleDateString("ar", {
@@ -626,6 +649,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
         m = h(today).month;
       box.append(
         button("دليل " + months[m - 1], () => {
+          showView("worshipView");
           tool(0);
           el("monthGuide").value = m;
           el("monthGuide").onchange();
@@ -811,7 +835,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
       );
       suggest(box, specific, labels[specific], today);
     }
-    for (const k of [...r.readings, "resume", "fatima", "listen"]) {
+    for (const k of [...r.readings.map(id=>id==="ashura-body"?"ashura":id), "resume", "fatima", "listen"]) {
       const title = labels[k] || find(k)?.[1];
       if (!title) continue;
       box.append(
@@ -824,7 +848,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
           else if (k === "fatima") go();
           else {
             el("searchTab").click();
-            open(find(k));
+            open(find(k==="ashura"?"ashura-body":k));
           }
         }),
       );

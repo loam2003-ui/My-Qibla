@@ -1,6 +1,10 @@
 // One personal check-in per reading, never a prescribed repetition count.
 export const sources = {
   fasting: "https://www.sistani.org/arabic/book/23720/4709/",
+  baha: "https://ar.wikisource.org/w/index.php?oldid=493622",
+  hamza: "https://ar.wikisource.org/w/index.php?oldid=496856",
+  ashura: "https://ar.wikisource.org/w/index.php?oldid=254488",
+  post: "https://fa.wikisource.org/w/index.php?oldid=102189",
   daily: "https://www.sistani.org/arabic/book/23720/4655/",
   weekday: "https://fa.wikisource.org/w/index.php?oldid=142637",
   visit: "https://fa.wikisource.org/w/index.php?oldid=142639",
@@ -49,9 +53,16 @@ export function schedule(weekday, hijri, tomorrow, phase) {
   if (!night) {
     const reason = "أعمال يوم " + names[w];
     add("dua", reason, "weekday");
+    if (month===1 && day===10) add("ashura","قراءة زيارة عاشوراء · ١٠ محرم","ashura");
     // Opens the eligibility guide, never records a completed fast.
     const guide = (label) =>
       add("fast-guide", label + " · شروط الصوم المستحب ١٠٦٤", "fasting");
+    if (month!==9 && !(month===10 && day===1 || month===12 && day===10)) {
+      if(w===4 || w===5) guide(reason);
+      if(w===3 && day>=11 && day<=17) guide("أول أربعاء في العشر الأواسط");
+      if(w===4 && day<=7) guide("أول خميس من الشهر");
+    }
+    if(month===12 && day===18) guide("يوم الغدير");
     if (month === 7) guide("أعمال شهر رجب");
     if (month === 8) guide("أعمال شهر شعبان");
     if (month === 1 && [1, 3, 7].includes(day)) guide("أعمال " + day + " محرم");
@@ -67,6 +78,10 @@ export function schedule(weekday, hijri, tomorrow, phase) {
       add("adha", "أعمال يوم الأضحى · الصحيفة ٤٨", "sahifa");
   } else {
     if (w === 5) add("kumayl", "أعمال ليلة الجمعة", "friday");
+    if (month===9 && phase==="dawn") {
+      add("ram-baha","أعمال شهر رمضان · للسحر قبل الفجر","baha");
+      add("ram-hamza","أعمال شهر رمضان · للسحر قبل الفجر","hamza");
+    }
     if (month === 9) add("nightly", "أعمال شهر رمضان · كل ليلة", "nightly");
     if (month === 9 && day === 1) {
       add("ramadan", "دخول شهر رمضان · الصحيفة ٤٤", "sahifa");

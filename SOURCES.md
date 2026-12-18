@@ -109,3 +109,15 @@ Current selections SHA-256 93f6dc826b76b39451113f246943fa7c24acffbc54c92d5fe4e77
 [Minhaj prayer follow-up](https://www.sistani.org/arabic/book/23720/4655/) covers the three stages of Tasbih al-Zahra and reading al-Hamd and Ayat al-Kursi after prayer. [Friday chapter of Mafatih](https://fa.wikisource.org/w/index.php?oldid=142936) identifies Dua Kumayl on Thursday evening. The personal goals and three readings of al-Ikhlas are organizational choices. See CALENDAR.md and data/events.js. No authorization to copy Duas.org passages was inferred.
 
 Additional Arabic Wikisource contributor transcriptions under CC BY-SA 4.0 with introductions removed. [Tawassul 278680](https://ar.wikisource.org/w/index.php?oldid=278680) keeps its alternate tail separate. [Jami'a 607632](https://ar.wikisource.org/w/index.php?oldid=607632) displays the body without expanding the opening template. Both have matching normalized opening and closing anchors at [Duas.org Tawassul](https://www.duas.org/dua-tawassul.html) and [Jami'a](https://www.duas.org/ziyarat-jamia-kabeera.html) respectively, with internal differences. Additional links are for reading at the publisher. No offline redistribution rights claimed.
+
+## Build 1410
+
+Five Arabic excerpts from [Abbas al-Qummi, Mafatih, chapter 2, Persian Wikisource contributors, rev. 102189](https://fa.wikisource.org/w/index.php?oldid=102189), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Contiguous excerpts, editorial titles, same license. Original letter forms and diacritics retained. No separate edition merged. Updated selections SHA-256 df6b7cfb971369a9636e711c250342773f5525e633c3897f8c6dbc70d1808992
+
+- [دعاء البهاء](https://ar.wikisource.org/w/index.php?oldid=493622), Arabic Wikisource contributors, CC BY-SA 4.0. Selected Arabic Wikisource body. Header and source notes excluded.
+
+- [دعاء أبي حمزة الثمالي](https://ar.wikisource.org/w/index.php?oldid=496856), Arabic Wikisource contributors, CC BY-SA 4.0. Selected Arabic Wikisource body. Header and source notes excluded.
+
+- [زيارة عاشوراء · المتن دون صورة البسملة](https://ar.wikisource.org/w/index.php?oldid=254488), Arabic Wikisource contributors, CC BY-SA 4.0. Selected Arabic Wikisource body. Basmala image excluded. Both hundredfold cues retained. HTML layout tags replaced by line breaks.
+
+Final selections SHA-256 1d7eeffe7544742b01ae9b940582aff1b19ebc9af6e3699c9e84e4ed6030f552

@@ -1257,56 +1257,56 @@
     "id": "post-0",
     "title": "تعقيب الصبح",
     "source": "https://fa.wikisource.org/w/index.php?oldid=102189",
-    "reference": "No verified standalone edition",
+    "reference": "Mafatih al-Jinan, chapter 2 · تعقيب الصبح · rendered line 44",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "9defa70794ded19125296696b0690f64dec01620441ef5004eb860e78f0a68d9",
+    "status": "excerpt",
+    "details": "Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded."
   },
   {
     "id": "post-1",
     "title": "تعقيب الظهر",
     "source": "https://fa.wikisource.org/w/index.php?oldid=102189",
-    "reference": "No verified standalone edition",
+    "reference": "Mafatih al-Jinan, chapter 2 · تعقيب الظهر · rendered line 16",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "8b15fd2e683db63a08ca9fdf863dca8afe333455fc30d7d07dc3e2bfa55a37c5",
+    "status": "excerpt",
+    "details": "Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded."
   },
   {
     "id": "post-2",
     "title": "تعقيب العصر",
     "source": "https://fa.wikisource.org/w/index.php?oldid=102189",
-    "reference": "No verified standalone edition",
+    "reference": "Mafatih al-Jinan, chapter 2 · تعقيب العصر · rendered line 23",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "b13ebd8525ad231a5d1b3e1226103337de9d2c17ec8d09fd5fc11bfccffce003",
+    "status": "excerpt",
+    "details": "Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded."
   },
   {
     "id": "post-3",
     "title": "تعقيب المغرب",
     "source": "https://fa.wikisource.org/w/index.php?oldid=102189",
-    "reference": "No verified standalone edition",
+    "reference": "Mafatih al-Jinan, chapter 2 · تعقيب المغرب · rendered line 30",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "6a4739fadd03530f9c8525a07ae2facb3a08419044fa755461494c41decf7e16",
+    "status": "excerpt",
+    "details": "Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded. After Tasbih al-Zahra."
   },
   {
     "id": "post-4",
     "title": "تعقيب العشاء",
     "source": "https://fa.wikisource.org/w/index.php?oldid=102189",
-    "reference": "No verified standalone edition",
+    "reference": "Mafatih al-Jinan, chapter 2 · تعقيب العشاء · rendered line 37",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "45c86d8a1c58b9eb823a06d34814345dfcaacfaff8104e561591b15cca91e94b",
+    "status": "excerpt",
+    "details": "Exact contiguous Arabic selection. Surrounding instructions and other prayers excluded."
   },
   {
     "id": "tawassul-alt",
@@ -1318,5 +1318,38 @@
     "sha256": "e6cf289f1864c3a2d5a5ee134898d7c356e32a21526882b934a8bbbff5c0fe52",
     "status": "excerpt",
     "details": "Separate alternative ending"
+  },
+  {
+    "id": "ram-baha",
+    "title": "دعاء البهاء",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=493622",
+    "reference": "كلمات الدعاء",
+    "reviewed": "2026-12-18",
+    "license": "CC BY-SA 4.0",
+    "sha256": "ef24cfcb2dd95201497c8167cb4f70d0a479c124c6ecafe6c24f0b5432967e0d",
+    "status": "complete",
+    "details": "Selected Arabic Wikisource body. Header and source notes excluded."
+  },
+  {
+    "id": "ram-hamza",
+    "title": "دعاء أبي حمزة الثمالي",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=496856",
+    "reference": "عن المصباح",
+    "reviewed": "2026-12-18",
+    "license": "CC BY-SA 4.0",
+    "sha256": "6a00f43f27057f0be5e48b9c635e76101b863980c754d29cf07f85d27d4cd645",
+    "status": "complete",
+    "details": "Selected Arabic Wikisource body. Header and source notes excluded."
+  },
+  {
+    "id": "ashura-body",
+    "title": "زيارة عاشوراء · المتن دون صورة البسملة",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=254488",
+    "reference": "زيارة عاشوراء",
+    "reviewed": "2026-12-18",
+    "license": "CC BY-SA 4.0",
+    "sha256": "cfb67001f59584c1f6f7b393bbb2657c4ec20f41ca0c5e43466f24ca242bbcbd",
+    "status": "complete",
+    "details": "Selected Arabic Wikisource body. Basmala image excluded. Both hundredfold cues retained. HTML layout tags replaced by line breaks."
   }
 ]

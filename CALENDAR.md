@@ -85,3 +85,22 @@ Nine previous entries. Now 71 dated records, including alternative reports, acro
 - 12-18 عيد الغدير 
 - 12-24 يوم المباهلة 
 - 12-27 ولادة الإمام الهادي 7-2 / 7-5 / 12-15
+
+## Build 1410 · 88 reports, 78 dates
+
+Single-source additions checked against Duas.org events-data.json. Alternatives are reports within this inventory. No consensus implied. Weekly rotations and the post-prayer selections are independent of anniversaries.
+
+Month | Reports | Added records | Selected practice coverage beyond weekly rules
+---|---|---|---
+محرم | 6 | 1-7 منع الماء عن مخيم الإمام الحسين | Fast guide 1,3,7 and Ashura reader
+صفر | 12 | 2-2 شهادة زيد بن علي, 2-8 وفاة سلمان الفارسي, 2-9 شهادة زيد بن علي, 2-12 وفاة سلمان الفارسي | Arbaeen calendar link only
+ربيع الأول | 6 | 3-4 خروج النبي من غار ثور | Birth date guidance
+ربيع الثاني | 6 | 4-2 ولادة عبد العظيم الحسني | Pending
+جمادى الأولى | 4 | 5-6 غزوة مؤتة | Pending
+جمادى الآخرة | 4 | 6-10 غزوة مؤتة | Pending
+رجب | 11 | 7-12 اتخاذ الإمام علي الكوفة عاصمة | Fasting guide, Raghaib pending
+شعبان | 7 | 8-15 بدء الغيبة الكبرى | Fasting guide, mid-month rites pending
+رمضان | 9 | 9-19 ضربة الإمام علي في الكوفة | Night collection, pre-dawn prayers and Qadr selections
+شوال | 6 | 10-8 هدم قبور البقيع, 10-15 غزوة أحد | Fitr calendar, no voluntary fast
+ذو القعدة | 5 | — | Dahw guide
+ذو الحجة | 12 | 12-1 زواج الإمام علي والسيدة فاطمة الزهراء, 12-22 شهادة ميثم التمار, 12-28 وقعة الحرّة | Arafah and Adha Sahifa, Ghadir and Mubahala guide
