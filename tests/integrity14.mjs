@@ -27,3 +27,15 @@ for(const x of events){
  for(const key of x.alternatives)assert(events.some(y=>y.key===key&&y.title===x.title&&y.alternatives.includes(x.key)))
 }
 console.log('PASS Tanzil, per-text SHA256, weekday openings, 12 months and reciprocal variants')
+const names=new Set(audit.map(r=>r.id))
+for(const r of audit){
+ assert(r.title && r.reviewed && r.reference && r.method && r.license,r.id)
+ if(r.status!=="pending verification")assert(r.source?.startsWith("https://")&&r.sha256,r.id)
+}
+for(const [id] of json("data/selections.json"))assert(names.has(id),id)
+for(const r of events)assert(r.reference&&r.verified&&r.source.startsWith("https://")&&r.description,r.id)
+assert.equal(events.length,88)
+assert.equal(new Set(events.map(r=>r.id)).size,88)
+assert.equal(bodies.get("ashura-body").split("مائة مرّة").length,3)
+for(let i=0;i<5;i++)assert(bodies.has("post-"+i))
+console.log("PASS metadata, event IDs, Ashura cues, post-prayer links")

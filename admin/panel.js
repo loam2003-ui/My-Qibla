@@ -86,3 +86,36 @@ setInterval(run(async()=>{
  $("status").textContent=provider+" · "+await api("probe",{source:data.providers[provider]})+"";
 }),1800000);
 run(()=>refresh())();
+
+$("integrity").ontoggle=async()=>{
+ if(!$("integrity").open)return;
+ const box=$("auditSummary");
+ try{
+  const {records,coverage,missing,checked,broken,checkedScope}=await api("integrity");
+  const line=(parent,text)=>{
+   const node=document.createElement("p");
+   node.textContent=text;
+   parent.append(node);
+  };
+  box.replaceChildren();
+  const states={"complete":"متن النسخة","excerpt":"مقطع","pending verification":"قيد المراجعة"};
+  for(const [state,title] of Object.entries(states))
+   line(box,title+" · "+records.filter(x=>x.status===state).length);
+  line(box,"تطابق نصي · "+records.filter(x=>x.method.startsWith("Exact")).length);
+  line(box,"نواقص · "+missing.join("، "));
+  line(box,checked+" · "+checkedScope+" · روابط متعذرة "+broken.length);
+  for(const r of broken)line(box,r.url+" · HTTP "+r.http);
+  for(const c of coverage)line(box,c.name+" · مناسبات "+c.events+" · أنواع قواعد تشمل الأسبوع "+c.rules.length);
+  const drawAudit=()=>{
+   const area=$("auditRows");
+   area.replaceChildren();
+   for(const r of records){
+    const text=[r.title,states[r.status],r.id,r.reviewed,r.method,r.details,r.license,r.source||"مصدر غير محدد",r.sha256].join(" · ");
+    if(text.toLowerCase().includes($("auditQuery").value.toLowerCase()))line(area,text);
+   }
+  };
+  $("auditRows").style.overflowWrap="anywhere";
+  $("auditQuery").oninput=drawAudit;
+  drawAudit();
+ }catch{box.textContent="تعذر تحميل سجل المراجعة";}
+};

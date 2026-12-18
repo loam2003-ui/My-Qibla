@@ -16,6 +16,8 @@ def command(data):
     state=json.loads(queue.read_text())
     rows=state["rows"]
     action=data["action"]
+    if action=="integrity":
+        return json.loads(subprocess.check_output(["node","admin/integrity.mjs"],timeout=15))
     if action=="list":
         return dict(rows=rows,providers=PROVIDERS,feeds=list(ADAPTERS))
     if action=="probe":
