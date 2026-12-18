@@ -13,7 +13,7 @@ with sync_playwright() as p:
     t.locator('summary',has_text='النسخ الاحتياطي').click()
     t.evaluate("navigator.serviceWorker.ready.then(()=>true)")
     t.context.set_offline(True)
-    seed={'mq-shelf':json.dumps(dict(recent=['sahifa:0'],marks=['sahifa:0'],notes={'sahifa:0':'تجربة'},size=24,theme='auto')),
+    seed={'mq-amaal14':json.dumps(dict(home=True,plans=[],days={'2026-12-15':[dict(id='fatima',title='تسبيح',type='fatima',goal=100,week=-1,count=63)]},events=[dict(title='خاص',date='2026-12-18')],starts=[]),ensure_ascii=False,separators=(',',':')), 'mq-shelf':json.dumps(dict(recent=['sahifa:0'],marks=['sahifa:0'],notes={'sahifa:0':'تجربة'},size=24,theme='auto')),
           'mq-listen':json.dumps(dict(history=['1'],follow=[],lists=[{'name':'test','ids':['1']}],positions={'1':7},speed=1)), 'myqibla-personal-v12':json.dumps(dict(alerts={'Fajr':'silent'},order=['info','times','hero'],dailyTime='06:00',occasion=True,message='خاص')), 'myqibla-maghrib-adjustment':'60','mq-reader':json.dumps(dict(history=['2:255'],marks=['2:255'],days={'2026-01-01':['2:255']},goal=4,size=32,dark=True)),
           'mq-quran-last':'2:255','mq-lib-last':'four','mq-lib-fav':'["four"]',
           'mq-debts':json.dumps({'الآيات':17}), 'myqibla-vibration':'off',
@@ -48,7 +48,9 @@ with sync_playwright() as p:
     t.click('#navWorship')
     t.wait_for_selector('#readTab')
     actual=t.evaluate('Object.assign({},localStorage)')
-    assert all(actual.get(k)==v for k,v in seed.items())
+    records=json.loads(actual['mq-amaal14'])
+    assert records['days']['2026-12-15'][0]['count']==63 and records['events'][0]['title']=='خاص'
+    assert all(actual.get(k)==v for k,v in seed.items() if k!='mq-amaal14')
     assert actual['unrelated']=='keep' and 'myqibla-position' not in actual
     t.get_by_role("button",name="متابعة القرآن").click()
     assert '2:255' in t.inner_text('#heading')

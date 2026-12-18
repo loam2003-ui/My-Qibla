@@ -111,15 +111,16 @@ parents | دعاء للوالدين | excerpt | Verbatim whole verse selection f
 ibrahim | دعاء إبراهيم عليه السلام | excerpt | Verbatim whole verse selection from bundled Tanzil
 patience | دعاء الصبر | excerpt | Verbatim whole verse selection from bundled Tanzil
 mercy | دعاء الرحمة | excerpt | Verbatim whole verse selection from bundled Tanzil
-ahad | دعاء العهد | pending verification | No complete standalone text imported.
-sabah | دعاء الصباح | pending verification | No complete standalone text imported.
-nudba | دعاء الندبة | pending verification | No complete standalone text imported.
-tawassul | دعاء التوسل | pending verification | No complete standalone text imported.
-yasin | زيارة آل ياسين | pending verification | No complete standalone text imported.
-jamia | الجامعة الكبيرة | pending verification | No complete standalone text imported.
+ahad | دعاء العهد | pending verification | External reading link only. No redistribution grant verified.
+sabah | دعاء الصباح | pending verification | External reading link only. No redistribution grant verified.
+nudba | دعاء الندبة | pending verification | External reading link only. No redistribution grant verified.
+tawassul | دعاء التوسل | complete | Prayer body. Duas.org comparison differs internally. No merged variants. Alternate tail kept separate.
+yasin | زيارة آل ياسين | pending verification | External reading link only. No redistribution grant verified.
+jamia | الزيارة الجامعة الكبيرة · المتن | excerpt | Prayer body. Duas.org comparison differs internally. No merged variants. Opening template excluded.
 istighfar | الاستغفار | pending verification | No complete standalone text imported.
 post-0 | تعقيب الصبح | pending verification | No complete standalone text imported.
 post-1 | تعقيب الظهر | pending verification | No complete standalone text imported.
 post-2 | تعقيب العصر | pending verification | No complete standalone text imported.
 post-3 | تعقيب المغرب | pending verification | No complete standalone text imported.
 post-4 | تعقيب العشاء | pending verification | No complete standalone text imported.
+tawassul-alt | ذيل دعاء التوسل · رواية أخرى | excerpt | Separate alternative ending

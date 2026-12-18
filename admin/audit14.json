@@ -1179,68 +1179,68 @@
   {
     "id": "ahad",
     "title": "دعاء العهد",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "source": "https://www.duas.org/dua-ahad.html",
+    "reference": "Duas.org · دعاء العهد",
     "reviewed": "2026-12-18",
     "license": "unresolved",
     "sha256": null,
     "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "details": "External reading link only. No redistribution grant verified."
   },
   {
     "id": "sabah",
     "title": "دعاء الصباح",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "source": "https://www.duas.org/mobile/dua-sabah.html",
+    "reference": "Duas.org · دعاء الصباح",
     "reviewed": "2026-12-18",
     "license": "unresolved",
     "sha256": null,
     "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "details": "External reading link only. No redistribution grant verified."
   },
   {
     "id": "nudba",
     "title": "دعاء الندبة",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "source": "https://www.duas.org/dua-nudbah.html",
+    "reference": "Duas.org · دعاء الندبة",
     "reviewed": "2026-12-18",
     "license": "unresolved",
     "sha256": null,
     "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "details": "External reading link only. No redistribution grant verified."
   },
   {
     "id": "tawassul",
     "title": "دعاء التوسل",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=278680",
+    "reference": "Wikisource 278680, lines 4–31",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "8ccfc2474ff2aa61ff5c4dbaa0f15e3cf41f3c3c1eeaeb0eca007e8f4a8c581f",
+    "status": "complete",
+    "details": "Prayer body. Duas.org comparison differs internally. No merged variants. Alternate tail kept separate."
   },
   {
     "id": "yasin",
     "title": "زيارة آل ياسين",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "source": "https://www.duas.org/ziyarat-aal-e-yasin.html",
+    "reference": "Duas.org · زيارة آل ياسين",
     "reviewed": "2026-12-18",
     "license": "unresolved",
     "sha256": null,
     "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "details": "External reading link only. No redistribution grant verified."
   },
   {
     "id": "jamia",
-    "title": "الجامعة الكبيرة",
-    "source": null,
-    "reference": "No verified standalone edition",
+    "title": "الزيارة الجامعة الكبيرة · المتن",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=607632",
+    "reference": "Wikisource 607632, lines 13–18",
     "reviewed": "2026-12-18",
-    "license": "unresolved",
-    "sha256": null,
-    "status": "pending verification",
-    "details": "No complete standalone text imported."
+    "license": "CC BY-SA 4.0",
+    "sha256": "c2d7d6d2f0064d4dd2a3b7046a1f7d56c6469184c9dc2ebb4c4557db9eb974b3",
+    "status": "excerpt",
+    "details": "Prayer body. Duas.org comparison differs internally. No merged variants. Opening template excluded."
   },
   {
     "id": "istighfar",
@@ -1307,5 +1307,16 @@
     "sha256": null,
     "status": "pending verification",
     "details": "No complete standalone text imported."
+  },
+  {
+    "id": "tawassul-alt",
+    "reviewed": "2026-12-18",
+    "title": "ذيل دعاء التوسل · رواية أخرى",
+    "source": "https://ar.wikisource.org/w/index.php?oldid=278680",
+    "reference": "Wikisource 278680, lines 34–34",
+    "license": "CC BY-SA 4.0",
+    "sha256": "e6cf289f1864c3a2d5a5ee134898d7c356e32a21526882b934a8bbbff5c0fe52",
+    "status": "excerpt",
+    "details": "Separate alternative ending"
   }
 ]

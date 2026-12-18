@@ -3,6 +3,7 @@ const encoder = new TextEncoder();
 const format = "noor-backup-v1";
 const maxBytes = 12 * 1024 * 1024;
 const keys = [
+  "mq-amaal14",
   "mq-shelf",
   "mq-listen",
   "myqibla-personal-v12",
@@ -37,6 +38,8 @@ const ids = (v) =>
 const modes = ["fatima", "prayer", "free", "daily"];
 function validate(data) {
   check(object(data));
+  if (!Object.prototype.hasOwnProperty.call(data, "mq-amaal14"))
+    data["mq-amaal14"] = localStorage.getItem("mq-amaal14");
   if (
     !Object.prototype.hasOwnProperty.call(data, "mq-shelf") &&
     !Object.prototype.hasOwnProperty.call(data, "mq-listen")
@@ -204,6 +207,52 @@ function validate(data) {
             [0.5, 0.75, 1, 1.25, 1.5, 2].includes(v.speed),
         );
         break;
+      case "mq-amaal14": {
+        const date = (x) =>
+          typeof x === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+          Number.isFinite(Date.parse(x));
+        const entry = (x) =>
+          object(x) &&
+          typeof x.title === "string" &&
+          x.title.length < 250 &&
+          /^[a-z0-9-]+$/.test(x.id) &&
+          /^[a-z0-9-]+$/.test(x.type) &&
+          integer(x.goal, 1, 9999) &&
+          integer(x.week, -1, 6) &&
+          (!x.on || date(x.on)) &&
+          (!x.time || /^([01]\d|2[0-3]):[0-5]\d$/.test(x.time));
+        check(
+          object(v) &&
+            typeof v.home === "boolean" &&
+            Array.isArray(v.plans) &&
+            v.plans.every(entry) &&
+            object(v.days) &&
+            Object.entries(v.days).every(
+              ([k, l]) =>
+                date(k) &&
+                Array.isArray(l) &&
+                new Set(l.map((x) => x.id)).size === l.length &&
+                l.every((x) => entry(x) && integer(x.count, 0, x.goal)),
+            ) &&
+            Array.isArray(v.events) &&
+            v.events.every(
+              (x) =>
+                date(x.date) &&
+                typeof x.title === "string" &&
+                x.title.length <= 100,
+            ) &&
+            Array.isArray(v.starts) &&
+            v.starts.every(
+              (x) =>
+                date(x.start) &&
+                integer(x.month, 1, 12) &&
+                integer(x.length, 29, 30) &&
+                integer(x.year, 1300, 1600),
+            ),
+        );
+        break;
+      }
       case "mq-reader":
         check(
           object(v) &&

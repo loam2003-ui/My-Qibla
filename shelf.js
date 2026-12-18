@@ -444,4 +444,5 @@ export function shelf(section, items, audio, readItem) {
     status.textContent = "تعذّر فتح التخزين المحلي";
     reload();
   });
+return (id,i=0)=>{const b=books.find(x=>x.id===id);if(b){openTab.click();read(b,i)}}
 }
