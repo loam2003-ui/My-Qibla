@@ -1,5 +1,41 @@
 # Noor Al Qibla development
 
+## V14 · Daily A’maal and calendar · build 1401
+
+[Production](https://joyful-mermaid-7e4910.netlify.app/) is main bb754e5, Netlify deploy 6b24d3138fff77b550e2ce82. Implemented on v14-daily-amaal from 513640f plus 52ab8c3 (status only). All 68 deployed files matched after stripping Netlify's injected HTML badge. No URL, local origin, subscription, account or advertising change.
+
+### Content and calendar
+
+- 8259db5 restores clipped Monday, Tuesday, Thursday, Friday and Saturday prayers, Saturday's Prophet visit and Monday's Hasan and Husayn visits from Mafatih al-Jinan, Persian Wikisource revisions 142637/142639. Friday grew from 278 to 1,373 characters. Retained IDs protect favorites, marks and history. No AI-generated passage or harmonization. Published comparison notes in [AUDIT.md](AUDIT.md), [item metadata](admin/audit14.json) and [SOURCES.md](SOURCES.md).
+- Final inventory covers 120 records including overlaps and requested gaps. 93 complete relative to cited source bodies, 13 excerpts and 14 pending. Includes all 54 sections of Sahifa revision 591900. No scholarly certification of every vowel, word or transmission. The Tawassul text and variant ending are separate. Jami’a is a body excerpt. Ashura remains an excerpt. Kumayl retains the existing book and excerpt. Ahad, Ale Yasin, Sabah and Nudba are external reading routes. No new standalone five prayer-specific texts. General post-prayer choices follow Sistani's Minhaj chapter on ta’qib. Some formulas have no verified daily count.
+- [Calendar coverage](CALENDAR.md) increased from 9 to 71 dated records on 64 dates. Month counts from Muharram through Dhu al-Hijjah are 5, 8, 5, 5, 3, 3, 10, 6, 8, 4, 5 and 9. The source is Duas.org's calendar with original Arabic labels. Alternate dates represent reports in that source. Fasting conditions cite Minhaj 1064. Coverage is selective. No claim of exhaustive dates or complete monthly rituals. No inferred religious association for generic Quran, book or audio shortcuts.
+
+### Daily use and persistence
+
+db38e58 adds amaal.js, amaal.css, data/events.js and changes the dashboard, shelf, reader, backup, worker and settings build label. Nine default goals include daily Dua, Fatima Tasbih, Fatiha, Ikhlas, 2:255, Salawat, Tasbihat al-Arba’ah, Istighfar and Quran resume. Optional tasks include personal goals, Qada, Fatiha audio, visits, named supplications and Sahifa readings. The existing electronic counter controls use dated activity counts during a linked session, preserving independent free counts. Reading requires explicit confirmation. Free browsing or external sites do not prove completion. Personal targets are editable and have no merit value.
+
+The dashboard includes history, daily or weekday schedules, optional home shortcut, local reminders, corrected dates and monthly guides. Use the annual index to see related reports and add personal activities. Entering a local month start applies only to the selected 29 or 30 days. Other dates use adjusted estimates. Night notices identify the preceding evening, without automatic local moon or sunset confirmation. New reminders require a visible app. Existing native prayer notifications are separate. Days without captured records can reflect the current schedule when first opened retrospectively.
+
+Encrypted backups include mq-amaal14 plans, activity counts, day history, personal calendar entries and local month settings. Original imported books, PDFs, EPUBs, audio, personal Adhan and cached media require separate copies. Location and will drafts remain excluded. Keep an encrypted export before any downgrade. Never uninstall or clear storage to update.
+
+### Release checks and rollback
+
+bb754e5 adds checksum and schedule regression tests. Passed 23 browser runs including ten migration baselines, plus routines.py, Node integrity, catalog, rights, legacy encryption and native schedule checks. Chromium and WebKit covered linked tasks, counters at 34/67/100, reader confirmation, undo, date alternatives, midnight, shelf and directory. A separate Chromium run verified offline reset, schedule, reminder, time zone and history. Encrypted restore recovered a 63-count unfinished activity and personal event. Live ShiaVoice playback advanced for علي حجيج and يحيى عفارة. Existing catalog retains 46 embedded tracks, 20 CC0 downloads and 19 performers including link-only listings. Fresh Tanzil download and bundled Quran SHA256 both bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8. Both engines verified production 1401, Friday text, update button and 2:255 resume. Chromium also verified live offline reload. No physical iPhone or Android test, no exhaustive per-device or external-provider guarantee.
+
+Rollback using the Netlify deploy list for the same site. Select the verified build 1310 deploy 6b2408f6f1478db10b8ade3c, confirm commit 513640f5407a72e715210a1e9a2bf9f9f811bcf9 and publish that deploy. Preserve personal data and avoid force pushes. Local rollback1310.zip passed unzip validation with SHA256 44ce410f6dd1b17ddf4a88efff48ab1d15b8e2c29ad5a0c2dafe582ae3214637. Prior app versions cannot import new fields.
+
+### Android
+
+[1.3.0 prerelease](https://github.com/loam2003-ui/My-Qibla/releases/tag/android-v1.3.0) · 24e70b5 and dbe37eb. Original package, version code 4 and original signing certificate SHA256 78fd526e8efcda8e5acc46820c125de177f6a998ead9b35c363e1c28df9dec97. Gradle release, zipalign, apksigner, jarsigner, bundletool and extracted application checks passed. GitHub upload host rejected asset uploads with HTTP 401. Release notes link to GitHub-hosted files pinned by commit. Both retrieved files passed SHA256 verification. No Play Store submission. Next field tests include installed PWA updates, in-place APK upgrade, camera, GPS, compass, background playback, notifications and widget behavior.
+
+[تحميل التطبيق لأندرويد · Download signed APK](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/dbe37ebf3bdf17f1f35607c5a57f827be3ae04ff/mobile/distribution/1.3.0/Noor-Al-Qibla-1.3.0.apk)
+
+Android 10+ · com.loam2003.nooralqibla · version code 4. Install over 1.2.0 without uninstalling. Keep an encrypted backup and original personal files. Downloads are hosted at a pinned Git commit.
+
+[Google Play bundle](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/dbe37ebf3bdf17f1f35607c5a57f827be3ae04ff/mobile/distribution/1.3.0/Noor-Al-Qibla-1.3.0.aab) · [SHA-256 checksums](https://raw.githubusercontent.com/loam2003-ui/My-Qibla/dbe37ebf3bdf17f1f35607c5a57f827be3ae04ff/mobile/distribution/1.3.0/SHA256SUMS)
+
+V14 daily routines, expanded calendar and restored weekday readings. Some religious texts are excerpts or external links. Calendar dates are estimates. Daily activity reminders need the app open. Physical upgrade, background playback, sensors and widget behavior still need device testing.
+
 ## V13.1 · external sources · build 1310
 
 The source directory from a1f236a is included in [513640f](https://github.com/loam2003-ui/My-Qibla/commit/513640f), fast-forwarded to main after testing. [Production](https://joyful-mermaid-7e4910.netlify.app/) reports 1310 with worker 18.0. Previous production is ba987ac. A verified local Git archive rollback-1303.zip has SHA256 f48ed6a61f9fccf1982fdbbb952497b12f8ce55c71f0cddaa65a97aa583a8589. Roll back by republishing the previous Netlify deploy or rebuilding that commit. Retain the same origin and site data. No Android signing operation or APK replacement.
