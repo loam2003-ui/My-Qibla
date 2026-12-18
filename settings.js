@@ -327,6 +327,13 @@
         : "رَبِّ زِدْنِي عِلْمًا — طه: ١١٤ (مقطع من الآية)";
   let scheduled = [],
     loaded = new Date().toDateString();
+  window.noorTimeFailure = () => {
+    if (dayShift) return;
+    scheduled = [];
+    if (!navigator.onLine) return;
+    window.amaalClock = null;
+    window.dispatchEvent(new Event("amaal-times"));
+  };
   window.noorTimes = async (day, url, data, request) => {
     const box = $("nightEstimate"),
       zone = data.meta?.timezone,
@@ -383,7 +390,7 @@
         });
     }
     const sunset = clockValue(data.timings.Sunset);
-    if (sunset === null || high) return;
+
     const next = new Date(day);
     next.setDate(day.getDate() + 1);
     try {
@@ -399,8 +406,7 @@
         json.code !== 200 ||
         dawn === null ||
         dawn >= 720 ||
-        sunset < 720 ||
-        sunset >= 1440
+        (json.data.meta?.timezone && json.data.meta.timezone!==local)
       )
         return;
       if (
@@ -415,6 +421,8 @@
             times: adjusted(json.data.timings),
           },
         });
+      nextPrayer();
+      if (high || sunset===null || sunset<720) return;
       const start = new Date(day);
       start.setHours(0, sunset, 0, 0);
       next.setHours(0, dawn, 0, 0);

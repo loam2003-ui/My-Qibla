@@ -1,5 +1,5 @@
 const prefix = "my-qibla-noor-",
-  version = prefix + "19.2";
+  version = prefix + "20.0";
 const assets = [
   "./",
   "./index.html",

@@ -56,7 +56,7 @@ export function schedule(weekday, hijri, tomorrow, phase) {
     if (month===1 && day===10) add("ashura","قراءة زيارة عاشوراء · ١٠ محرم","ashura");
     // Opens the eligibility guide, never records a completed fast.
     const guide = (label) =>
-      add("fast-guide", label + " · شروط الصوم المستحب ١٠٦٤", "fasting");
+      add("fast-guide", label + " · راجع شروط الصوم وموانعه ١٠٦٤–١٠٦٦", "fasting");
     if (month!==9 && !(month===10 && day===1 || month===12 && day===10)) {
       if(w===4 || w===5) guide(reason);
       if(w===3 && day>=11 && day<=17) guide("أول أربعاء في العشر الأواسط");

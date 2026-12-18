@@ -86,3 +86,11 @@ html[data-noor-dark="true"]
   overflow-wrap: anywhere;
 }
 #settingsButton.update-ready{box-shadow:0 0 0 4px #d4a94b}#personalSettings{scroll-margin-top:100px}
+
+/* Readable metadata at phone sizes in both appearance modes. */
+html:not([data-noor-dark="true"]) #brand small,
+html:not([data-noor-dark="true"]) #credits {color:#595337}
+html:not([data-noor-dark="true"]) :is(#a14suggest,#settingsView) a {color:#075441}
+html[data-noor-dark="true"] :is(#brand small,#credits,#a14suggest a,#settingsView a) {color:#f0ddaa}
+.v9-day small {opacity:1}
+#locationName:focus-visible {outline:3px solid #fed677;outline-offset:3px}
