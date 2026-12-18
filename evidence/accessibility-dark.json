@@ -1,0 +1,68 @@
+{
+  "cold": {
+    "loadMs": 807,
+    "usedHeap": 11050552,
+    "rtl": "rtl"
+  },
+  "offline": {
+    "loadMs": 609,
+    "usedHeap": 13839606,
+    "rtl": "rtl"
+  },
+  "navPrayers": {
+    "axe": [],
+    "controls": [
+      11,
+      0
+    ],
+    "overflow320": false
+  },
+  "navDaily": {
+    "axe": [],
+    "controls": [
+      97,
+      23
+    ],
+    "overflow320": false
+  },
+  "navCalendar": {
+    "axe": [],
+    "controls": [
+      134,
+      17
+    ],
+    "overflow320": false
+  },
+  "navWorship": {
+    "axe": [],
+    "controls": [
+      32,
+      3
+    ],
+    "overflow320": false
+  },
+  "navCounter": {
+    "axe": [],
+    "controls": [
+      19,
+      1
+    ],
+    "overflow320": false
+  },
+  "navQibla": {
+    "axe": [],
+    "controls": [
+      11,
+      0
+    ],
+    "overflow320": false
+  },
+  "settingsButton": {
+    "axe": [],
+    "controls": [
+      61,
+      40
+    ],
+    "overflow320": false
+  }
+}

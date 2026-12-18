@@ -1,0 +1,833 @@
+﻿Route,Tag,ID,Accessible cue or text sample,Disabled,Observation
+navPrayers,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navPrayers,DIV,locationName,اضغط لتحديد الموقع,False,Rendered only. See tests for executed paths.
+navPrayers,BUTTON,a14home,"0%
+الأعمال اليومية · 12
+الجمعة، 18 ديسمبر · 9 رجب 1448 · تقديري
+مكتمل 0 · م",False,Rendered only. See tests for executed paths.
+navPrayers,BUTTON,yesterdayTab,أمس,False,Rendered only. See tests for executed paths.
+navPrayers,BUTTON,todayTab,اليوم,False,Rendered only. See tests for executed paths.
+navPrayers,BUTTON,tomorrowTab,غدًا,False,Rendered only. See tests for executed paths.
+navQibla,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navQibla,BUTTON,modeCompass,البوصلة,False,Rendered only. See tests for executed paths.
+navQibla,BUTTON,modeCamera,الكاميرا,False,Rendered only. See tests for executed paths.
+navQibla,BUTTON,locate,تحديد موقعي,False,Rendered only. See tests for executed paths.
+navQibla,BUTTON,sensor,تفعيل البوصلة,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navDaily,INPUT,a14day,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,a14now,اليوم,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,دليل رجب,False,Rendered only. See tests for executed paths.
+navDaily,A,,شروط الصوم المستحب واستثناء العيدين,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,دعاء اليوم,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,تسبيح الزهراء (ع),False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,سورة الفاتحة,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,سورة الإخلاص,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,آية الكرسي · ٢٥٥,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,الصلاة على محمد وآل محمد,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,التسبيحات الأربع,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,الاستغفار,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,متابعة القرآن,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,قراءة دليل الصوم وشروطه,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,زيارة صاحب الزمان يوم الجمعة,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,الصحيفة · الأضحى والجمعة,False,Rendered only. See tests for executed paths.
+navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,إضافة عمل أو تعديل الجدول,False,Rendered only. See tests for executed paths.
+navDaily,SELECT,type14,العمل,False,Rendered only. See tests for executed paths.
+navDaily,INPUT,title14,اسم اختياري,False,Rendered only. See tests for executed paths.
+navDaily,INPUT,goal14,,False,Rendered only. See tests for executed paths.
+navDaily,SELECT,week14,التكرار,False,Rendered only. See tests for executed paths.
+navDaily,INPUT,time14,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,المصادر وحدود التغطية,False,Rendered only. See tests for executed paths.
+navDaily,A,,,False,Rendered only. See tests for executed paths.
+navDaily,SUMMARY,,التعقيب بعد الصبح والظهر والعصر والمغرب والعشاء,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
+navDaily,A,,,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,rTab,الركعات والسجدات,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,sTab,السبحة الإلكترونية,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,directQada,سجل القضاء,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,,الصبح (2),False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,,الظهر (4),False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,,العصر (4),False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,,المغرب (3),False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,,العشاء (4),False,Rendered only. See tests for executed paths.
+navCounter,INPUT,rTravel,,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,rTap,تسجيل سجدة يدوياً,False,Rendered only. See tests for executed paths.
+navCounter,BUTTON,rUndo,تراجع,True,Rendered only. See tests for executed paths.
+navCounter,BUTTON,rReset,تصفير,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,rTab,الركعات والسجدات,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,sTab,السبحة الإلكترونية,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,directQada,سجل القضاء,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,fatimaChoice,تسبيح الزهراء (ع),False,Rendered only. See tests for executed paths.
+sTab,BUTTON,prayerChoice,تسبيحات الصلاة,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,freeChoice,عداد حر,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,dailyChoice,أذكار يومية,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,dhikrTap,سبّح,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,dhikrUndo,↶,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,dhikrReset,تصفير العدّاد,False,Rendered only. See tests for executed paths.
+sTab,BUTTON,dhikrVibration,الاهتزاز: تشغيل,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navCalendar,SELECT,hijriOffset,"−2
+−1
+0
++1
++2",False,Rendered only. See tests for executed paths.
+navCalendar,A,,أحكام رؤية الهلال,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,v9PrevMonth,❮,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,v9NextMonth,❯,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,ولادة الإمام الباقر,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,ولادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,شهادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,ولادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,ولادة الإمام الجواد,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,اتخاذ الإمام علي الكوفة عاصمة,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,ولادة الإمام علي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,وفاة السيدة زينب,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,10 ديسمبر — ولادة الإمام الباقر,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,11 ديسمبر — ولادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,12 ديسمبر — شهادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,14 ديسمبر — ولادة الإمام الهادي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,19 ديسمبر — ولادة الإمام الجواد,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,21 ديسمبر — اتخاذ الإمام علي الكوفة عاصمة,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,22 ديسمبر — ولادة الإمام علي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,24 ديسمبر — وفاة السيدة زينب,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,calendarTools,دليل الشهر الحالي,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,تثبيت بداية شهر محلياً,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,start14,أول يوم ميلادي,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,year14,السنة الهجرية,False,Rendered only. See tests for executed paths.
+navCalendar,SELECT,month14,الشهر,False,Rendered only. See tests for executed paths.
+navCalendar,SELECT,length14,عدد الأيام,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,مناسبة شخصية,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,eventTitle,المناسبة,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,eventDay,تاريخ المناسبة,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,تذكير المناسبات أثناء فتح التطبيق,False,Rendered only. See tests for executed paths.
+navCalendar,SELECT,before14,موعد التذكير,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,alarm14,ساعة التذكير,False,Rendered only. See tests for executed paths.
+navCalendar,A,,ثبوت الهلال · التقويم الحسابي ليس إثباتاً شرعيّاً,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,2026-12-19 · ولادة الإمام الجواد,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,2026-12-21 · اتخاذ الإمام علي الكوفة عاصمة,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,2026-12-22 · ولادة الإمام علي,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,2026-12-24 · وفاة السيدة زينب,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,2027-01-03 · شهادة الإمام الكاظم,False,Rendered only. See tests for executed paths.
+navCalendar,INPUT,lookup14,بحث في المناسبات,False,Rendered only. See tests for executed paths.
+navCalendar,SELECT,category14,فئة المناسبة,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,محرم · 6,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,صفر · 12,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,ربيع الأول · 6,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,ربيع الثاني · 6,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,جمادى الأولى · 4,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,جمادى الآخرة · 4,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,رجب · 11,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,شعبان · 7,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,رمضان · 9,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,شوال · 6,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,ذو القعدة · 5,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,SUMMARY,,ذو الحجة · 12,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+navCalendar,BUTTON,,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,checkBuild,التحقق من التحديثات,False,Rendered only. See tests for executed paths.
+settingsButton,A,,المظهر والتخصيص والمواقيت,False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,language,"العربية
+English
+Français",False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,maghribAdjustment,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,toggle,إظهار,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,settingsLocate,تحديث الموقع,False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,noorTheme,"تلقائي
+فاتح
+داكن",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,noorHero,"أخضر
+عاجي",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,noorScale,"عادي
+كبير
+أكبر",False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,الصلاة التالية للأعلى,True,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,الصلاة التالية للأسفل,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,جدول المواقيت للأعلى,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,جدول المواقيت للأسفل,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,التاريخ والحساب للأعلى,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,التاريخ والحساب للأسفل,True,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,noorDaily,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,noorDailyTime,,False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,noorDailyContent,"آية قرآنية
+الصلاة على محمد وآل محمد
+نص شخصي",False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,personalMessage,نص التذكير الشخصي,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,occasionReminder,,False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,noorHijri,"'-2
+-1
+تلقائي
+1
+2",False,Rendered only. See tests for executed paths.
+settingsButton,SUMMARY,,تعديل المواقيت وإظهارها,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل الإمساك بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل الفجر بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل الشروق بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل الظهر بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل العصر بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل المغرب بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,تعديل العشاء بالدقائق,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,alertFajr,"إيقاف
+تنبيه قصير
+صامت
+اهتزاز
+أذان شخصي أثناء الفتح",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,alertDhuhr,"إيقاف
+تنبيه قصير
+صامت
+اهتزاز
+أذان شخصي أثناء الفتح",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,alertAsr,"إيقاف
+تنبيه قصير
+صامت
+اهتزاز
+أذان شخصي أثناء الفتح",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,alertMaghrib,"إيقاف
+تنبيه قصير
+صامت
+اهتزاز
+أذان شخصي أثناء الفتح",False,Rendered only. See tests for executed paths.
+settingsButton,SELECT,alertIsha,"إيقاف
+تنبيه قصير
+صامت
+اهتزاز
+أذان شخصي أثناء الفتح",False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,noorTestNotice,تجربة التنبيه,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,noorAudio,,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,,حذف الأذان الشخصي,False,Rendered only. See tests for executed paths.
+settingsButton,A,,مشروع تنزيل — نص القرآن,False,Rendered only. See tests for executed paths.
+settingsButton,A,,AlAdhan — حساب المواقيت,False,Rendered only. See tests for executed paths.
+settingsButton,A,,أوقات الصلاة ومسألة ٥٠٢,False,Rendered only. See tests for executed paths.
+settingsButton,A,,الموقع الرسمي للسيد السيستاني,False,Rendered only. See tests for executed paths.
+settingsButton,BUTTON,noorShare,مشاركة التطبيق,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,readTab,الرئيسية,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,searchTab,البحث,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,a14shortcut,الأعمال اليومية · 0/12,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"ابدأ قراءة القرآن
+سورة الفاتحة · الآية 1",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"القرآن الكريم
+كامل · ١١٤ سورة",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"مفاتيح الجنان
+أدعية وزيارات وتعقيبات",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"الصحيفة السجادية
+مختارات · ٢٠ من ٥٤",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"الزيارات
+مختارات ومقاطع",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"الأدعية اليومية
+أدعية وأذكار ومقاطع",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"أعمال الشهور
+دليل مختصر",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"مكتبة الصوت
+تلاوات وملفاتك",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"سجلّ القضاء
+الصلاة والصيام",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"ختمة القرآن
+شخصية وجماعية",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"الاستخارة
+إرشادات السيّد السيستاني",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"الوصية
+مسوّدة للطباعة",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,"صلاة الليل
+دليل مختصر",False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,دعاء يوم الجمعة,False,Rendered only. See tests for executed paths.
+navWorship,INPUT,,هدف القراءة اليومي,False,Rendered only. See tests for executed paths.
+navWorship,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
+navWorship,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
+navWorship,A,,النص وشروط النسخ دون تغيير,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,readTab,الرئيسية,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,searchTab,البحث,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
+searchTab,INPUT,search,بحث,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,الكل,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,المفضلة,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,العلامات,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,السجل,False,Rendered only. See tests for executed paths.
+searchTab,SUMMARY,,تصفّح المجموعات,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+searchTab,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
+searchTab,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
+searchTab,A,,النص وشروط النسخ دون تغيير,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,readTab,الرئيسية,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,searchTab,البحث,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
+booksTab,INPUT,universal,بحث شامل,False,Rendered only. See tests for executed paths.
+booksTab,SELECT,subject,موضوع المكتبة,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,syncShelf,تحديث الفهرس,False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,,"مختارات
+الصحيفة السجادية
+الإمام علي بن الحسين (ع)
+0 / 20",False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,,"مختارات
+مفاتيح الجنان
+الشيخ عباس القمي
+0 / 17",False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,,"٥٤ دعاءً · نص ويكي مصدر
+الصحيفة السجادية
+الإمام علي بن الحسين (ع)
+0 / 54",False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,,"نص الدعاء · ويكي مصدر
+دعاء كميل
+منسوب للإمام علي (ع)
+0 / 1",False,Rendered only. See tests for executed paths.
+booksTab,BUTTON,,"خطبة واحدة · ويكي مصدر
+نهج البلاغة
+جمع الشريف الرضي
+0 / 1",False,Rendered only. See tests for executed paths.
+booksTab,A,,منهاج الصالحين · مكتب السيد السيستاني ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,منهاج الصالحين ـ الجزء الأول (الطبعة المصححة 1445 هـ.) · مكتب السيد السيستا,False,Rendered only. See tests for executed paths.
+booksTab,A,,منهاج الصالحين ـ الجزء الثاني (الطبعة المصححة 1445 هـ.) · مكتب السيد السيست,False,Rendered only. See tests for executed paths.
+booksTab,A,,منهاج الصالحين ـ الجزء الثالث (الطبعة المصححة 1445 هـ.) · مكتب السيد السيست,False,Rendered only. See tests for executed paths.
+booksTab,A,,التعليقة على العروة الوثقى ـ الجزء الاول · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,التعليقة على العروة الوثقى ـ الجزء الثاني · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,المسائل المنتخبة - (الطبعة الجديدة المنقحة) · مكتب السيد السيستاني · خارجي,False,Rendered only. See tests for executed paths.
+booksTab,A,,مناسك الحج وملحقاتها ـ (الطبعة الجديدة 1444 هـ) · مكتب السيد السيستاني · خا,False,Rendered only. See tests for executed paths.
+booksTab,A,,الوجيز في أحكام العبادات · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الفتاوى الميسّـرة · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الفقه للمغتربين · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الميسّر في الحج والعمرة · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الصيام جُنة من النار · مكتب السيد السيستاني · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,نهج البلاغة · الخطب بالإنجليزية · Al-Islam.org · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,نهج البلاغة · الرسائل والحكم بالإنجليزية · Al-Islam.org · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الميزان في تفسير القرآن · الجزء الأول بالإنجليزية · Al-Islam.org · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الأول بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الثاني بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الثالث بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الرابع بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الخامس بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء السادس بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء السابع بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,الكافي · الجزء الثامن بالعربية والإنجليزية · Thaqalayn · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,A,,تعليقات على الصحيفة السجادية · مكتبة رافد · خارجي ↗,False,Rendered only. See tests for executed paths.
+booksTab,SUMMARY,,دليل المصادر الإسلامية والصوتية,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,A,,,False,Rendered only. See tests for executed paths.
+booksTab,SUMMARY,,إضافة كتاب من جهازي,False,Rendered only. See tests for executed paths.
+booksTab,INPUT,importBook,,False,Rendered only. See tests for executed paths.
+booksTab,SUMMARY,,سجل القراءة والعلامات والملاحظات,False,Rendered only. See tests for executed paths.
+booksTab,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
+booksTab,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
+booksTab,A,,النص وشروط النسخ دون تغيير,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,readTab,الرئيسية,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,searchTab,البحث,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
+audioTab,INPUT,trackSearch,بحث صوتي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,artists,الرواديد والمصادر ↗,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,السابق,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,التالي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,loopAudio,تكرار,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,randomAudio,عشوائي,False,Rendered only. See tests for executed paths.
+audioTab,SELECT,speed,السرعة,False,Rendered only. See tests for executed paths.
+audioTab,SELECT,sleep,مؤقت النوم,False,Rendered only. See tests for executed paths.
+audioTab,SELECT,myLists,قوائمي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,addList,قائمة جديدة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,dropList,حذف القائمة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,الكل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,المفضّلة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,قرآن,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,دعاء,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,زيارة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,لطميات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,مناجاة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,أناشيد,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,مواليد,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,محاضرات ومجالس,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,أذان,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,التنزيلات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,سجل الاستماع,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,أحدث الإصدارات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الفاتحة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ البلد,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الضحى,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ التين,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ العلق,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ العاديات,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ القارعة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ التكاثر,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ العصر,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الهمزة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الفيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ قريش,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الماعون,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الكوثر,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الكافرون,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ النصر,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ المسد,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الإخلاص,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الفلق,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,▷ الناس,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,تنزيل,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · واسيني يا قنبر · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · ختام المسك · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دفنّه امنه · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · يكتل فركاج · السيد فاقد الموسوي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · كعبة العشاق · محمد قليط,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · وين يروح · حيدر البياتي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · وليدج المخفي · مرتضى حرب,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · اشتاكينه لامنه · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · يا ساكنا ديارنا · يحيى عفارة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · اشتكي احزاني · حيدر البياتي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · فراگج صعب · السيد فاقد الموسوي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · حروف القرآن · أباذر الحلواجي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · مُناجاة الدموع · محمد قليط,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · عشنه العمر · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · درب الأوفياء · إسحاق نورالدين,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · في المنام · إسحاق نورالدين,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · ماتت فاطمة · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · يا هوا الخيام · محمد باقر الخاقاني,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · محكمة · علي مدلج,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · يعتلي صوت ضميري · علي مدلج,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · الجنه تجمعنه · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · لا تتركني · علي حجيج,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · شهر المذبوح · علي صقر,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · متى اللقاء · علي حجيج,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · هنا داري · يحيى عفارة,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · يا ال البيت · مرتضى حرب,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · طبع اليحب · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · ماتت بدية · مسلم الوائلي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · محور الكون · محمد الجنامي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · من عالم الجن · أباذر الحلواجي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · ياخو زينب · محمد باقر الخاقاني,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · غابت أمي · مسلم الوائلي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء كميل · حسين غريب,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء كميل · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الافتتاح · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الافتتاح · حسين غريب,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء التوسل · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء التوسل · أباذر الحلواجي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · زيارة عاشوراء · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · زيارة عاشوراء · السيد وليد المزيدي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الفرج · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الفرج · الشيخ حسين الأكرف,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الصباح · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الصباح · أباذر الحلواجي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الندبة · محسن فرهمند آزاد,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,صوت الشيعة ↗ · دعاء الندبة · باسم الكربلائي,False,Rendered only. See tests for executed paths.
+audioTab,BUTTON,,♥,False,Rendered only. See tests for executed paths.
+audioTab,SELECT,genre,نوع التسجيل,False,Rendered only. See tests for executed paths.
+audioTab,INPUT,files,,False,Rendered only. See tests for executed paths.
+audioTab,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
+audioTab,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
+audioTab,A,,النص وشروط النسخ دون تغيير,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,readTab,الرئيسية,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,searchTab,البحث,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,دليل الشهر,False,Rendered only. See tests for executed paths.
+toolsTab,SELECT,monthGuide,الشهر الهجري,False,Rendered only. See tests for executed paths.
+toolsTab,A,,منهاج الصالحين · ١٠٦٤ وما بعدها,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,صلاة الليل,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,الاستخارة بالقرآن,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,متابعة الختمة,False,Rendered only. See tests for executed paths.
+toolsTab,SELECT,kind,نوع الختمة,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,resetParts,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,سجلّ القضاء,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,الفجر,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,الظهر,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,العصر,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,المغرب,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,العشاء,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,الآيات,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,,أيام الصيام,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,,,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,مسوّدة وصية,False,Rendered only. See tests for executed paths.
+toolsTab,A,,,False,Rendered only. See tests for executed paths.
+toolsTab,TEXTAREA,,,False,Rendered only. See tests for executed paths.
+toolsTab,TEXTAREA,,,False,Rendered only. See tests for executed paths.
+toolsTab,TEXTAREA,,,False,Rendered only. See tests for executed paths.
+toolsTab,TEXTAREA,,,False,Rendered only. See tests for executed paths.
+toolsTab,TEXTAREA,,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,preview,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,clearDraft,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,تذكير القراءة,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,when,وقت التذكير,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,cancelTime,,False,Rendered only. See tests for executed paths.
+toolsTab,SUMMARY,,النسخ الاحتياطي والاستعادة,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,secret,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,exportData,,False,Rendered only. See tests for executed paths.
+toolsTab,INPUT,backupFile,,False,Rendered only. See tests for executed paths.
+toolsTab,BUTTON,restoreData,,False,Rendered only. See tests for executed paths.
+toolsTab,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
+toolsTab,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
+toolsTab,A,,النص وشروط النسخ دون تغيير,False,Rendered only. See tests for executed paths.

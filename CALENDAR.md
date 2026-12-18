@@ -104,3 +104,7 @@ Month | Reports | Added records | Selected practice coverage beyond weekly rules
 شوال | 6 | 10-8 هدم قبور البقيع, 10-15 غزوة أحد | Fitr calendar, no voluntary fast
 ذو القعدة | 5 | — | Dahw guide
 ذو الحجة | 12 | 12-1 زواج الإمام علي والسيدة فاطمة الزهراء, 12-22 شهادة ميثم التمار, 12-28 وقعة الحرّة | Arafah and Adha Sahifa, Ghadir and Mubahala guide
+
+## V15 RC1 audit
+
+All 88 title references and month-day keys matched the indexed secondary feed on re-fetch. [Review worksheet](evidence/calendar-review.csv). This does not independently verify the reported dates. The calendar now links to the official lunar guidance and continues to distinguish local entries from estimates. No events added.

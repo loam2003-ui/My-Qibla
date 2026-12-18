@@ -1,0 +1,129 @@
+{
+  "cold": {
+    "loadMs": 573,
+    "usedHeap": 11060881,
+    "rtl": "rtl"
+  },
+  "offline": {
+    "loadMs": 135,
+    "usedHeap": 13852264,
+    "rtl": "rtl"
+  },
+  "navPrayers": {
+    "axe": [
+      [
+        "color-contrast",
+        1,
+        [
+          "#brand > small"
+        ]
+      ]
+    ],
+    "controls": [
+      11,
+      0
+    ],
+    "overflow320": false
+  },
+  "navDaily": {
+    "axe": [
+      [
+        "color-contrast",
+        2,
+        [
+          "#brand > small",
+          "#a14suggest > a[rel=\"noopener noreferrer\"][target=\"_blank\"]"
+        ]
+      ]
+    ],
+    "controls": [
+      97,
+      23
+    ],
+    "overflow320": false
+  },
+  "navCalendar": {
+    "axe": [
+      [
+        "color-contrast",
+        5,
+        [
+          "#brand > small",
+          "button[title=\"ولادة الإمام الجواد\"] > small",
+          "button[title=\"اتخاذ الإمام علي الكوفة عاصمة\"] > small"
+        ]
+      ]
+    ],
+    "controls": [
+      133,
+      16
+    ],
+    "overflow320": false
+  },
+  "navWorship": {
+    "axe": [
+      [
+        "color-contrast",
+        2,
+        [
+          "#brand > small",
+          "#credits"
+        ]
+      ]
+    ],
+    "controls": [
+      32,
+      3
+    ],
+    "overflow320": false
+  },
+  "navCounter": {
+    "axe": [
+      [
+        "color-contrast",
+        1,
+        [
+          "#brand > small"
+        ]
+      ]
+    ],
+    "controls": [
+      19,
+      1
+    ],
+    "overflow320": false
+  },
+  "navQibla": {
+    "axe": [
+      [
+        "color-contrast",
+        1,
+        [
+          "#brand > small"
+        ]
+      ]
+    ],
+    "controls": [
+      11,
+      0
+    ],
+    "overflow320": false
+  },
+  "settingsButton": {
+    "axe": [
+      [
+        "color-contrast",
+        2,
+        [
+          "#brand > small",
+          "a[href$=\"aladhan.com/\"]"
+        ]
+      ]
+    ],
+    "controls": [
+      61,
+      40
+    ],
+    "overflow320": false
+  }
+}

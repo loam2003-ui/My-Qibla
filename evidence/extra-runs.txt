@@ -1,0 +1,10 @@
+chromium PASS all 47 licensed reader bodies and reference links
+chromium PASS 114 final verse routes, 6236 options, 30 juz starts
+webkit PASS all 47 licensed reader bodies and reference links
+webkit PASS 114 final verse routes, 6236 options, 30 juz starts
+chromium PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 1
+webkit PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 1
+chromium PASS official player advanced
+webkit PASS official player advanced
+Chromium and WebKit repeated routes15.py successfully with a +2px Quran font assertion.
+Android RC npm ci, audit, sync, scheduling fixture, Gradle offline assembleRelease and bundleRelease succeeded. Unsigned archives validated with bundletool and asset byte comparisons.

@@ -188,3 +188,7 @@ Remaining priority gaps include Ahad, Nudba, Sabah, Ale Yasin, Faraj, Simat, War
 excerpt · ashura-selection, kumayl-selection, rabbana, musa, yunus, adam, knowledge, parents, ibrahim, patience, mercy, jamia, post-0, post-1, post-2, post-3, post-4, tawassul-alt
 
 pending verification · kumayl:1, shaq:1, four, salawat, ahad, sabah, nudba, yasin, istighfar
+
+## V15 RC1 independent acceptance pass
+
+See [specialist package](RELIGIOUS_CONTENT_AUDIT.md) and [technical comparisons](evidence/source-comparison.txt). No religious body edited. The 105 matching records include selected excerpts. They are not 105 authenticated works. The outstanding sermon difference and missing provenance remain release gates.

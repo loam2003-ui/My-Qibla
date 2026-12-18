@@ -1,0 +1,2 @@
+chromium PASS Khatma 30 parts, group alias, will preview, PDF True Qada fields, simulated GPS denial and grant
+webkit PASS Khatma 30 parts, group alias, will preview, PDF False Qada fields, simulated GPS denial and grant

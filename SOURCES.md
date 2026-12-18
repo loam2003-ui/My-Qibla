@@ -129,3 +129,7 @@ Final selections SHA-256 1d7eeffe7544742b01ae9b940582aff1b19ebc9af6e3699c9e84e4e
 - [WikiShia](https://ar.wikishia.net/) is a secondary research lead. Initial page accessible, later HTTPS-only check redirected. [Duas.org](https://www.duas.org/) provides a secondary calendar and activity leads. A public listing alone grants no republication rights.
 - [Sistani, Minhaj 1064](https://www.sistani.org/arabic/book/23720/4709/) and [general ta‘qib](https://www.sistani.org/arabic/book/23720/4655/) are the official jurisprudential references. Selecting a reading is not proof of prayer or fasting.
 - See [availability snapshot](admin/source-checks.json). HTTP results are a point-in-time transport check. The visit revision returned 429 in a later check after successful body comparison. Run python3 admin/check-sources.py manually to refresh. Run python3 admin/compare141.py separately for exact matches. Both need network access. See AUDIT.md for scope.
+
+## V15 RC1
+
+No corpus additions. [Religious references and review boundaries](RELIGIOUS_CONTENT_AUDIT.md). Rechecked official time rules, post-prayer, fasting, Ayat, Qada, personal guidance, moon sighting and will references. [Tanzil digest](evidence/checks.txt). Updated fflate ESM browser dependency from 0.8.2 to 0.8.4 with upstream MIT notice and [checksum](evidence/parser-sha256.txt). Android CLI tar override applies on the independent Android RC branch only.

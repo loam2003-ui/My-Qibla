@@ -1,0 +1,10 @@
+PASS owner role, review gate, duplicate ID, missing evidence, unsafe URL and license rejection
+PASS embedded player restrictions and duplicate source detection
+PASS Tanzil, per-text SHA256, weekday openings, 12 months and reciprocal variants
+PASS metadata, event IDs, Ashura cues, post-prayer links
+PASS previous production encrypted file and retained device personalization
+PASS daily time type and midnight boundaries
+PASS 46 provider players, 7 listening links, 24 book links, licensed text and file hashes
+PASS 2520 weekday/date combinations, night boundaries, references and overlaps
+PASS owner-only integrity API, origin, expiry and report
+bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8  data/quran.txt
