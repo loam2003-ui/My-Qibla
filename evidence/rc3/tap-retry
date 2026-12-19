@@ -1,0 +1,13 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit touch 1
+webkit touch 2
+webkit touch 10
+webkit touch 33
+webkit touch 34
+webkit touch 67
+webkit touch 100
+webkit touch 500
+webkit linked 34
+webkit linked 67
+webkit linked 100
+PASS touchscreen, persistence, keyboard, reset, rakaat, linked completion

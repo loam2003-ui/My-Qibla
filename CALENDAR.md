@@ -112,3 +112,7 @@ All 88 title references and month-day keys matched the indexed secondary feed on
 ## RC2 recheck
 
 [88/88 source dates and original title references matched](evidence/reference-recheck.txt) in the Duas.org feed. 28 records carry alternative links. Reciprocal links are checked structurally. Historical reports, Arabic paraphrases and competing traditions still require independent review. No new dates. The scheduler uses the calendar's Mawlid and Mab‘ath dates separately from the ruling naming these occasions.
+
+## RC3 · latest scope
+
+88 records, 78 distinct keys, 28 records with alternatives. Counts from Muharram through Dhu al-Hijja are 6, 12, 6, 6, 4, 4, 11, 7, 9, 6, 5, 12. All source date and title references rechecked. Single-feed agreement cannot resolve disputed reports. No additional historical date or media association promoted.

@@ -22,3 +22,11 @@ An unchecked gate blocks public release unless explicitly scoped out and documen
 - [Public information drafts](PUBLIC_INFORMATION.md) and [Arabic help](USER_GUIDE_AR.md) require approval. No public submission authorized.
 
 Owner decision, reviewed commits, date and evidence reference remain blank.
+
+## RC3 hold
+
+- [ ] Resolve D02–D05, D20 and any further P0/P1 findings.
+- [ ] Obtain specialist decisions, rights clearance, owner custody evidence and real device results.
+- [ ] Repeat the entire suite on the final approved bits including provider playback.
+- [ ] Owner approves separate 1411 security patch or subsequent release. No automatic promotion.
+- [ ] Keep Netlify deploy 6b2515011335c2293216d810 and 14063bf. For approved emergency rollback, restore this deploy in the existing site's Deploys page, verify build 1410 and worker 19.2, then verify stored data through an in-place update. This returns to the older parser. Do not clear storage. Android requires a higher-code forward fix with the same certificate.

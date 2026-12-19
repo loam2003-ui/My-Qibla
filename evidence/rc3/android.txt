@@ -1,0 +1,8 @@
+MATCHED
+PASS seven days, adjustments, per-prayer modes, daily and occasion, widget, cancellation, denial
+BUILD SUCCESSFUL in 1m 49s
+Verified using v3 scheme (APK Signature Scheme v3): true
+jar verified.
+MATCHED
+PASS APK and AAB contents, native bridge, Quran, 47 readings and 20 recordings
+PASS packaged RTL dashboard, position 2:255, favorites, marks, Qada, audio playback and storage

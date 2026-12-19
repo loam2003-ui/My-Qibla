@@ -1,0 +1,136 @@
+amaal exit 0
+chromium PASS counters and transitions, undo, saved progress, reader links, explicit confirmation
+chromium PASS calendar, alternate dates, month override, Qada, excerpt, book, audio, midnight
+amaal webkit exit 0
+webkit PASS counters and transitions, undo, saved progress, reader links, explicit confirmation
+webkit PASS calendar, alternate dates, month override, Qada, excerpt, book, audio, midnight
+backup exit 0
+PASS offline encrypted round trip, tamper/password rejection, cancel and exclusions
+countdown15 exit 0
+dashboard exit 0
+chromium PASS five prayer choices, 12 cards, three widths, safe bottom and genres
+chromium PASS calendar guidance, continuous chapter transition, bookmark and resume
+dashboard webkit exit 0
+webkit PASS five prayer choices, 12 cards, three widths, safe bottom and genres
+webkit PASS calendar guidance, continuous chapter transition, bookmark and resume
+digital exit 0
+chromium PASS offline EPUB, books, notes, chapter, marks, audio navigation, resume, playlist
+digital webkit exit 0
+webkit PASS offline EPUB, books, notes, chapter, marks, audio navigation, resume, playlist
+dynamic chromium exit 0
+chromium offline True PASS adjusted night, overlap, four Quran routes, midnight, Fajr, history
+dynamic webkit exit 0
+webkit offline False PASS adjusted night, overlap, four Quran routes, midnight, Fajr, history
+fasting15 chromium exit 0
+chromium PASS entered month lengths, single guide, eligibility and 320px layout
+fasting15 webkit exit 0
+webkit PASS entered month lengths, single guide, eligibility and 320px layout
+high15 exit 0
+Beirut 2026-06-21 PASS fixture display and latitude notice
+Beirut 2026-12-21 PASS fixture display and latitude notice
+Tyre 2026-06-21 PASS fixture display and latitude notice
+Tyre 2026-12-21 PASS fixture display and latitude notice
+Montreal 2026-06-21 PASS fixture display and latitude notice
+Montreal 2026-12-21 PASS fixture display and latitude notice
+Calgary 2026-06-21 PASS fixture display and latitude notice
+Calgary 2026-12-21 PASS fixture display and latitude notice
+Najaf 2026-06-21 PASS fixture display and latitude notice
+Najaf 2026-12-21 PASS fixture display and latitude notice
+Qom 2026-06-21 PASS fixture display and latitude notice
+Qom 2026-12-21 PASS fixture display and latitude notice
+Mecca 2026-06-21 PASS fixture display and latitude notice
+Mecca 2026-12-21 PASS fixture display and latitude notice
+London 2026-06-21 PASS fixture display and latitude notice
+London 2026-12-21 PASS fixture display and latitude notice
+Stockholm 2026-06-21 PASS fixture display and latitude notice
+Stockholm 2026-12-21 PASS fixture display and latitude notice
+Sydney 2026-06-21 PASS fixture display and latitude notice
+Sydney 2026-12-21 PASS fixture display and latitude notice
+inventory15 exit 0
+live_player chromium exit 1
+request failed https://shiavoice.com/embed-lk6MW net::ERR_CERT_AUTHORITY_INVALID
+playwright._impl._errors.TimeoutError: Frame.wait_for_selector: Timeout 12000ms exceeded.
+live_player webkit exit 0
+webkit PASS official player advanced
+local15 exit 0
+PASS local reference display and wrong zone refusal
+mobile exit 0
+PASS Quran structure
+PASS mocked times, bearing, calendar, counters
+PASS reader, search and exact Arabic display
+PASS trackers, safe preview and print
+PASS offline reload, retained marks, Tasbih, audio playback and deletion
+navigation chromium exit 0
+chromium PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+navigation webkit exit 0
+webkit PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+owner141 exit 0
+PASS owner-only integrity API, origin, expiry and report
+providers exit 0
+chromium PASS provider links, no unsolicited embeds, playback, offline book and progress
+providers webkit exit 0
+webkit PASS provider links, no unsolicited embeds, playback, offline book and progress
+readings exit 0
+PASS licensed dataset hash, offline collections, Arabic verse lookup and links
+reopen exit 0
+PASS exact 2:255 after process restart, offline = True
+PASS exact 2:255 after process restart, offline = False
+routes15 chromium exit 0
+chromium PASS all 47 licensed reader bodies and reference links
+chromium PASS 114 final verse routes, 6236 options, 30 juz starts
+routes15 webkit exit 0
+webkit PASS all 47 licensed reader bodies and reference links
+webkit PASS 114 final verse routes, 6236 options, 30 juz starts
+routines exit 0
+PASS weekday schedule, reminder, offline counter, reset, adjustment, timezone, personal history
+settings exit 0
+PASS automatic theme, reorder, hidden prayer countdown and alert, midnight, offset, offline personal audio persistence
+taps15 chromium exit 0
+chromium touch 1
+chromium touch 2
+chromium touch 10
+chromium touch 33
+chromium touch 34
+chromium touch 67
+chromium touch 100
+chromium touch 500
+chromium linked 34
+chromium linked 67
+chromium linked 100
+PASS touchscreen, persistence, keyboard, reset, rakaat, linked completion
+taps15 webkit exit 1
+playwright._impl._errors.TimeoutError: Page.click: Timeout 9000ms exceeded.
+upgrade 14063bf exit 0
+PASS upgrade from 14063bf  preserved caches, offline resume
+upgrade 2a3bbb5 exit 0
+PASS upgrade from 2a3bbb5  preserved caches, offline resume
+upgrade 3cb5aca exit 0
+PASS upgrade from 3cb5aca  preserved caches, offline resume
+upgrade 48ee647 exit 0
+PASS upgrade from 48ee647  preserved caches, offline resume
+upgrade 513640f exit 0
+PASS upgrade from 513640f  preserved caches, offline resume
+upgrade 54d48c0 exit 0
+PASS upgrade from 54d48c0  preserved caches, offline resume
+upgrade 6ef8aec exit 0
+PASS upgrade from 6ef8aec  preserved caches, offline resume
+upgrade 7278cb6 exit 0
+PASS upgrade from 7278cb6  preserved caches, offline resume
+upgrade b4d2a37 exit 0
+PASS upgrade from b4d2a37  preserved caches, offline resume
+upgrade ba987ac exit 0
+PASS upgrade from ba987ac  preserved caches, offline resume
+upgrade bb754e5 exit 0
+PASS upgrade from bb754e5  preserved caches, offline resume
+upgrade be82ec9 exit 0
+PASS upgrade from be82ec9  preserved caches, offline resume
+upgrade d9c46cd exit 0
+PASS upgrade from d9c46cd  preserved caches, offline resume
+upgrade e995af7 exit 0
+PASS upgrade from e995af7  preserved caches, offline resume
+upgrade fa1a399 exit 0
+PASS upgrade from fa1a399  preserved caches, offline resume
+workflows15 chromium exit 0
+chromium PASS Khatma 30 parts, group alias, will preview, PDF True Qada fields, simulated GPS denial and grant
+workflows15 webkit exit 0
+webkit PASS Khatma 30 parts, group alias, will preview, PDF False Qada fields, simulated GPS denial and grant

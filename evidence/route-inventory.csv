@@ -2,9 +2,9 @@
 navPrayers,BUTTON,settingsButton,الإعدادات,False,Rendered only. See tests for executed paths.
 navPrayers,DIV,locationName,اضغط لتحديد الموقع,False,Rendered only. See tests for executed paths.
 navPrayers,BUTTON,a14home,"0%
-الأعمال اليومية · 12
-الجمعة، 18 ديسمبر · 9 رجب 1448 · تقديري
-مكتمل 0 · م",False,Rendered only. See tests for executed paths.
+الأعمال اليومية · 11
+السبت، 19 ديسمبر · 10 رجب 1448 · تقديري
+ولادة الإما",False,Rendered only. See tests for executed paths.
 navPrayers,BUTTON,yesterdayTab,أمس,False,Rendered only. See tests for executed paths.
 navPrayers,BUTTON,todayTab,اليوم,False,Rendered only. See tests for executed paths.
 navPrayers,BUTTON,tomorrowTab,غدًا,False,Rendered only. See tests for executed paths.
@@ -18,6 +18,7 @@ navDaily,INPUT,a14day,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,a14now,اليوم,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,دليل رجب,False,Rendered only. See tests for executed paths.
 navDaily,A,,شروط الصوم المستحب واستثناء العيدين,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,ولادة الإمام الجواد,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,دعاء اليوم,False,Rendered only. See tests for executed paths.
 navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
 navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
@@ -86,20 +87,12 @@ navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,قراءة دليل الصوم وشروطه,False,Rendered only. See tests for executed paths.
 navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
-navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
 navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,زيارة صاحب الزمان يوم الجمعة,False,Rendered only. See tests for executed paths.
-navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
-navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
-navDaily,BUTTON,,الصحيفة · الأضحى والجمعة,False,Rendered only. See tests for executed paths.
+navDaily,BUTTON,,زيارة النبيّ يوم السبت,False,Rendered only. See tests for executed paths.
 navDaily,A,,المصدر,False,Rendered only. See tests for executed paths.
 navDaily,SUMMARY,,تعديل,False,Rendered only. See tests for executed paths.
 navDaily,BUTTON,,,False,Rendered only. See tests for executed paths.
@@ -317,6 +310,9 @@ settingsButton,BUTTON,,جدول المواقيت للأسفل,False,Rendered onl
 settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
 settingsButton,BUTTON,,التاريخ والحساب للأعلى,False,Rendered only. See tests for executed paths.
 settingsButton,BUTTON,,التاريخ والحساب للأسفل,True,Rendered only. See tests for executed paths.
+settingsButton,SUMMARY,,مقارنة جدول محلي,False,Rendered only. See tests for executed paths.
+settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
+settingsButton,A,,,False,Rendered only. See tests for executed paths.
 settingsButton,INPUT,,,False,Rendered only. See tests for executed paths.
 settingsButton,INPUT,noorDaily,,False,Rendered only. See tests for executed paths.
 settingsButton,INPUT,noorDailyTime,,False,Rendered only. See tests for executed paths.
@@ -325,7 +321,7 @@ settingsButton,SELECT,noorDailyContent,"آية قرآنية
 نص شخصي",False,Rendered only. See tests for executed paths.
 settingsButton,INPUT,personalMessage,نص التذكير الشخصي,False,Rendered only. See tests for executed paths.
 settingsButton,INPUT,occasionReminder,,False,Rendered only. See tests for executed paths.
-settingsButton,SELECT,noorHijri,"'-2
+settingsButton,SELECT,noorHijri,"-2
 -1
 تلقائي
 1
@@ -387,7 +383,7 @@ navWorship,BUTTON,toolsTab,الأدوات,False,Rendered only. See tests for exe
 navWorship,BUTTON,audioTab,الصوت,False,Rendered only. See tests for executed paths.
 navWorship,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed paths.
 navWorship,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
-navWorship,BUTTON,a14shortcut,الأعمال اليومية · 0/12,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,a14shortcut,الأعمال اليومية · 0/11,False,Rendered only. See tests for executed paths.
 navWorship,BUTTON,,"ابدأ قراءة القرآن
 سورة الفاتحة · الآية 1",False,Rendered only. See tests for executed paths.
 navWorship,BUTTON,,"القرآن الكريم
@@ -414,7 +410,7 @@ navWorship,BUTTON,,"الوصية
 مسوّدة للطباعة",False,Rendered only. See tests for executed paths.
 navWorship,BUTTON,,"صلاة الليل
 دليل مختصر",False,Rendered only. See tests for executed paths.
-navWorship,BUTTON,,دعاء يوم الجمعة,False,Rendered only. See tests for executed paths.
+navWorship,BUTTON,,دعاء يوم السبت,False,Rendered only. See tests for executed paths.
 navWorship,INPUT,,هدف القراءة اليومي,False,Rendered only. See tests for executed paths.
 navWorship,A,,Tanzil Project,False,Rendered only. See tests for executed paths.
 navWorship,A,,CC BY 3.0,False,Rendered only. See tests for executed paths.
@@ -718,7 +714,8 @@ toolsTab,BUTTON,booksTab,الكتب,False,Rendered only. See tests for executed 
 toolsTab,BUTTON,daily14,الأعمال اليومية,False,Rendered only. See tests for executed paths.
 toolsTab,SUMMARY,,دليل الشهر,False,Rendered only. See tests for executed paths.
 toolsTab,SELECT,monthGuide,الشهر الهجري,False,Rendered only. See tests for executed paths.
-toolsTab,A,,منهاج الصالحين · ١٠٦٤ وما بعدها,False,Rendered only. See tests for executed paths.
+toolsTab,A,,شروط صحة الصوم ووجوبه · ومنها ١٠٣٥,False,Rendered only. See tests for executed paths.
+toolsTab,A,,منهاج الصالحين · ١٠٦٤–١٠٦٧,False,Rendered only. See tests for executed paths.
 toolsTab,SUMMARY,,صلاة الليل,False,Rendered only. See tests for executed paths.
 toolsTab,A,,,False,Rendered only. See tests for executed paths.
 toolsTab,SUMMARY,,الاستخارة بالقرآن,False,Rendered only. See tests for executed paths.

@@ -25,3 +25,9 @@ Prior public signing certificate SHA-256 from V14.1 is 78fd526e8efcda8e5acc46820
 ## Evidence
 
 [Clean Android npm report](evidence/android-npm-audit.json) · [Parser npm report](evidence/parser-npm-audit.json) · [Authority checks](evidence/checks.txt) · [Device gates](DEVICE_TEST_PLAN.md)
+
+## RC3 · 1503
+
+Production 14063bf still carries fflate 0.8.2. [GHSA-px8p-9vwx-vf98](https://github.com/advisories/GHSA-px8p-9vwx-vf98) concerns availability when processing malformed ZIP64 input. No exploit was attempted. Recommend expedited owner approval for [the isolated 1411 patch](https://github.com/loam2003-ui/My-Qibla/commit/95bdf38). Its only changes are the parser, MIT notice, source record, build label and cache 19.3. Chromium upgrade from 14063bf and EPUB workflow passed. It has not been released. Avoid untrusted EPUB imports on production.
+
+The RC3 settings comparison parses a local file, displays text and does not change the provider or authorize automatic alarms. Existing network lookups still contact the provider. Host badge clearance passed Chromium checks at 320, 375 and 430px on the live baseline. Browser and OS combinations remain unverified. Android signing exercise and limitations are in [the recovery guide](ANDROID_SIGNING_RECOVERY.md). No independent penetration test, native privacy certification or owner custody approval is implied.

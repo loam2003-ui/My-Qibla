@@ -17,3 +17,7 @@ Run on a small iPhone and a current Face ID iPhone, Android 10 and a current And
 11. Rollback. Rehearse previous web deploy on staging and verify recovery with preserved records. Android remediation must use a higher code and same key. Report failures by severity and rerun affected steps after fixes.
 
 Acceptance requires attached redacted results, device-specific limitations and owner signoff. A staging PWA cannot establish migration of an actual production installation.
+
+## RC3 hardware hold
+
+Use [the Arabic acceptance sheet](OWNER_DEVICE_TEST_AR.md) on a spare Android device and a real iPhone. Test rapid two-finger pinch separately from successive single-finger taps. Include screen recording with dummy records, device model, OS, font scaling, orientation and version. Compare all six checkpoint totals and the linked 34/67/100 transitions. Repeat after backgrounding, force-close and restart. The authenticated preview has its own origin. It cannot prove an in-place production update.

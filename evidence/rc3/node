@@ -1,0 +1,15 @@
+PASS owner role, review gate, duplicate ID, missing evidence, unsafe URL and license rejection
+PASS embedded player restrictions and duplicate source detection
+tests/catalog.mjs 0
+PASS Tanzil, per-text SHA256, weekday openings, 12 months and reciprocal variants
+PASS metadata, event IDs, Ashura cues, post-prayer links
+PASS source display data matches audit
+tests/integrity14.mjs 0
+PASS previous production encrypted file and retained device personalization
+PASS daily time type and midnight boundaries
+tests/legacy-backup.mjs 0
+PASS 46 provider players, 7 listening links, 24 book links, licensed text and file hashes
+tests/rights.mjs 0
+PASS 2520 weekday/date combinations, night boundaries, references and overlaps
+PASS monthly reasons, overlaps, exclusions and dated guides across both lunar month lengths
+tests/schedule.mjs 0

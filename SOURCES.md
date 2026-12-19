@@ -137,3 +137,7 @@ No corpus additions. [Religious references and review boundaries](RELIGIOUS_CONT
 ## RC2 · 2026-12-19
 
 Abbas al-Qummi, Mafatih al-Jinan, ch. 2, [Persian Wikisource contributors, revision 102189](https://fa.wikisource.org/w/index.php?oldid=102189), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The five additional selections in data/post.js retain the original Arabic and Persian commentary under that license. Extraction strips HTML tags and decodes entities. Rendered lines counted from 1, in ID order 0–4, are 41–46, 16, 20–23, 27–30 and 34–37. Editorial disclosure labels added outside the text. [Hashes](evidence/reference-recheck.txt). The shorter selections and their IDs remain unchanged. See [the jurisprudence review](SCHEDULING.md) for official sources used for editorial summaries only.
+
+## RC3 · reference-only additions
+
+[Ali Al-Kawthar edition on Rafed](https://lib.rafed.net/view.php?b_id=1731&type=c_fbook) supplied index locations for the review worksheet. No new religious body was copied. [London local timetable](https://ic-el.uk/wp-content/icel/praying_timetable/prayer_times_en.php?city=London&month=6) was sampled on June 21 for numerical comparison only. See PRAYER_TIME_VALIDATION.md for limitations. Quran digest and bundled source bodies unchanged.

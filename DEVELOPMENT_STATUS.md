@@ -1,5 +1,11 @@
 # Noor Al Qibla development
 
+## 2026-12-19 · V15 RC3 build 1503 · NO-GO
+
+Web branch v15-rc3. Runtime 894a024, validation freeze f1bc7d3, worker 20.2. Scoped counter gesture correction, linked render optimization, reading provenance panels, high-latitude countdown and alert suppression, local comparison file display. No Quran or devotional body changes. [Final tests](FINAL_REGRESSION_REPORT.md), [release gates](RELEASE_READINESS.md) and [owner tests](OWNER_DEVICE_TEST_AR.md).
+
+Android v15-android-rc3 f279be5, code 7, APK and AAB signed with original identity. Do not publish. Owner recovery and physical-device upgrade remain outstanding. Authenticated preview routes are /rc3/ and /android/ on the owner's Cloud HTTP preview while running. No signing material in the preview. The live application remains 14063bf. Separate security-epub-1411 branch 95bdf38 awaits owner decision. No production or store release performed.
+
 ## 2026-12-19 · V15 RC2 withheld
 
 Production remains V14.1 build 1410, worker 19.2, Git 14063bf, Netlify 6b2515011335c2293216d810. The build 1401 heading on main describes a previous release. No application release or Android signing changes.

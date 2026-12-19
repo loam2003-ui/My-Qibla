@@ -32,3 +32,7 @@ Review against [Minhaj al-Salihin 1064–1067](https://www.sistani.org/arabic/bo
 * Travel, harm and outstanding Ramadan fasts require separate consideration. Rule 1035 distinguishes learning or remembering after finishing. No blanket inference from other debts. Check the Arabic original for exceptions.
 
 Reviewer tasks include confirming the Arabic summaries and their level of precaution, checking month-end uncertainty and evaluating overlaps with other restrictions. The current weekday and night subset above remains limited. No full Mafatih schedule or scholarly clearance.
+
+## RC3
+
+The inventory and conditional classifications from RC2 remain in effect. The code path for linked counters now avoids rebuilding the hidden dashboard per tap. Dates, goals and history keys are unchanged. High-latitude estimated times still influence prayer and night selection. This is an unresolved limitation. No additional monthly practice has been inferred from a historical date. Review items 198–213 in the matrix before expanding automatic suggestions.

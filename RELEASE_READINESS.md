@@ -1,4 +1,19 @@
-# Noor Al Qibla · V15 RC2 · build 1502
+# Noor Al Qibla · RC3 build 1503 · NO-GO
+
+**Do not publish.** No P0 was identified in sampled coverage. D02, D03, D04 and D20 remain open P1 findings and D05 is blocked at P1. Live Chromium embed playback failed. No owner, specialist or hardware approval. The signed Android package and authenticated cloud preview are for owner testing only.
+
+| Matrix | Total | Passed | Partial | Failed | Not implemented | Blocked | Not independently verified |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RC2 | 233 | 75 | 111 | 4 | 4 | 22 | 17 |
+| RC3 | 234 | 77 | 113 | 4 | 4 | 22 | 14 |
+
+V11-022 was verified against the project README and actual startup. V12-033 now has individual offline route evidence for all 6,236 verses in Chromium and WebKit. Preview and rollback requirements 023 and 024 have technical evidence but still require owner acceptance. V15-234 adds the mandatory rapid-tap gate. Other prior assessments retain their limits. No risk level was reduced. No assertion that all remaining requirements were independently verified.
+
+[Corrective actions](CORRECTIVE_ACTIONS_RC3.md) · [Frozen validation](FINAL_REGRESSION_REPORT.md) · [Matrix](REQUIREMENTS_TRACEABILITY.csv) · [Defects](DEFECT_REGISTER.csv) · [Owner tests](OWNER_DEVICE_TEST_AR.md) · [Religious review](RELIGIOUS_REVIEW_PACKAGE_AR.md) · [Prayer evidence](PRAYER_TIME_VALIDATION.md) · [Signing recovery](ANDROID_SIGNING_RECOVERY.md)
+
+### Earlier assessment retained for history
+
+## Noor Al Qibla · V15 RC2 · build 1502
 
 **NO-GO for public release.** The unchanged public baseline is V14.1 build 1410 at [the existing URL](https://joyful-mermaid-7e4910.netlify.app/), Git 14063bf. The RC is review-only. No production merge, Netlify promotion, signed V15 distribution, key rotation or store upload. This is a fresh technical assessment by the development assistant, without independent human, scholarly, legal or owner approval.
 

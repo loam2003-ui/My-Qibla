@@ -196,3 +196,7 @@ See [specialist package](RELIGIOUS_CONTENT_AUDIT.md) and [technical comparisons]
 ## RC2 technical recheck
 
 123 tracked IDs remain 96 selected bodies, 18 excerpts and 9 pending. Five supplemental source contexts are recorded separately under the same post IDs in [the reference log](evidence/reference-recheck.txt). They do not promote the excerpts. The previous 106 comparisons reproduced unchanged. For shaq:1 the 52 additional source characters are wiki emphasis and whitespace. Raw equality still fails. Review boundaries and commentary before any status change.
+
+## RC3 · 1503
+
+[Specialist review sheet](RELIGIOUS_REVIEW_PACKAGE_AR.md) and [Rafed index landmarks](evidence/rafed-review.csv) extend the chapter inventory above. The index was retrieved again. Fifteen Munajat headings point to pp. 178–191, with two on p. 187. Location evidence does not establish rights to reproduce a digital edition. All 123 statuses remain unchanged. The new display data are compared against the existing ID, edition reference, review date, completeness and source fields during integrity testing.
