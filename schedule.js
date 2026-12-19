@@ -41,7 +41,7 @@ export function period(times, minute) {
       ? "day"
       : "evening";
 }
-export function schedule(weekday, hijri, tomorrow, phase) {
+export function schedule(weekday, hijri, tomorrow, phase, monthLength) {
   const rows = new Map();
   function add(type, reason, ref) {
     if (!rows.has(type)) rows.set(type, []);
@@ -56,20 +56,28 @@ export function schedule(weekday, hijri, tomorrow, phase) {
     if (month===1 && day===10) add("ashura","قراءة زيارة عاشوراء · ١٠ محرم","ashura");
     // Opens the eligibility guide, never records a completed fast.
     const guide = (label) =>
-      add("fast-guide", label + " · راجع شروط الصوم وموانعه ١٠٦٤–١٠٦٦", "fasting");
-    if (month!==9 && !(month===10 && day===1 || month===12 && day===10)) {
-      if(w===4 || w===5) guide(reason);
-      if(w===3 && day>=11 && day<=17) guide("أول أربعاء في العشر الأواسط");
-      if(w===4 && day<=7) guide("أول خميس من الشهر");
+      add("fast-guide", label + " · راجع شروط الصوم وموانعه ١٠٦٤–١٠٦٧", "fasting");
+    // Conservative suppression on Tashriq as presence in Mina is unknown.
+    const excluded = month === 9 || (month === 10 && day === 1) ||
+      (month === 12 && day >= 10 && day <= 13);
+    if (!excluded) {
+      if (w === 4 || w === 5) guide(reason);
+      if (w === 3 && day >= 11 && day <= 17) guide("أول أربعاء في العشر الأواسط");
+      if (w === 4 && day <= 7) guide("أول خميس من الشهر");
+      if (w === 4 && (day >= 24 || (day === 23 && monthLength === 29)))
+        guide("آخر خميس وفق تقويم التطبيق · تحقّق من نهاية الشهر");
+      // Dates from calendar records, not specified numerically in 1064.
+      if (month === 3 && day === 17) guide("مولد النبي ﷺ وفق تقويم المصدر");
+      if (month === 7 && day === 27) guide("المبعث وفق تقويم المصدر");
+      if(month===12 && day===18) guide("يوم الغدير");
+      if (month === 7) guide("أعمال شهر رجب");
+      if (month === 8) guide("أعمال شهر شعبان");
+      if (month === 1 && [1, 3, 7].includes(day)) guide("أعمال " + day + " محرم");
+      if (month === 11 && day === 25) guide("دحو الأرض");
+      if (month === 12 && day === 24) guide("يوم المباهلة");
+      if (month === 12 && day === 9)
+        guide("عرفة · مع عدم الشك في الهلال وعدم الضعف عن الدعاء");
     }
-    if(month===12 && day===18) guide("يوم الغدير");
-    if (month === 7) guide("أعمال شهر رجب");
-    if (month === 8) guide("أعمال شهر شعبان");
-    if (month === 1 && [1, 3, 7].includes(day)) guide("أعمال " + day + " محرم");
-    if (month === 11 && day === 25) guide("دحو الأرض");
-    if (month === 12 && day === 24) guide("يوم المباهلة");
-    if (month === 12 && day === 9)
-      guide("عرفة · مع عدم الشك في الهلال وعدم الضعف عن الدعاء");
     for (const n of visits[w]) add("visit-" + n, reason, "visit");
     if (w === 5) add("adha", reason + " · الصحيفة ٤٨", "sahifa");
     if (month === 12 && day === 9)

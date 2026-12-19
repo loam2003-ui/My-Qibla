@@ -30,10 +30,10 @@ for (let month = 1; month <= 12; month++)
       assert.equal(
         rows.has("fast-guide"),
         [7, 8].includes(month) ||
-          (month!==9 && !(month===10 && day===1 || month===12 && day===10) && (w===4 || w===5 || w===3 && day>=11 && day<=17)) ||
+          (month!==9 && !(month===10 && day===1 || month===12 && day>=10 && day<=13) && (w===4 || w===5 || w===3 && day>=11 && day<=17)) ||
           (month === 12 && [9, 18, 24].includes(day)) ||
           (month === 1 && [1, 3, 7].includes(day)) ||
-          (month === 11 && day === 25),
+          (month === 11 && day === 25) || (month === 3 && day === 17),
       );
       const night = schedule((w + 6) % 7, {}, date, "evening");
       const dawn=schedule(w,date,{},"dawn");for(const id of ["ram-hamza","ram-baha"]){assert.equal(dawn.has(id),month===9);dawn.delete(id)}assert.deepEqual(night,dawn);
@@ -51,3 +51,21 @@ for (let month = 1; month <= 12; month++)
 console.log(
   "PASS 2520 weekday/date combinations, night boundaries, references and overlaps",
 );
+const reasons = (w,month,day,length) =>
+  (schedule(w,{month,day},{},"day",length).get("fast-guide")||[]).map(x=>x.reason).join("|");
+for(const length of [29,30]) for(let m=1;m<=12;m++) for(let d=1;d<=length;d++){
+  const blocked=m===9 || m===10 && d===1 || m===12 && d>=10 && d<=13;
+  const thu=reasons(4,m,d,length);
+  assert.equal(thu.includes("آخر خميس"),!blocked && d+7>length);
+  assert.equal(thu.includes("أول خميس"),!blocked && d<=7);
+  assert.equal(reasons(3,m,d,length).includes("أول أربعاء"),!blocked && d>=11 && d<=17);
+  for(let w=0;w<7;w++){
+    const r=reasons(w,m,d,length);
+    if(blocked) assert.equal(r,"");
+    assert.equal(r.includes("المبعث"),m===7 && d===27);
+    assert.equal(r.includes("مولد النبي"),m===3 && d===17);
+    if(m===12&&d===9)assert.match(r,/عدم الشك.*عدم الضعف/);
+  }
+}
+assert(!reasons(4,2,23).includes("آخر خميس"));
+console.log("PASS monthly reasons, overlaps, exclusions and dated guides across both lunar month lengths");
