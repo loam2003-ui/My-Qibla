@@ -14,7 +14,7 @@ with TemporaryDirectory() as tmp:
         assert apk.testzip() is None and aab.testzip() is None
         assert b'NoorDevice' in apk.read('classes.dex')
         assert b"PrayerWidget" in apk.read("classes.dex")
-        assert b"1410" in apk.read("assets/public/index.html") and "assets/public/schedule.js" in apk.namelist()
+        assert b"1503" in apk.read("assets/public/index.html") and "assets/public/schedule.js" in apk.namelist()
         for file in Path('www').rglob('*'):
             if not file.is_file(): continue
             name=file.relative_to('www')

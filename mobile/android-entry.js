@@ -123,7 +123,7 @@ function setupReminders() {
         let index = 0;
         for (const [prayer, label] of Object.entries(prayerLabels)) {
           const time = clockValue(data.timings[prayer]);
-          if (time === null) {
+          if (time === null || Math.abs(point.lat) >= 48) {
             index++;
             continue;
           }
@@ -206,6 +206,7 @@ function setupReminders() {
       status.textContent = schedule.length
         ? "تمت جدولة " + schedule.length + " تنبيهات للأسبوع القادم"
         : "لا تنبيهات محددة. اختر نوع التنبيه لكل صلاة.";
+      if (Math.abs(point.lat) >= 48) status.textContent += " · مواقيت العروض العليا تقديرية. عُلّقت تنبيهات الصلوات والأداة لحين التحقق المحلي."; 
     } catch {
       status.textContent =
         "تعذّر تحديث التنبيهات. تحقّق من الاتصال والأذونات وأعد المحاولة.";
