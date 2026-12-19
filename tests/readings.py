@@ -31,7 +31,12 @@ with sync_playwright() as p:
         assert t.locator('#results button').count()==len(matches)
         t.locator('#results button').first.click()
         assert t.text_content('#passage')==matches[0][3]
-        assert t.locator('#reference a').count()==2
+        links=t.locator('#reference > a').evaluate_all("els=>els.map(e=>e.href)")
+        assert len(links)==2 and any("creativecommons.org" in s for s in links)
+        assert any("wikisource.org" in s for s in links)
+        audit=json.loads(Path('admin/audit14.json').read_text())
+        expected=next(r['source'] for r in audit if r['id']==matches[0][0])
+        assert t.locator('#reference .provenance a').get_attribute('href')==expected
         t.get_by_role('button',name='رجوع',exact=True).click()
     print('PASS licensed dataset hash, offline collections, Arabic verse lookup and links')
     browser.close()
