@@ -82,7 +82,7 @@ Three additional unmodified files attributed to Aaqib Azeez / Atcovi under CC0 1
 - https://upload.wikimedia.org/wikipedia/commons/4/43/Chapter_95%2C_At-Tin_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
 - https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_96%2C_Al-Alaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3
 
-Bundled parsers from npm include pdfjs-dist 4.10.38 legacy minified modules (Apache 2.0, vendor/pdf-LICENSE.txt) and fflate 0.8.2 ESM browser module (MIT, vendor/zip-LICENSE.txt). PDF scripting and eval are disabled. EPUB imports use the reading spine and plain text, without active markup. Scanned PDFs have no OCR. Personal files are never published by the catalog.
+Bundled parsers from npm include pdfjs-dist 4.10.38 legacy minified modules (Apache 2.0, vendor/pdf-LICENSE.txt) and fflate 0.8.4 ESM browser module (MIT, vendor/zip-LICENSE.txt). PDF scripting and eval are disabled. EPUB imports use the reading spine and plain text, without active markup. Scanned PDFs have no OCR. Personal files are never published by the catalog.
 
 ## V13.1 · source and permission record
 
