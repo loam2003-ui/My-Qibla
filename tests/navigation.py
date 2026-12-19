@@ -27,8 +27,8 @@ with sync_playwright() as p:
   t.wait_for_selector('#passage')
   assert 'مقطع' in t.inner_text('#heading')
   if len(sys.argv)<3:
-   t.click("#reference summary")
-   assert t.inner_text("#passage") in t.inner_text("#reference details div")
+   t.click("#reference details:not(.provenance) summary")
+   assert t.inner_text("#passage") in t.inner_text("#reference details:not(.provenance) div")
   t.click('#return14 button')
   assert t.is_visible('#dailyView')
  t.click('#navPrayers')

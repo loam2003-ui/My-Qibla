@@ -149,3 +149,14 @@ body:has(#return14:not([hidden])) main {
 #directQada {width:100%;padding:12px;color:inherit;border:1px solid #b99854;border-radius:12px;background:transparent}
 html:has(#nl-badge-frame) #return14 {bottom:calc(85px + var(--host-space) + env(safe-area-inset-bottom))}
 body:has(#return14:not([hidden])) main {padding-bottom:calc(235px + var(--host-space,0px) + env(safe-area-inset-bottom))}
+
+/* Keep native click, keyboard activation, scrolling and pinch zoom. */
+:is(#dhikrTap,#dhikrUndo,#dhikrReset,#rTap,#rUndo,#rReset,#owed button,#return14 button,.task14 button) {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+#dhikrProgress, #dhikrCount, #rProgress {font-variant-numeric:tabular-nums}
+#dhikrTap, #rTap {overflow-anchor:none}

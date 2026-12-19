@@ -22,5 +22,8 @@ with sync_playwright() as p:
   if t.is_visible('#latitudeNotice'):assert 'المغرب' in t.inner_text('#latitudeNotice')
   assert t.inner_text('[data-key="Fajr"] .prayer-time')==r['Fajr']
   assert t.inner_text('[data-key="Maghrib"] .prayer-time')==t.evaluate("s=>adjustTime(s,maghribAdjustment)",r['Maghrib'])
+  if abs(float(r['lat']))>=48:
+   t.evaluate('nextPrayer()')
+   assert t.inner_text('#countdown')=='--:--:--'
   print(r['city'],r['date'],'PASS fixture display and latitude notice',flush=True)
   t.close()

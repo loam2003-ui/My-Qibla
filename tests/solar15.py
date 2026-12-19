@@ -20,7 +20,8 @@ def compare(r):
   h,minute=map(int,r[field].split(':'))
   out.append(round((60*h+minute-observed+720)%1440-720,1))
  return out
-with open('evidence/locations.csv') as f,open('evidence/solar-deltas.csv','w',newline='') as g:
+with open('evidence/seasonal.csv') as f,open('evidence/seasonal-deltas.csv','w',newline='') as g:
  w=csv.writer(g,lineterminator='\n')
  w.writerow('City Date Fajr Sunrise Dhuhr Sunset Maghrib Isha'.split())
- for row in csv.DictReader(f):w.writerow(compare(row))
+ for row in csv.DictReader(f):
+  if row['Isha']:w.writerow(compare(row))

@@ -1,3 +1,4 @@
+import { provenance } from "./data/provenance.js";
 import { postSections } from "./data/post.js";
 import { icon } from "./icons.js";
 import { flow } from "./flow.js";
@@ -269,6 +270,7 @@ function update(x) {
       return link;
     }),
   );
+  provenance(el("reference"), id, null, x[5] != null);
   if (Object.hasOwn(postSections, id)) {
     const details = document.createElement("details");
     const label = document.createElement("summary");

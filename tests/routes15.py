@@ -23,7 +23,7 @@ with sync_playwright() as p:
   const link=[...el("results").children].find(x=>x.textContent===title);
   if(!link)throw Error(id);
   link.click();
-  if(el("passage").textContent!==text || el('reference').querySelectorAll('a').length<2)throw Error('reference '+id);
+  if(!el('reference').querySelector('.provenance') || el("passage").textContent!==text || el('reference').querySelectorAll('a').length<2)throw Error('reference '+id);
   el('searchTab').click();
  }
  }""",json.load(open('data/selections.json')))

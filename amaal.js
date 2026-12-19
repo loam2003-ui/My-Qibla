@@ -365,7 +365,8 @@ export function amaal({ section, find, open, tool, audio, book }) {
   function adjust(p, n) {
     p.count = Math.max(0, Math.min(p.goal, n));
     save();
-    render();
+    // The dashboard is hidden while counting. Refresh on navigation or completion.
+    if (active?.p !== p || !isCounter(p) || p.count === p.goal) render();
   }
   let editing;
   const type = el("type14"),
@@ -431,7 +432,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
     render();
   }
   function stop() {
-    if (active && isCounter(active.p)) dhikrRender();
+    if (active && isCounter(active.p)) { dhikrRender(); render(); }
     active = null;
     bar.hidden = true;
     bar.replaceChildren();
@@ -440,7 +441,12 @@ export function amaal({ section, find, open, tool, audio, book }) {
     if (!active) return;
     const { p } = active;
     bar.hidden = false;
-    bar.replaceChildren(node("span", p.title + " · " + p.count + "/" + p.goal));
+    const status = p.title + " · " + p.count + "/" + p.goal;
+    if (isCounter(p) && bar.firstElementChild?.tagName === "SPAN") {
+      bar.firstElementChild.textContent = status;
+      return;
+    }
+    bar.replaceChildren(node("span", status));
     if (!isCounter(p))
       bar.append(
         button(

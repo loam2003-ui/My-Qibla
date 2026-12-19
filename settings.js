@@ -181,6 +181,37 @@
   const orderBox = document.createElement("div");
   orderBox.id = "homeOrder";
   root.append(orderBox);
+  // Display-only comparison. Unauthenticated files never set alarms or ritual boundaries.
+  const comparison=document.createElement("details");
+  comparison.innerHTML = `<summary>مقارنة جدول محلي</summary>
+    <p>اختر جدول JSON من جهة محلية تثق بها. المقارنة على هذا الجهاز فقط، لا نتحقق من الجهة ولا نغير الحساب أو التنبيهات. أوقات الملف قبل أي تعديل.</p>
+    <label>ملف المواقيت <input type="file" accept=".json" /></label>
+    <output aria-live="polite"></output>
+    <a href="https://www.sistani.org/arabic/book/23720/4623/" rel="noopener noreferrer" target="_blank">منهاج الصالحين · المواقيت</a>`;
+  root.append(comparison);
+  const output=comparison.querySelector("output");
+  window.addEventListener("noor-location",()=>output.replaceChildren());
+  comparison.querySelector("input").onchange=async e=>{
+    const file=e.target.files[0];
+    e.target.value="";
+    output.replaceChildren();
+    if(!file)return;
+    try{
+      if(file.size>150000)throw Error();
+      const {source,zone,lat,lon,days}=JSON.parse(await file.text());
+      const date=new Date().toLocaleDateString("sv-SE");
+      if(!position || lat!==position.lat || lon!==position.lon ||
+        zone!==Intl.DateTimeFormat().resolvedOptions().timeZone ||
+        typeof source!=="string" || !source.trim() || source.length>120 ||
+        !days?.[date])throw Error();
+      const rows=["Fajr","Sunrise","Dhuhr","Asr","Sunset","Maghrib","Isha"].map(k=>{
+        const value=days[date][k];
+        if(typeof value!=="string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value))throw Error();
+        return (prayerNames.ar[k]||"الغروب")+" "+value;
+      });
+      output.textContent=[source,date,zone,...rows].join(" · ");
+    }catch{output.textContent="تعذّر التحقق من الملف أو الموقع أو المنطقة الزمنية أو تاريخ اليوم."}
+  };
   function renderHome() {
     const labels = {
       hero: "الصلاة التالية",
@@ -340,11 +371,11 @@
       local = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const high = Math.abs(position.lat) >= 48;
     const warning = high
-      ? "تنبيه للعروض العليا: قد تُعدّل أوقات الفجر والمغرب والعشاء بنسبة من الليل فتختلف عن العلامات المحلية. راجع الجهة الشرعية المحلية. "
+      ? "تنبيه للعروض العليا: قد تُعدّل أوقات الفجر والمغرب والعشاء بنسبة من الليل فتختلف عن العلامات المحلية. راجع الجهة الشرعية المحلية. أوقفنا العدّ التنازلي وتنبيهات الصلاة داخل الصفحة احتياطاً. "
       : "";
     $("latitudeNotice").textContent=warning;
     $("latitudeNotice").hidden=!high;
-    box.textContent = warning + "المواقيت حسابات فلكية تقريبية وليست فتوى.";
+    box.textContent = warning + "المواقيت حسابات فلكية تقريبية وليست فتوى. الإمساك تنبيه تقديري، تحقّق من الفجر محلياً.";
     const adjusted = (timings) =>
       Object.fromEntries(
         ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].map((key) => {
@@ -372,10 +403,11 @@
       publish({
         date: day.toLocaleDateString("sv-SE"),
         zone: local,
+        uncertain: high,
         times: adjusted(data.timings),
       });
       loaded = day.toDateString();
-      scheduled = displayedPrayers
+      scheduled = high ? [] : displayedPrayers
         .filter(
           (x) => $("alert" + x.key) && clockValue(data.timings[x.key]) !== null,
         )
