@@ -1,3 +1,4 @@
+import { provenance } from "./data/provenance.js";
 import { editions } from "./data/editions.js";
 import { references } from "./data/references.js";
 import { button, el, get, put, normalize } from "./ui.js";
@@ -88,7 +89,7 @@ export function shelf(section, items, audio, readItem) {
       category: genres[5],
       chapters: items
         .filter((x) => x[0].match(b.prefix))
-        .map((x) => [x[1], x[3], x[4]]),
+        .map((x) => [x[1], x[3], x[4], x[0]]),
     }))
     .filter((b) => b.chapters.length);
   const additions = editions.map(([id,title,author,scope,rev,genre,chapters]) => ({
@@ -349,6 +350,7 @@ export function shelf(section, items, audio, readItem) {
       [b.attribution, b.license, b.source].filter(Boolean).join(" · ");
     if (b.license === "CC BY-SA 4.0")
       el("bookCredit").replaceChildren(b.attribution+" · ",link("المصدر ↗",b.source)," · ",link(b.license,"https://creativecommons.org/licenses/by-sa/4.0/"));
+    if (!b.personal) provenance(el("bookCredit"), b.chapters[i][3] || b.id+":"+(i+1), b.author);
     el("annotation").value = state.notes[id] || "";
     el("annotation").oninput = (e) => {
       if (e.target.value) state.notes[id] = e.target.value;

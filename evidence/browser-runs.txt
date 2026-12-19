@@ -1,0 +1,31 @@
+navigation chromium 0
+upgrade 14063bf 0
+navigation webkit 0
+dynamic chromium 0
+upgrade 48ee647 0
+routines 0
+dynamic webkit 0
+upgrade bb754e5 0
+amaal 0
+mobile 0
+settings 1
+readings 0
+backup 0
+amaal webkit 0
+reopen 0
+dashboard 0
+dashboard webkit 0
+digital 0
+providers 0
+digital webkit 0
+upgrade 513640f 0
+providers webkit 0
+upgrade ba987ac 0
+upgrade e995af7 0
+upgrade 6ef8aec 0
+upgrade 7278cb6 0
+upgrade 54d48c0 0
+upgrade fa1a399 0
+upgrade 3cb5aca 0
+upgrade 2a3bbb5 0
+upgrade d9c46cd 0

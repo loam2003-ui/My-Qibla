@@ -234,7 +234,13 @@ export function amaal({ section, find, open, tool, audio, book }) {
     stamp = context();
     const next = shift(today, 1),
       previous = shift(today, -1);
-    const rules = schedule(date(today).getDay(), h(today), h(next), phase);
+    const currentDate = h(today);
+    let length;
+    if (currentDate.day === 23 && date(today).getDay() === 4) {
+      length = currentDate.local ? window.localMonth(date(shift(today, 7)))?.day === 30 ? 30 : 29
+        : h(shift(today, 7)).day === 1 ? 29 : 30;
+    }
+    const rules = schedule(date(today).getDay(), currentDate, h(next), phase, length);
     const prayerNames=["الصبح","الظهر","العصر","المغرب","العشاء"];
     const reached=["Fajr","Dhuhr","Asr","Maghrib","Isha"].indexOf(prayer);
     if (phase!=="unknown") for(let i=0;i<=reached;i++) {
@@ -359,7 +365,8 @@ export function amaal({ section, find, open, tool, audio, book }) {
   function adjust(p, n) {
     p.count = Math.max(0, Math.min(p.goal, n));
     save();
-    render();
+    // The dashboard is hidden while counting. Refresh on navigation or completion.
+    if (active?.p !== p || !isCounter(p) || p.count === p.goal) render();
   }
   let editing;
   const type = el("type14"),
@@ -425,7 +432,7 @@ export function amaal({ section, find, open, tool, audio, book }) {
     render();
   }
   function stop() {
-    if (active && isCounter(active.p)) dhikrRender();
+    if (active && isCounter(active.p)) { dhikrRender(); render(); }
     active = null;
     bar.hidden = true;
     bar.replaceChildren();
@@ -434,7 +441,12 @@ export function amaal({ section, find, open, tool, audio, book }) {
     if (!active) return;
     const { p } = active;
     bar.hidden = false;
-    bar.replaceChildren(node("span", p.title + " · " + p.count + "/" + p.goal));
+    const status = p.title + " · " + p.count + "/" + p.goal;
+    if (isCounter(p) && bar.firstElementChild?.tagName === "SPAN") {
+      bar.firstElementChild.textContent = status;
+      return;
+    }
+    bar.replaceChildren(node("span", status));
     if (!isCounter(p))
       bar.append(
         button(
@@ -824,8 +836,8 @@ export function amaal({ section, find, open, tool, audio, book }) {
       );
     if (r.fast)
       box.append(
-        node("p", "يُستحبّ " + r.fast + " لمن يصحّ منه صوم التطوع."),
-        link("منهاج الصالحين · ١٠٦٤", fasting),
+        node("p", r.fast + " · تحقّق من الهلال وشروط التطوع وموانعه أولاً. راجع دليل الشهر."),
+        link("منهاج الصالحين · ١٠٦٤–١٠٦٧", fasting),
       );
     box.append(node("p", "خيارات شخصية لليوم، لا أعمال مخصوصة بالمناسبة."));
     const specific = { "12-9": "arafa", "12-10": "adha" }[r.key];

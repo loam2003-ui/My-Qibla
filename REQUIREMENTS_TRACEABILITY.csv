@@ -1,0 +1,234 @@
+﻿Requirement ID,Original requirement (condensed),Implementation status,Module,Verification method,Test evidence,Remaining gap,Risk,Recommended corrective action
+V11-001,Two-column worship dashboard,Passed,library,Browser regression,tests/dashboard.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-002,Separate Quran and worship categories,Passed,library,Browser regression,tests/dashboard.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-003,Continue reading exact saved verse,Passed,library,Browser regression,tests/dashboard.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-004,Continuous Quran navigation,Passed,library,Browser regression,tests/dashboard.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-005,Adjustable Quran font,Passed,library,Browser regression,tests/routes15.py and evidence/extra-runs.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-006,Quran night mode,Passed,library,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-007,Five daily counter selections including Isha,Passed,library,Browser regression,tests/dashboard.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-008,Arabic normalized verse search,Passed,reader,Browser regression,tests/readings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-009,Read licensed collections offline,Passed,reader,Browser regression,tests/readings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-010,Expose source links on licensed reader pages,Passed,reader,Browser regression,tests/routes15.py and evidence/extra-runs.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-011,Favorites and bookmarks,Passed,worship,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-012,Prayer counter and undo,Passed,worship,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-013,Qibla view,Passed,worship,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-014,Electronic Tasbih,Passed,worship,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-015,Calendar navigation,Passed,worship,Browser regression,tests/mobile.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V11-016,Daily goals,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-017,Reading history,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-018,Sharing supplications,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-019,Morning and evening remembrance,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-020,Arabic localization throughout,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-021,Unified icons,Partially implemented,reader,Inspection,"library.js, icons.js, data/readings.js",No full device or corpus coverage,P2,Exercise native sharing and all locales
+V11-022,Correct project README,Not independently verified,distribution,Historical review,DEVELOPMENT_STATUS.md,Original preview and prior releases not replayed,P2,Archive release artifacts under owner control
+V11-023,Private iPhone preview,Not independently verified,distribution,Historical review,DEVELOPMENT_STATUS.md,Original preview and prior releases not replayed,P2,Archive release artifacts under owner control
+V11-024,Preserve former production rollback,Not independently verified,distribution,Historical review,DEVELOPMENT_STATUS.md,Original preview and prior releases not replayed,P2,Archive release artifacts under owner control
+V12-025,Byte-identical approved Tanzil Quran,Passed,Quran,Binary comparison,evidence/checks.txt and tests/reopen.py,No independent religious certification,P1,Keep hash pinned
+V12-026,Preserve offline Quran,Passed,Quran,Binary comparison,evidence/checks.txt and tests/reopen.py,No independent religious certification,P1,Keep hash pinned
+V12-027,Keep attribution,Passed,Quran,Binary comparison,evidence/checks.txt and tests/reopen.py,No independent religious certification,P1,Keep hash pinned
+V12-028,Resume exact Quran location after restart offline,Passed,reader,Browser regression,tests/reopen.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-029,Encrypted backup and restore,Passed,backup,Browser regression,tests/backup.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-030,Reject tampering and wrong password,Passed,backup,Browser regression,tests/backup.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-031,Preserve unrelated storage,Passed,backup,Browser regression,tests/backup.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-032,"Restore favorites, marks, Qada and history",Passed,backup,Browser regression,tests/backup.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-033,"All 114 surahs, 30 juz and individual verse routes",Partially implemented,reader,Inventory,"tests/routes15.py, tests/dashboard.py and evidence/extra-runs.txt",Not every navigation action executed,P1,Run exhaustive index traversal
+V12-034,Authorized English and French book translations,Not implemented,translation,Inventory,SOURCES.md,Optional translations absent,P3,Retain Arabic pending rights
+V12-035,Record Qada counts including Ayat and fasting,Passed,tools,Browser regression,tests/workflows15.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-036,Personal Khatma tracking,Passed,tools,Browser regression,tests/workflows15.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-037,Group Khatma assignments on one device,Passed,tools,Browser regression,tests/workflows15.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-038,Islamic will preview without local persistence,Passed,tools,Browser regression,tests/workflows15.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-039,Printable PDF will,Partially implemented,tools,Inspection,"tools.js, tests/workflows15.py, RELIGIOUS_CONTENT_AUDIT.md","No signed legal or jurisprudential review, print dialogue untested",P1,Specialist review and device print
+V12-040,Step-by-step night prayer,Partially implemented,tools,Inspection,"tools.js, tests/workflows15.py, RELIGIOUS_CONTENT_AUDIT.md","No signed legal or jurisprudential review, print dialogue untested",P1,Specialist review and device print
+V12-041,Quran Istikhara guidance,Partially implemented,tools,Inspection,"tools.js, tests/workflows15.py, RELIGIOUS_CONTENT_AUDIT.md","No signed legal or jurisprudential review, print dialogue untested",P1,Specialist review and device print
+V12-042,Calendar suggested actions,Partially implemented,tools,Inspection,"tools.js, tests/workflows15.py, RELIGIOUS_CONTENT_AUDIT.md","No signed legal or jurisprudential review, print dialogue untested",P1,Specialist review and device print
+V12-043,Religious reminders,Partially implemented,tools,Inspection,"tools.js, tests/workflows15.py, RELIGIOUS_CONTENT_AUDIT.md","No signed legal or jurisprudential review, print dialogue untested",P1,Specialist review and device print
+V12-044,Secure multi-device group Khatma synchronization,Not implemented,tools,Inspection,tools.js,Local coordinator only,P2,Describe as local and withhold sync
+V12-045,Automatic dark appearance,Passed,settings,Browser regression,tests/settings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-046,Reorder home cards,Passed,settings,Browser regression,tests/settings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-047,Hidden Fajr keeps countdown,Passed,settings,Browser regression,tests/settings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-048,Independent Maghrib adjustment,Passed,settings,Browser regression,tests/settings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-049,Offline imported audio persistence,Passed,settings,Browser regression,tests/settings.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V12-050,Light/dark across all screens,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-051,Prayer card colors,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-052,Prayer card font size,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-053,Hide or show every prayer,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-054,Per-prayer ±60 adjustments,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-055,Personal Adhan preview and import,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-056,Custom reminder time and content,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-057,Per-prayer alert modes,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-058,Hijri adjustment,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-059,Lunar occasion alerts,Partially implemented,personalization,Mixed review,"settings.js, tests/settings.py, tests/routines.py",Some combinations and platform delivery untested,P2,Complete DEVICE_TEST_PLAN.md
+V12-060,Reliable Android background alarms,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-061,"Full Adhan, short, silent and vibration",Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-062,Android widget countdown,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-063,Lock-screen prayer details,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-064,Android 10+ upgrade,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-065,GPS and camera,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-066,Compass calibration,Not independently verified,alerts,Native fixture,DEVICE_TEST_PLAN.md and mobile/test-schedule.mjs on v15-android-rc,No hardware evidence,P1,Require hardware signoff
+V12-067,Closed iPhone PWA prayer notifications,Not implemented,iOS,Inspection,"settings.js, sw.js",No push backend or native iOS binary,P2,Withhold claims
+V12-068,Native iPhone widgets,Not implemented,iOS,Inspection,"settings.js, sw.js",No push backend or native iOS binary,P2,Withhold claims
+V12-069,Licensed full Adhan library,Partially implemented,audio,Inspection,audio.js and tests/rights.mjs,"Some content link-only, complete licensing and hardware review pending",P2,Check per-track terms and devices
+V12-070,Authorized offline recordings,Partially implemented,audio,Inspection,audio.js and tests/rights.mjs,"Some content link-only, complete licensing and hardware review pending",P2,Check per-track terms and devices
+V12-071,Manage downloaded audio,Partially implemented,audio,Inspection,audio.js and tests/rights.mjs,"Some content link-only, complete licensing and hardware review pending",P2,Check per-track terms and devices
+V12-072,Listening statistics,Partially implemented,audio,Inspection,audio.js and tests/rights.mjs,"Some content link-only, complete licensing and hardware review pending",P2,Check per-track terms and devices
+V12-073,Streaming controls,Partially implemented,audio,Inspection,audio.js and tests/rights.mjs,"Some content link-only, complete licensing and hardware review pending",P2,Check per-track terms and devices
+V13-074,Visible build number,Passed,delivery,Upgrade simulation,tests/upgrade.py and evidence/final-browser.txt,Standalone iOS excluded,P1,Repeat on physical installation
+V13-075,Check for updates,Passed,delivery,Upgrade simulation,tests/upgrade.py and evidence/final-browser.txt,Standalone iOS excluded,P1,Repeat on physical installation
+V13-076,Preserve unrelated caches and bookmarks on upgrade,Passed,delivery,Upgrade simulation,tests/upgrade.py and evidence/final-browser.txt,Standalone iOS excluded,P1,Repeat on physical installation
+V13-077,Offline EPUB import,Passed,shelf,Browser regression,tests/digital.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V13-078,Book notes and marks,Passed,shelf,Browser regression,tests/digital.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V13-079,Chapter navigation,Passed,shelf,Browser regression,tests/digital.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V13-080,Audio playback during navigation,Passed,shelf,Browser regression,tests/digital.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V13-081,Playlist and resume,Passed,shelf,Browser regression,tests/digital.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V13-082,Seven subject categories,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-083,Book covers and verified author profiles,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-084,Full-text search across books,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-085,PDF and structured text imports,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-086,Reading progress,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-087,Book font and theme,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-088,100+ book expansion capacity,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-089,Offline licensed books,Partially implemented,library,Catalog review,"shelf.js, imports.js, tests/digital.py","Partial local editions, file and scale coverage incomplete",P2,Test large authorized fixtures and missing metadata
+V13-090,Nahj al-Balagha,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-091,Al-Kafi,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-092,Tafsir Al-Mizan,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-093,Tafsir Al-Amthal,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-094,Minhaj al-Salihin,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-095,Al-Irshad,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-096,Al-Ghadir,Blocked,catalog,Rights review,SOURCES.md and admin/v131-rights.json,Complete authorized in-app editions not verified,P2,Obtain edition and distribution grant
+V13-097,Latmiyat,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-098,Supplications and Munajat,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-099,Ziyarat,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-100,Nasheeds,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-101,Mawalid,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-102,Quran recitations,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-103,Lectures and Majalis,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-104,Adhan,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-105,Latest releases,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-106,Downloads and favorites,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-107,Lebanese and Iraqi directory,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-108,Artist countries and biographies,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-109,Albums and release dates,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-110,Occasion filters,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-111,Follow and favorites,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-112,Global search,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-113,Personal audio imports,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-114,Quality selection,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-115,Sleep timer,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-116,"Repeat, shuffle, speed and seek",Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-117,Listening history,Partially implemented,audio,Mixed review,"audio.js, shelf.js, tests/providers.py and tests/digital.py","Player and catalog coverage varies by provider, category and track",P2,"Confirm metadata, test provider-specific controls and hide empty claims"
+V13-118,Synchronized verified supplication text,Not independently verified,audio,Inventory,tests/rights.mjs,"Targets not acceptance counts, timings missing",P2,Use authorized timed media and stress fixtures
+V13-119,100 reciters and 1000 Latmiyat load test,Not independently verified,audio,Inventory,tests/rights.mjs,"Targets not acceptance counts, timings missing",P2,Use authorized timed media and stress fixtures
+V13-120,200 supplications and 200 nasheeds scale test,Not independently verified,audio,Inventory,tests/rights.mjs,"Targets not acceptance counts, timings missing",P2,Use authorized timed media and stress fixtures
+V13-121,Lock screen media controls,Not independently verified,audio,Platform review,DEVICE_TEST_PLAN.md,OS dependent,P2,Test interruption and resume
+V13-122,Background playback,Not independently verified,audio,Platform review,DEVICE_TEST_PLAN.md,OS dependent,P2,Test interruption and resume
+V13-123,Retain Ali Hjeij and Yahya Afara embeds,Partially implemented,providers,Provider tests,tests/providers.py and tests/rights.mjs,"Third-party rights, privacy and live availability require owner review",P1,Recheck terms before promotion
+V13-124,Prevent offline copying of embed-only media,Partially implemented,providers,Provider tests,tests/providers.py and tests/rights.mjs,"Third-party rights, privacy and live availability require owner review",P1,Recheck terms before promotion
+V13-125,Owner role check,Passed,admin,Authorization tests,"tests/catalog.mjs, tests/owner141.py",Local harness only,P1,Recheck live owner deployment without publishing
+V13-126,Review before publication,Passed,admin,Authorization tests,"tests/catalog.mjs, tests/owner141.py",Local harness only,P1,Recheck live owner deployment without publishing
+V13-127,Reject unsafe URLs and duplicate records,Passed,admin,Authorization tests,"tests/catalog.mjs, tests/owner141.py",Local harness only,P1,Recheck live owner deployment without publishing
+V13-128,Independent dynamic catalog,Partially implemented,admin,Read-only review,admin/README.md and admin/owner.mjs,No live write exercised,P1,Rehearse with isolated owner catalog
+V13-129,"CRUD for authors, books, artists, tracks, albums, categories, occasions and featured records",Partially implemented,admin,Read-only review,admin/README.md and admin/owner.mjs,No live write exercised,P1,Rehearse with isolated owner catalog
+V13-130,Per-record attribution and licensing,Partially implemented,admin,Read-only review,admin/README.md and admin/owner.mjs,No live write exercised,P1,Rehearse with isolated owner catalog
+V13-131,Authorized feed review queue,Partially implemented,admin,Read-only review,admin/README.md and admin/owner.mjs,No live write exercised,P1,Rehearse with isolated owner catalog
+V14-132,Tasbih 34/33/33 and automatic transitions,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-133,Undo counter and recover unfinished count,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-134,Explicit reading confirmation,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-135,"Quran 1,112 and 2:255 routes",Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-136,"Istighfar, Salawat and fourfold counters",Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-137,Qada and audio shortcuts,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-138,Return to daily dashboard,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-139,Alternative calendar dates,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-140,Confirmed local month start,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-141,Midnight rollover,Passed,daily,Browser regression,tests/amaal.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-142,Weekday personal routine,Passed,routines,Browser regression,tests/routines.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-143,Foreground reminder,Passed,routines,Browser regression,tests/routines.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-144,Time zone rollover,Passed,routines,Browser regression,tests/routines.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-145,Historical activity snapshots,Passed,routines,Browser regression,tests/routines.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-146,Hijri adjustment,Passed,routines,Browser regression,tests/routines.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-147,Local Maghrib and Fajr transitions,Passed,schedule,Browser regression,tests/dynamic.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-148,Deduplicate Friday and Qadr,Passed,schedule,Browser regression,tests/dynamic.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-149,Four Qadr Quran routes,Passed,schedule,Browser regression,tests/dynamic.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-150,Offline night history in Chromium,Passed,schedule,Browser regression,tests/dynamic.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14-151,Seven weekday rule sets,Passed,schedule,Synthetic rules,tests/schedule.mjs and evidence/checks.txt,"Logic only, no scholarly validation",P1,Have schedule reviewed
+V14-152,All twelve month branches,Passed,schedule,Synthetic rules,tests/schedule.mjs and evidence/checks.txt,"Logic only, no scholarly validation",P1,Have schedule reviewed
+V14-153,Overlapping documented rules,Passed,schedule,Synthetic rules,tests/schedule.mjs and evidence/checks.txt,"Logic only, no scholarly validation",P1,Have schedule reviewed
+V14-154,Annual and monthly views,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-155,Upcoming occasions,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-156,Category filters,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-157,Personal events,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-158,Advance reminders,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-159,Disputed dates and references,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-160,Local confirmed month entry,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-161,Occasion-specific related books and audio,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-162,Add occasion actions to personal schedule,Partially implemented,calendar,Review,"CALENDAR.md, tests/amaal.py, amaal.js",Historical alternatives and linked resources incomplete,P1,Verify event by event
+V14-163,Hide and reorder tasks,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-164,Configure goals and schedules,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-165,Historic correction,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-166,Weekly and monthly percentages,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-167,All-module synchronization,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-168,Autogenerated date-specific practices,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-169,Raja distinction,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14-170,Recommended prayer steps,Partially implemented,daily,Review,"amaal.js, schedule.js and SCHEDULING.md","Independent counter sessions not universally linked, no full scholarly classifications",P1,Test all transitions and review classifications
+V14.1-171,Permanent independent Daily tab,Passed,navigation,Browser regression,tests/navigation.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14.1-172,Six bottom navigation labels,Passed,navigation,Browser regression,tests/navigation.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14.1-173,Home progress synchronization,Passed,navigation,Browser regression,tests/navigation.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14.1-174,Five prayer reading routes,Passed,navigation,Browser regression,tests/navigation.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14.1-175,Direct Qada shortcut,Passed,navigation,Browser regression,tests/navigation.py and evidence/final-browser.txt,Limited to the named fixtures,P2,Repeat on release binaries
+V14.1-176,Remove overlapping Netlify badge,Partially implemented,hosting,Live baseline,"DEVELOPMENT_STATUS.md 1410, tests/navigation.py","Host frame remains, candidate not deployed",P2,Retest supported clearance on device
+V14.1-177,Owner-only audit report,Passed,integrity,Checks,evidence/checks.txt,Automated consistency only,P1,Maintain independent review record
+V14.1-178,"Check source metadata, checksums, calendar links and scheduling rules",Passed,integrity,Checks,evidence/checks.txt,Automated consistency only,P1,Maintain independent review record
+V14.1-179,Full Mafatih and Baqiyat,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-180,All 15 Munajat,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-181,Ahad,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-182,Nudba,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-183,Sabah,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-184,Simat,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-185,Faraj,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-186,Warith,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-187,Amin Allah,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-188,Ale Yasin,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-189,Jami’a opening,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-190,Five full prayer-specific sequences,Blocked,content,Review,AUDIT.md and SOURCES.md,"Source, scope or rights unresolved",P1,Obtain licensed edition and specialist comparison
+V14.1-191,Full weekday supplications and visits,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-192,Kumayl,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-193,Tawassul,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-194,Ashura,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-195,Al-Sahifa 54,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-196,Post-prayer selections,Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-197,"Tasbih, Istighfar, Salawat and fourfold formulas",Partially implemented,content,Comparison,evidence/source-comparison.txt and admin/audit14.json,Selected body matching does not validate all variants or instructions,P1,Sign off each edition
+V14.1-198,Beginning of month,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-199,Thursday and Friday,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-200,Muharram and Ashura,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-201,Safar and Arbaeen,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-202,Fatimiyya,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-203,Rajab and Raghaib,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-204,Mabaath,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-205,Sha’ban 15,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-206,Ramadan daily and Qadr,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-207,Fitr,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-208,Dahw,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-209,Dhu al-Hijja first ten,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-210,Arafah,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-211,Adha,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-212,Ghadir,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V14.1-213,Mubahala,Partially implemented,monthly,Coverage,CALENDAR.md and SCHEDULING.md,Selected associations or calendar only,P1,Withhold comprehensive coverage claims
+V15-214,Correct overnight countdown across DST,Passed,validation,Browser clock,tests/countdown15.py and evidence/countdown.txt,Toronto synthetic times only,P1,Test travel and background wake
+V15-215,Independent city prayer times,Partially implemented,validation,City fixtures,tests/solar15.py and evidence/solar-deltas.csv,"Independent geometry check, no local religious approval",P1,Obtain independent timetables and field measurements
+V15-216,Local high latitude jurisprudence,Not independently verified,validation,City fixtures,evidence/locations.csv,Provider and geometry checks only,P1,Obtain independent timetables and field measurements
+V15-217,Actual magnetic heading,Not independently verified,validation,City fixtures,evidence/locations.csv,Provider and geometry checks only,P1,Obtain independent timetables and field measurements
+V15-218,Owner-controlled signing recovery,Blocked,release,Gate,RELEASE_CHECKLIST.md,No owner attestation,P1,Complete witnessed evidence
+V15-219,Physical acceptance,Blocked,release,Gate,RELEASE_CHECKLIST.md,No owner attestation,P1,Complete witnessed evidence
+V15-220,Owner approval,Blocked,release,Gate,RELEASE_CHECKLIST.md,No owner attestation,P1,Complete witnessed evidence
+V15-221,Every button and route,Failed,release,Acceptance,RELEASE_READINESS.md,Insufficient evidence to accept,P1,Close review gates
+V15-222,All required core workflows,Failed,release,Acceptance,RELEASE_READINESS.md,Insufficient evidence to accept,P1,Close review gates
+V15-223,Scholarly verification,Failed,release,Acceptance,RELEASE_READINESS.md,Insufficient evidence to accept,P1,Close review gates
+V15-224,Complete content rights,Failed,release,Acceptance,RELEASE_READINESS.md,Insufficient evidence to accept,P1,Close review gates
+V15-225,Free access without mandatory accounts,Partially implemented,product,Inspection,SECURITY_PRIVACY_REVIEW.md,External hosts and OS behavior remain outside direct control,P1,Review provider disclosures
+V15-226,No app-controlled advertising,Partially implemented,product,Inspection,SECURITY_PRIVACY_REVIEW.md,External hosts and OS behavior remain outside direct control,P1,Review provider disclosures
+V15-227,Private local records,Partially implemented,product,Inspection,SECURITY_PRIVACY_REVIEW.md,External hosts and OS behavior remain outside direct control,P1,Review provider disclosures
+V15-228,Reconcile live deployment and main documentation,Partially implemented,release,Netlify published SHA and 72 asset checks,evidence/production-rc2.txt,Main docs pending,P2,Review isolated documentation patch
+V15-229,Monthly fasting pattern and overlap,Passed,schedule,29 and 30 days across all months and entered Thursday 23 in two engines,evidence/rc2-tests.txt,Calendar dates remain provisional,P1,Repeat after any calendar change
+V15-230,Mawlid and Mabath guide reasons,Passed,schedule,All weekdays and 12 months with exact calendar keys,tests/schedule.mjs and evidence/rc2-tests.txt,Limited to named calendar convention,P1,Confirm tradition with specialist
+V15-231,Fasting restrictions and conditions,Partially implemented,tools,Compare 1035 and 1064–67 plus 320px fixture,SCHEDULING.md and evidence/rc2-tests.txt,No individual determination or approved Nowruz rule,P1,Specialist review of conditional guidance
+V15-232,Five post-prayer source contexts,Partially implemented,reader,Exact rendered selections and UI checks,evidence/reference-recheck.txt and tests/navigation.py,Persian instructions and unverified completeness,P1,Review text boundaries and obtain Arabic edition
+V15-233,Alternative historical date verification,Partially implemented,calendar,88 source dates and reciprocal links,evidence/reference-recheck.txt,One feed cannot establish consensus,P1,Review 28 linked records against independent references

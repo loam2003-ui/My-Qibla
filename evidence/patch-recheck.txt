@@ -1,0 +1,8 @@
+settings 0
+countdown15 0
+navigation chromium 0
+navigation webkit 0
+digital 0
+mobile 0
+digital webkit 0
+upgrade 14063bf 0

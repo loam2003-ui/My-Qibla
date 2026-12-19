@@ -17,9 +17,9 @@ def bearing(lat,lon):
  north=z*math.cos(a)-(x*math.cos(b)+y*math.sin(b))*math.sin(a)
  return math.degrees(math.atan2(east,north))%360
 def get(arg):
- (city,lat,lon,zone),month=arg
- day=dt.date(2026,month,21)
- base=[city,lat,lon,day,zone,dt.datetime(2026,month,21,tzinfo=ZoneInfo(zone)).utcoffset(),round(bearing(lat,lon),4)]
+ (city,lat,lon,zone),(month,date)=arg
+ day=dt.date(2026,month,date)
+ base=[city,lat,lon,day,zone,dt.datetime(2026,month,date,tzinfo=ZoneInfo(zone)).utcoffset(),round(bearing(lat,lon),4)]
  url=f'https://api.aladhan.com/v1/timings/{day:%d-%m-%Y}?latitude={lat}&longitude={lon}&method=0&school=0'
  try:
   d=json.loads(subprocess.check_output(['curl','--retry','1','-fsSL','--max-time','18',url]))['data']
@@ -27,8 +27,8 @@ def get(arg):
   ok=meta['method']['id']==0 and meta['timezone']==zone and abs(float(meta['latitude'])-lat)<.001 and abs(float(meta['longitude'])-lon)<.001
   return base+['match' if ok else 'inspect',meta['timezone'],meta['latitudeAdjustmentMethod'],*[t[k] for k in ['Fajr','Sunrise','Dhuhr','Asr','Sunset','Maghrib','Isha']]]
  except Exception:return base+['unavailable']
-with ThreadPoolExecutor(3) as pool:rows=list(pool.map(get,[(c,m) for c in cities for m in [6,12]]))
-with open('evidence/locations.csv','w') as f:
+with ThreadPoolExecutor(3) as pool:rows=list(pool.map(get,[(c,m) for c in cities for m in [(6,21),(12,21),(3,1),(3,8),(3,29),(4,5),(10,4),(10,25),(11,1)]]))
+with open('evidence/seasonal.csv','w') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow('city lat lon date zone offset qibla metadata providerZone highLatitudeMethod Fajr Sunrise Dhuhr Asr Sunset Maghrib Isha'.split());w.writerows(rows)
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=which("chromium"))
@@ -37,4 +37,4 @@ with sync_playwright() as p:
  for name,a,l,z in cities:
   result=t.evaluate('([a,l])=>qibla(a,l)',[a,l])
   assert abs(result-bearing(a,l))<1e-7,name
- print('PASS 10 bearings. Provider metadata matches',sum(r[7]=='match' for r in rows),'of 20')
+ print('PASS 10 bearings. Provider metadata matches',sum(r[7]=='match' for r in rows),'of 90')

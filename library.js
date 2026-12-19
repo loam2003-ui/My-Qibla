@@ -1,3 +1,5 @@
+import { provenance } from "./data/provenance.js";
+import { postSections } from "./data/post.js";
 import { icon } from "./icons.js";
 import { flow } from "./flow.js";
 let session,
@@ -268,6 +270,18 @@ function update(x) {
       return link;
     }),
   );
+  provenance(el("reference"), id, null, x[5] != null);
+  if (Object.hasOwn(postSections, id)) {
+    const details = document.createElement("details");
+    const label = document.createElement("summary");
+    label.textContent = "سياق المقطع من مفاتيح الجنان · النص العربي مع تعليمات فارسية";
+    const section = document.createElement("div");
+    section.lang = "fa";
+    section.style.whiteSpace = "pre-wrap";
+    section.textContent = postSections[id];
+    details.append(label, section);
+    el("reference").append(details);
+  }
   controls();
 }
 function controls() {

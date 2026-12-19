@@ -1,5 +1,11 @@
 # Noor Al Qibla development
 
+## 2026-12-19 · V15 RC2 withheld
+
+Production remains V14.1 build 1410, worker 19.2, Git 14063bf, Netlify 6b2515011335c2293216d810. The build 1401 heading on main describes a previous release. No application release or Android signing changes.
+
+Candidate 53eef18, build 1502, worker 20.1 adds fasting eligibility and dated rules plus five pinned bilingual post-prayer contexts. See [NO-GO report](RELEASE_READINESS.md), [tests](evidence/rc2-tests.txt), [specialist package](RELIGIOUS_CONTENT_AUDIT.md), [owner device plan](DEVICE_TEST_PLAN.md) and [defects](DEFECT_REGISTER.csv). Preserve the production deploy for rollback. Before approval resolve all P1 gates, repeat on a frozen build, check hardware and obtain owner signoff.
+
 ## V14.1 · build 1410 · 2026-12-18
 
 Developed on v14-1-integrity. App f71464f, owner checks and reference audit 14063bf. Production main 14063bf, cache 19.2, Netlify deploy 6b2515011335c2293216d810 at https://joyful-mermaid-7e4910.netlify.app/. All 72 checked runtime/repository files matched after stripping host injection from HTML. Same storage origin. Check for updates in Settings and apply when offered. Leave local storage intact.
@@ -191,3 +197,9 @@ Netlify automatically published 3cb5aca from main as deploy 6b226614d7ef4093d71d
 - Android 1.3.1 code 5, com.loam2003.nooralqibla. Source a27cdaf, packages e7efe67. [GitHub prerelease with APK and AAB links](https://github.com/loam2003-ui/My-Qibla/releases/tag/android-v1.3.1). Both pinned downloads matched SHA256SUMS. Original signing certificate retained. Gradle release, bundletool, signature and package checks passed, including packaged Chromium UI and audio. Standard JAR warnings for self-signed certificate and missing timestamp. No Google Play publication. Test native in-place upgrade, notifications, sensors and iPhone standalone update on hardware.
 - For web rollback, locate deploy 6b24d3138fff77b550e2ce82 in this site's Netlify deploy history, publish it and verify build 1401. Git baseline bb754e5, tested archive SHA-256 085129c4436b0c7418eae8b9fbc37a8bcddcb00048f41c1af4a5ca209172c1b2. Reconcile main before the next deployment. Preserve user storage and signing identity. Android rollback needs a higher version code signed with the original key.
 - Production smoke tests passed in Chromium and WebKit for update status, Friday Dua (1,373 characters), counter, 71 calendar entries, Quran resume at 2:255 and the simulated Ramadan night transition. Chromium also reloaded offline. The live test browser accepted the cloud network proxy certificate via a browser flag. No app certificate settings changed.
+
+## V15 RC1 · build 1501 · acceptance hold
+
+[Start with the acceptance report](RELEASE_READINESS.md). Baseline 14063bf, development handoff 4917944. Candidate branches v15-release-candidate and v15-android-rc. No main push, Netlify change, store submission or V15 signed distribution. Web app changes through 3033919 include date-aware next prayer, high-latitude notice, location disclosure, religious references, contrast and fflate. Android integration 8422556 includes the scoped tar override. Unsigned test artifacts retain old native version metadata and must not be shipped.
+
+Recheck the open P1s in DEFECT_REGISTER.csv, obtain religious and licensing decisions, witness independent key recovery, and execute DEVICE_TEST_PLAN.md on actual devices before requesting release approval. Never include private signing material in an export. Evidence and matrix are versioned in the web candidate branch. No new religious passages were written.
