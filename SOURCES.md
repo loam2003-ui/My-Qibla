@@ -133,3 +133,7 @@ Final selections SHA-256 1d7eeffe7544742b01ae9b940582aff1b19ebc9af6e3699c9e84e4e
 ## V15 RC1
 
 No corpus additions. [Religious references and review boundaries](RELIGIOUS_CONTENT_AUDIT.md). Rechecked official time rules, post-prayer, fasting, Ayat, Qada, personal guidance, moon sighting and will references. [Tanzil digest](evidence/checks.txt). Updated fflate ESM browser dependency from 0.8.2 to 0.8.4 with upstream MIT notice and [checksum](evidence/parser-sha256.txt). Android CLI tar override applies on the independent Android RC branch only.
+
+## RC2 · 2026-12-19
+
+Abbas al-Qummi, Mafatih al-Jinan, ch. 2, [Persian Wikisource contributors, revision 102189](https://fa.wikisource.org/w/index.php?oldid=102189), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The five additional selections in data/post.js retain the original Arabic and Persian commentary under that license. Extraction strips HTML tags and decodes entities. Rendered lines counted from 1, in ID order 0–4, are 41–46, 16, 20–23, 27–30 and 34–37. Editorial disclosure labels added outside the text. [Hashes](evidence/reference-recheck.txt). The shorter selections and their IDs remain unchanged. See [the jurisprudence review](SCHEDULING.md) for official sources used for editorial summaries only.

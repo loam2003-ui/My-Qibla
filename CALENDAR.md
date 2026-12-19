@@ -108,3 +108,7 @@ Month | Reports | Added records | Selected practice coverage beyond weekly rules
 ## V15 RC1 audit
 
 All 88 title references and month-day keys matched the indexed secondary feed on re-fetch. [Review worksheet](evidence/calendar-review.csv). This does not independently verify the reported dates. The calendar now links to the official lunar guidance and continues to distinguish local entries from estimates. No events added.
+
+## RC2 recheck
+
+[88/88 source dates and original title references matched](evidence/reference-recheck.txt) in the Duas.org feed. 28 records carry alternative links. Reciprocal links are checked structurally. Historical reports, Arabic paraphrases and competing traditions still require independent review. No new dates. The scheduler uses the calendar's Mawlid and Mab‘ath dates separately from the ruling naming these occasions.

@@ -1,0 +1,103 @@
+routes15 chromium exit 0
+chromium PASS all 47 licensed reader bodies and reference links
+chromium PASS 114 final verse routes, 6236 options, 30 juz starts
+workflows15 chromium exit 0
+chromium PASS Khatma 30 parts, group alias, will preview, PDF True Qada fields, simulated GPS denial and grant
+upgrade be82ec9 exit 0
+PASS upgrade from be82ec9  preserved caches, offline resume
+routes15 webkit exit 0
+webkit PASS all 47 licensed reader bodies and reference links
+webkit PASS 114 final verse routes, 6236 options, 30 juz starts
+countdown15 exit 0
+workflows15 webkit exit 0
+webkit PASS Khatma 30 parts, group alias, will preview, PDF False Qada fields, simulated GPS denial and grant
+navigation chromium exit 0
+chromium PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+upgrade 14063bf exit 0
+PASS upgrade from 14063bf  preserved caches, offline resume
+dynamic chromium exit 0
+chromium offline True PASS adjusted night, overlap, four Quran routes, midnight, Fajr, history
+upgrade 48ee647 exit 0
+PASS upgrade from 48ee647  preserved caches, offline resume
+navigation webkit exit 0
+webkit PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+routines exit 0
+PASS weekday schedule, reminder, offline counter, reset, adjustment, timezone, personal history
+upgrade bb754e5 exit 0
+PASS upgrade from bb754e5  preserved caches, offline resume
+dynamic webkit exit 0
+webkit offline False PASS adjusted night, overlap, four Quran routes, midnight, Fajr, history
+settings exit 0
+PASS automatic theme, reorder, hidden prayer countdown and alert, midnight, offset, offline personal audio persistence
+mobile exit 0
+PASS Quran structure
+PASS mocked times, bearing, calendar, counters
+PASS reader, search and exact Arabic display
+PASS trackers, safe preview and print
+PASS offline reload, retained marks, Tasbih, audio playback and deletion
+readings exit 0
+PASS licensed dataset hash, offline collections, Arabic verse lookup and links
+backup exit 0
+PASS offline encrypted round trip, tamper/password rejection, cancel and exclusions
+amaal exit 0
+chromium PASS counters and transitions, undo, saved progress, reader links, explicit confirmation
+chromium PASS calendar, alternate dates, month override, Qada, excerpt, book, audio, midnight
+dashboard exit 0
+chromium PASS five prayer choices, 12 cards, three widths, safe bottom and genres
+chromium PASS calendar guidance, continuous chapter transition, bookmark and resume
+reopen exit 0
+PASS exact 2:255 after process restart, offline = True
+PASS exact 2:255 after process restart, offline = False
+dashboard webkit exit 0
+webkit PASS five prayer choices, 12 cards, three widths, safe bottom and genres
+webkit PASS calendar guidance, continuous chapter transition, bookmark and resume
+digital exit 0
+chromium PASS offline EPUB, books, notes, chapter, marks, audio navigation, resume, playlist
+providers exit 0
+chromium PASS provider links, no unsolicited embeds, playback, offline book and progress
+upgrade 513640f exit 0
+PASS upgrade from 513640f  preserved caches, offline resume
+providers webkit exit 0
+webkit PASS provider links, no unsolicited embeds, playback, offline book and progress
+upgrade e995af7 exit 0
+PASS upgrade from e995af7  preserved caches, offline resume
+upgrade ba987ac exit 0
+PASS upgrade from ba987ac  preserved caches, offline resume
+amaal webkit exit 0
+webkit PASS counters and transitions, undo, saved progress, reader links, explicit confirmation
+webkit PASS calendar, alternate dates, month override, Qada, excerpt, book, audio, midnight
+upgrade 6ef8aec exit 0
+PASS upgrade from 6ef8aec  preserved caches, offline resume
+upgrade 7278cb6 exit 0
+PASS upgrade from 7278cb6  preserved caches, offline resume
+upgrade 54d48c0 exit 0
+PASS upgrade from 54d48c0  preserved caches, offline resume
+upgrade fa1a399 exit 0
+PASS upgrade from fa1a399  preserved caches, offline resume
+upgrade 3cb5aca exit 0
+PASS upgrade from 3cb5aca  preserved caches, offline resume
+upgrade 2a3bbb5 exit 0
+PASS upgrade from 2a3bbb5  preserved caches, offline resume
+upgrade d9c46cd exit 0
+PASS upgrade from d9c46cd  preserved caches, offline resume
+WebKit digital stalled in parallel and stopped. Isolated retry:
+webkit PASS offline EPUB, books, notes, chapter, marks, audio navigation, resume, playlist
+chromium PASS entered month lengths, single guide, eligibility and 320px layout
+webkit PASS entered month lengths, single guide, eligibility and 320px layout
+PASS owner-only integrity API, origin, expiry and report
+Fasting fixture originally expected الزوجة instead of للزوجة. Updated assertion.
+Frozen checkout targeted repeats
+chromium PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+PASS upgrade from be82ec9  preserved caches, offline resume
+webkit PASS 6 tabs, 320/375/430, prayer links, synced home, Qada, badge present: 0
+PASS offline encrypted round trip, tamper/password rejection, cancel and exclusions
+PASS upgrade from 14063bf  preserved caches, offline resume
+PASS owner role, review gate, duplicate ID, missing evidence, unsafe URL and license rejection
+PASS embedded player restrictions and duplicate source detection
+PASS Tanzil, per-text SHA256, weekday openings, 12 months and reciprocal variants
+PASS metadata, event IDs, Ashura cues, post-prayer links
+PASS previous production encrypted file and retained device personalization
+PASS daily time type and midnight boundaries
+PASS 46 provider players, 7 listening links, 24 book links, licensed text and file hashes
+PASS 2520 weekday/date combinations, night boundaries, references and overlaps
+PASS monthly reasons, overlaps, exclusions and dated guides across both lunar month lengths

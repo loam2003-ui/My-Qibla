@@ -1,12 +1,12 @@
 {
   "cold": {
-    "loadMs": 902,
-    "usedHeap": 11110028,
+    "loadMs": 762,
+    "usedHeap": 11076807,
     "rtl": "rtl"
   },
   "offline": {
-    "loadMs": 235,
-    "usedHeap": 13882298,
+    "loadMs": 351,
+    "usedHeap": 13631779,
     "rtl": "rtl"
   },
   "navPrayers": {
@@ -20,8 +20,8 @@
   "navDaily": {
     "axe": [],
     "controls": [
-      97,
-      23
+      91,
+      20
     ],
     "overflow320": false
   },

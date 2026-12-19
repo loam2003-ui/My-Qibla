@@ -15,3 +15,6 @@ D13,P2,Open,Provider analytics and privacy contacts not finalized,External track
 D14,P2,Blocked,"Installed PWA offline upgrade, device alarm and sensor reliability unknown",No hardware record,Devices,Run physical acceptance with redacted evidence,DEVICE_TEST_PLAN.md
 D15,P2,Open,Import and restore interrupted-write recovery not certified,Rollback is best effort across multiple keys,backup.js,Test low quota and abrupt termination on disposable devices,SECURITY_PRIVACY_REVIEW.md
 D16,P3,Fixed in RC,About screen showed release 13,Build 1410 indexed stale label,index.html,Correct RC label and automate version consistency before release,03b9582
+D17,P1,Fixed in RC,Missing fasting reasons and limited exceptions,Monthly end and Mawlid missing from schedule plus incomplete conditions,schedule.js and tools.js,Review RC2 against 1035 and 1064–67 before promotion,SCHEDULING.md
+D18,P2,Open,WebKit digital run stalled under concurrency,Last request for MP3 with no completion and isolated retry passed,Audio,Repeat with bounded playback wait on hardware and capture media events,evidence/rc2-tests.txt
+D19,P2,Open,Main reports obsolete production baseline,1401 heading vs live build 1410,Documentation,Review documentation-only correction separately,evidence/production-rc2.txt

@@ -1,5 +1,11 @@
 # Noor Al Qibla development
 
+## 2026-12-19 · V15 RC2 withheld
+
+Production remains V14.1 build 1410, worker 19.2, Git 14063bf, Netlify 6b2515011335c2293216d810. The build 1401 heading on main describes a previous release. No application release or Android signing changes.
+
+Candidate 53eef18, build 1502, worker 20.1 adds fasting eligibility and dated rules plus five pinned bilingual post-prayer contexts. See [NO-GO report](RELEASE_READINESS.md), [tests](evidence/rc2-tests.txt), [specialist package](RELIGIOUS_CONTENT_AUDIT.md), [owner device plan](DEVICE_TEST_PLAN.md) and [defects](DEFECT_REGISTER.csv). Preserve the production deploy for rollback. Before approval resolve all P1 gates, repeat on a frozen build, check hardware and obtain owner signoff.
+
 ## V14.1 · build 1410 · 2026-12-18
 
 Developed on v14-1-integrity. App f71464f, owner checks and reference audit 14063bf. Production main 14063bf, cache 19.2, Netlify deploy 6b2515011335c2293216d810 at https://joyful-mermaid-7e4910.netlify.app/. All 72 checked runtime/repository files matched after stripping host injection from HTML. Same storage origin. Check for updates in Settings and apply when offered. Leave local storage intact.

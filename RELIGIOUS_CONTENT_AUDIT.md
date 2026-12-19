@@ -29,3 +29,9 @@ Official Arabic pages were retrieved and reviewed for scope. These notes describ
 ## Specialist handoff
 
 Review the two CSV worksheets above alongside data/selections.json, data/readings.js, data/editions.js, schedule.js and data/events.js at the tested commit. Start with Shaqshaqiyya, Friday, Saturday instructions, Ashura directions, the five extracts, lunar rules and high latitudes. For each row mark approve selected scope, correct, restrict or withhold. Record edition, volume, page, first and last words, internal paragraph or count differences, classification, reviewer and date. Do not combine variants. Return proposed corrections separately with evidence of reuse rights. Obtain a second check on disputed or consequential items. No private user records or credentials belong in the package. No requests have been sent.
+
+## RC2 specialist addendum · 2026-12-19
+
+Use the existing worksheets with [the raw offset report](evidence/reference-recheck.txt), [fasting review](SCHEDULING.md) and [source boundaries](SOURCES.md). For post-0 through post-4 mark the Arabic prayer boundaries separately from Persian commentary and check counts, continuation and omissions. For shaq:1 review attribution of the concluding commentary. For each 1064–67 condition and 1035, record reviewer, decision, date and authoritative correction before approval.
+
+A new Arabic Wikisource title-prefix check found no matching requested Munajat, Ahad, Nudba, Sabah, Ale Yasin, Warith or Amin Allah under [the queried spellings](evidence/title-search.txt). Jami’a is the already tracked revision 607632 with a template opening and a known variant. A negative title search does not establish absence or settle rights. All fifteen Munajat and remaining unsupported texts still need identified Arabic editions, paragraph comparisons and redistribution clearance. Permission drafts remain unsent.
